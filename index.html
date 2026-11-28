@@ -29,17 +29,25 @@
   <title>Taxi moto à Mahdia : réservez avec WASSLNI en quelques clics</title>
   <meta name="description" content="WASSLNI, taxi moto à Mahdia. Dès 3 DT, casque fourni, tarif étudiant. Réservez via WhatsApp, Instagram ou Facebook. Lun-Sam 7h-21h, Dim 9h-18h." />
   <meta name="keywords" content="taxi moto Mahdia, réserver taxi moto Mahdia, transport moto Mahdia, WASSLNI, taxi étudiant Mahdia" />
-  <link rel="canonical" href="https://wasslni.tn/" />
+  <!-- Adresse du site : à remplacer par votre domaine (ex. https://wasslni.tn/) dès qu'il est en ligne -->
+  <link rel="canonical" href="https://achref005.github.io/wasslni/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b63ce'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E%F0%9F%8F%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="WASSLNI — Taxi moto à Mahdia" />
   <meta property="og:description" content="Win theb, nowselek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://wasslni.tn/" />
-  <meta property="og:image" content="https://wasslni.tn/og-image.jpg" />
+  <meta property="og:url" content="https://achref005.github.io/wasslni/" />
+  <meta property="og:image" content="https://achref005.github.io/wasslni/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WASSLNI, taxi moto à Mahdia : win theb, nowselek !" />
+  <meta property="og:site_name" content="WASSLNI" />
   <meta property="og:locale" content="fr_TN" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WASSLNI — Taxi moto à Mahdia" />
+  <meta name="twitter:description" content="Win theb, nowselek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
+  <meta name="twitter:image" content="https://achref005.github.io/wasslni/og-image.png" />
 
   <!-- Données structurées : entreprise locale -->
   <script type="application/ld+json">
@@ -49,7 +57,8 @@
     "name": "WASSLNI",
     "description": "Service de taxi moto à Mahdia sur réservation.",
     "slogan": "Win theb, nowselek !",
-    "url": "https://wasslni.tn/",
+    "url": "https://achref005.github.io/wasslni/",
+    "image": "https://achref005.github.io/wasslni/og-image.png",
     "areaServed": "Mahdia",
     "priceRange": "3-8 DT",
     "hasOfferCatalog": {
@@ -61,7 +70,7 @@
         { "@type": "Offer", "name": "Zone 3 — Rejiche et Ksour Essaf", "price": "8", "priceCurrency": "TND" }
       ]
     },
-    "telephone": "+21600000000",
+    "telephone": "+21646563868",
     "sameAs": [
       "https://instagram.com/wasslni.mahdia",
       "https://facebook.com/wasslni.mahdia"
@@ -1683,9 +1692,12 @@
   <script>
     // ===== ⚠️ À MODIFIER : numéro WhatsApp au format international, sans + ni espaces =====
     const CONFIG = {
-      whatsapp: "21600000000",
-      affichage: "+216 XX XXX XXX"
+      whatsapp: "21646563868",
+      affichage: "+216 46 563 868"
     };
+    if (CONFIG.whatsapp === "21646563868") {
+      console.warn("[WASSLNI] Numéro WhatsApp encore en placeholder : modifiez CONFIG.whatsapp (format 216XXXXXXXX).");
+    }
 
     // Tous les liens WhatsApp du site utilisent le même numéro
     document.querySelectorAll("[data-wa]").forEach((el) => {
