@@ -1,0 +1,3230 @@
+<!DOCTYPE html>
+<!--
+  WASSLNI — site vitrine « taxi moto à Mahdia » (fichier unique, aucune dépendance à installer)
+
+  À PERSONNALISER (3 endroits seulement) :
+  1. Numéro WhatsApp  → const CONFIG en bas du fichier (format international : 216XXXXXXXX)
+  2. Photos           → placez hero.jpg, galerie-1..6.jpg, securite.jpg, reservation.jpg
+                        dans un dossier ./images/ à côté de ce fichier.
+                        Si une photo manque, une illustration SVG s'affiche automatiquement :
+                        le site reste présentable même sans photos.
+  3. Fidélité         → const LOYALTY_GOAL (10 = « 10 courses, 1 offerte »)
+
+  Fonctions : réservation WhatsApp, estimation de tarif par zone, tarification intelligente
+  (pointe / heure creuse, plafonnée), analyse des zones de forte demande, compte local avec
+  reconnaissance automatique au retour, planning hebdomadaire (départ conseillé, conflits,
+  confirmation groupée), historique, fidélité, parrainage, référence de course,
+  ajout à l’agenda (.ics), SEO + données structurées.
+
+  Le « compte » ne passe par aucun serveur : nom + téléphone sont stockés dans le navigateur
+  (localStorage) et servent à reconnaître la personne et à pré-remplir le formulaire.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffaf0" />
+
+  <!-- SEO -->
+  <title>Taxi moto à Mahdia : réservez avec WASSLNI en quelques clics</title>
+  <meta name="description" content="WASSLNI, taxi moto à Mahdia. Dès 3 DT, casque fourni, tarif étudiant. Réservez via WhatsApp, Instagram ou Facebook. Lun-Sam 7h-21h, Dim 9h-18h." />
+  <meta name="keywords" content="taxi moto Mahdia, réserver taxi moto Mahdia, transport moto Mahdia, WASSLNI, taxi étudiant Mahdia" />
+  <link rel="canonical" href="https://wasslni.tn/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b63ce'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E%F0%9F%8F%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="WASSLNI — Taxi moto à Mahdia" />
+  <meta property="og:description" content="Win theb, nowselek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wasslni.tn/" />
+  <meta property="og:image" content="https://wasslni.tn/og-image.jpg" />
+  <meta property="og:locale" content="fr_TN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Données structurées : entreprise locale -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "WASSLNI",
+    "description": "Service de taxi moto à Mahdia sur réservation.",
+    "slogan": "Win theb, nowselek !",
+    "url": "https://wasslni.tn/",
+    "areaServed": "Mahdia",
+    "priceRange": "3-8 DT",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Courses de taxi moto à Mahdia",
+      "itemListElement": [
+        { "@type": "Offer", "name": "Zone 1 — centre-ville, port, corniche, universités, gare, hôpital", "price": "3", "priceCurrency": "TND" },
+        { "@type": "Offer", "name": "Zone 2 — Hiboun et quartiers périphériques", "price": "5", "priceCurrency": "TND" },
+        { "@type": "Offer", "name": "Zone 3 — Rejiche et Ksour Essaf", "price": "8", "priceCurrency": "TND" }
+      ]
+    },
+    "telephone": "+21600000000",
+    "sameAs": [
+      "https://instagram.com/wasslni.mahdia",
+      "https://facebook.com/wasslni.mahdia"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "07:00",
+        "closes": "21:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Données structurées : FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment réserver un taxi moto à Mahdia ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Remplissez le formulaire du site ou écrivez-nous sur WhatsApp, Instagram ou Facebook. WASSLNI confirme la course par WhatsApp. Réservez au moins 15 minutes à l'avance." }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien coûte une course WASSLNI ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Zone 1 : 3 DT (2,5 DT en tarif étudiant). Zone 2 : 5 DT (4,5 DT). Zone 3 : 8 DT (7 DT). Tarifs par trajet pour 1 passager." }
+      },
+      {
+        "@type": "Question",
+        "name": "Le casque est-il fourni ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui, un casque est fourni pour chaque course." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment payer ma course ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Le paiement se fait en espèces à l'arrivée." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment obtenir le tarif étudiant ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Présentez votre carte d'étudiant au motard. Le tarif étudiant s'applique dans les trois zones." }
+      },
+      {
+        "@type": "Question",
+        "name": "Puis-je réserver pour un proche ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Cochez « Je réserve pour un proche » dans le formulaire et indiquez le nom et le téléphone du passager." }
+      },
+      {
+        "@type": "Question",
+        "name": "Et si je dois annuler ma course ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Écrivez sur WhatsApp en indiquant votre référence de course (WSL-…). L’annulation est gratuite jusqu’à 5 minutes avant l’heure prévue." }
+      },
+      {
+        "@type": "Question",
+        "name": "Quels sont les horaires de WASSLNI ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Du lundi au samedi de 7h à 21h, et le dimanche de 9h à 18h." }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+    ILLUSTRATIONS DE SECOURS
+    Le site attend des photos dans ./images/ (hero.jpg, galerie-1..6.jpg, securite.jpg, reservation.jpg).
+    Si un fichier est absent, l'illustration SVG ci-dessous s'affiche automatiquement à la place :
+    le site reste présentable même sans photos. Dès que vous ajoutez les photos, elles prennent le dessus.
+  -->
+  <script>
+    (function () {
+      "use strict";
+      var INK = "#0d2540", TEAL = "#0b63ce", ORANGE = "#ffb703", CREAM = "#fffaf0";
+
+      function moto(x, y, s, body) {
+        body = body || TEAL;
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+          '<ellipse cx="70" cy="99" rx="60" ry="7" fill="' + INK + '" opacity=".10"/>' +
+          '<circle cx="30" cy="78" r="16" fill="' + INK + '"/><circle cx="30" cy="78" r="7" fill="' + CREAM + '"/>' +
+          '<circle cx="108" cy="78" r="16" fill="' + INK + '"/><circle cx="108" cy="78" r="7" fill="' + CREAM + '"/>' +
+          '<path d="M30 78 L56 56 L92 56 L108 78" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+          '<path d="M56 56 L61 43 L82 43 L92 56 Z" fill="' + body + '"/>' +
+          '<path d="M92 56 L88 34 M88 34 L74 28" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M58 46 L64 66 L76 74" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>' +
+          '<path d="M57 45 L74 22" fill="none" stroke="' + INK + '" stroke-width="13" stroke-linecap="round"/>' +
+          '<circle cx="79" cy="15" r="9" fill="' + INK + '"/>' +
+          '<path d="M70 13 a9 9 0 0 1 18 0 Z" fill="' + ORANGE + '"/>' +
+          '</g>';
+      }
+
+      /* Roue avant/arrière posées sur la chaussée (y = 300) */
+      function motoOn(x, s) { return moto(x, 300 - 78 * s, s); }
+
+      function helmet(x, y) {
+        return '<g transform="translate(' + x + ' ' + y + ')">' +
+          '<path d="M56 96 a84 84 0 0 1 168 0 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="7"/>' +
+          '<path d="M140 12 a84 84 0 0 1 84 44" fill="none" stroke="' + ORANGE + '" stroke-width="13" stroke-linecap="round"/>' +
+          '<path d="M74 96 c34 20 98 20 132 0" fill="none" stroke="' + TEAL + '" stroke-width="9" stroke-linecap="round"/>' +
+          '<path d="M56 96 h168 v18 a9 9 0 0 1 -9 9 H65 a9 9 0 0 1 -9 -9 Z" fill="' + INK + '"/>' +
+          '<circle cx="196" cy="118" r="5" fill="' + ORANGE + '"/>' +
+          '</g>';
+      }
+
+      function medina(x, y) {
+        var s = '<g transform="translate(' + x + ' ' + y + ')">';
+        var i;
+        for (i = 0; i < 9; i++) s += '<rect x="' + (14 + i * 31) + '" y="50" width="18" height="14" fill="#f7ecd6" stroke="' + INK + '" stroke-width="4"/>';
+        s += '<rect x="10" y="60" width="280" height="130" fill="#f7ecd6" stroke="' + INK + '" stroke-width="6"/>';
+        s += '<path d="M34 60 a26 26 0 0 1 52 0 Z" fill="' + TEAL + '"/>';
+        s += '<rect x="236" y="6" width="26" height="54" fill="#f7ecd6" stroke="' + INK + '" stroke-width="5"/>';
+        s += '<path d="M236 6 a13 13 0 0 1 26 0 Z" fill="' + ORANGE + '"/>';
+        s += '<path d="M118 190 v-56 a32 32 0 0 1 64 0 v56 Z" fill="' + TEAL + '"/>';
+        s += '<circle cx="150" cy="152" r="5" fill="' + ORANGE + '"/>';
+        s += '</g>';
+        return s;
+      }
+
+      function person(x, y, color) {
+        return '<g transform="translate(' + x + ' ' + y + ')">' +
+          '<circle cx="0" cy="0" r="7" fill="' + INK + '"/>' +
+          '<path d="M0 8 v22" stroke="' + color + '" stroke-width="13" stroke-linecap="round"/>' +
+          '<path d="M0 30 l-7 16 M0 30 l7 16" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+          '<rect x="8" y="4" width="10" height="16" rx="3" fill="' + ORANGE + '"/>' +
+          '</g>';
+      }
+
+      function campus(x, y) {
+        var s = '<g transform="translate(' + x + ' ' + y + ')">';
+        var c, r;
+        s += '<rect x="20" y="50" width="280" height="150" fill="#ffffff" stroke="' + INK + '" stroke-width="6"/>';
+        s += '<rect x="6" y="34" width="308" height="20" rx="4" fill="' + TEAL + '"/>';
+        for (r = 0; r < 2; r++) for (c = 0; c < 6; c++) {
+          s += '<rect x="' + (38 + c * 42) + '" y="' + (72 + r * 40) + '" width="20" height="24" rx="3" fill="#cfe4f6"/>';
+        }
+        s += '<rect x="138" y="140" width="48" height="60" fill="' + TEAL + '"/>';
+        s += '<path d="M300 34 v-30" stroke="' + INK + '" stroke-width="4"/>';
+        s += '<path d="M300 4 h34 l-9 11 9 11 h-34 Z" fill="' + ORANGE + '"/>';
+        s += person(96, 226, TEAL) + person(180, 232, "#2a9d8f");
+        s += '</g>';
+        return s;
+      }
+
+      function scene(opts) {
+        var o = opts || {};
+        var sky = o.sky || ["#d6ecfb", "#fff4dc"];
+        var p = [];
+        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
+        p.push('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>');
+        p.push('<rect width="512" height="343" fill="' + sky[1] + '"/>');
+        p.push('<rect width="512" height="262" fill="url(#sky)"/>');
+        p.push('<circle cx="408" cy="64" r="36" fill="' + ORANGE + '" opacity=".8"/>');
+        if (o.sea) {
+          p.push('<rect y="212" width="512" height="48" fill="#69b5db"/>');
+          p.push('<path d="M0 224q32 8 64 0t64 0 64 0 64 0 64 0 64 0 64 0 64 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".5"/>');
+        }
+        p.push('<rect y="256" width="512" height="8" fill="#f4e8d2"/>');
+        p.push('<rect y="264" width="512" height="79" fill="#e6edf5"/>');
+        p.push('<path d="M28 320h116M196 320h116M364 320h116" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>');
+        if (o.art) p.push(o.art);
+        p.push('</svg>');
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p.join(""));
+      }
+
+      var ART = {
+        hero: scene({ sea: true, art: motoOn(146, 1.3) }),
+        corniche: scene({ sea: true, art: motoOn(96, 1) }),
+        moto: scene({ sea: true, art: motoOn(160, 1.15) }),
+        group: scene({ sea: true, art: motoOn(10, .8) + motoOn(150, .95) + motoOn(288, 1.08) }),
+        helmet: scene({ art: helmet(116, 141) }),
+        medina: scene({ art: medina(106, 74) }),
+        campus: scene({ art: campus(96, 64) })
+      };
+
+      window.WASSLNI_ART = ART;
+
+      window.addEventListener("error", function (event) {
+        var img = event.target;
+        if (!img || img.tagName !== "IMG" || !img.dataset.art || img.dataset.artDone) return;
+        var art = ART[img.dataset.art];
+        if (!art) return;
+        img.dataset.artDone = "1";
+        img.srcset = "";
+        img.removeAttribute("srcset");
+        img.src = art;
+      }, true);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --teal-dark: #0d2540;
+      --teal: #0b63ce;
+      --orange: #ffb703;
+      --orange-hover: #ffc94a;
+
+      --bg: #fffaf0;
+      --surface: #ffffff;
+      --surface-2: #e8f3fb;
+      --text: #0d2540;
+      --muted: #53677c;
+      --border: #dfe6ee;
+      --accent-text: #0b63ce;
+      --shadow: 0 18px 40px rgba(13, 37, 64, 0.09);
+
+      --font-display: "Outfit", "Manrope", system-ui, sans-serif;
+      --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --max: 1120px;
+      color-scheme: light;
+    }
+
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.02em; }
+
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--orange); color: var(--teal-dark);
+      padding: 10px 16px; border-radius: 10px; font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--teal-dark); color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 18px; }
+
+    .logo { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo b { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.05em; }
+    .logo small { font-size: 0.7rem; color: #9ad7d2; font-weight: 600; letter-spacing: 0.2em; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.93rem; font-weight: 600; }
+    .nav-links a:not(.btn):hover { color: var(--orange); }
+
+    .menu-toggle {
+      display: none; background: transparent; border: 0; color: #fff;
+      font-size: 1.7rem; cursor: pointer; padding: 4px 8px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 999px; padding: 14px 24px;
+      font: 700 0.96rem var(--font-body);
+      cursor: pointer; text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-orange { background: var(--orange); color: var(--teal-dark); }
+    .btn-orange:hover { background: var(--orange-hover); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.45); }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-small { padding: 10px 18px; font-size: 0.88rem; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background:
+        radial-gradient(900px 420px at 85% 10%, rgba(242,140,40,0.10), transparent 60%),
+        linear-gradient(135deg, #0b3b3c, #0e4b4d);
+      color: #fff;
+      padding: 56px 0 0;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: #d7e9e7;
+    }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: #9db8b5; display: inline-block; }
+    .status.open i { background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,0.18); }
+    .status.closed i { background: var(--orange); }
+
+    .hero h1 { margin: 20px 0 16px; font-weight: 800; }
+    .hero h1 .slogan { display: block; font-size: clamp(2.6rem, 6vw, 4.6rem); color: var(--orange); }
+    .hero h1 .promise { display: block; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 600; margin-top: 10px; color: #fff; letter-spacing: -0.01em; }
+
+    .hero p.lead { color: #cfe5e2; font-size: 1.08rem; max-width: 56ch; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .zone-map { width: 100%; max-width: 470px; margin-inline: auto; display: block; }
+    .zone-map text { font-family: var(--font-body); }
+
+    .facts {
+      list-style: none; margin: 52px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .facts li { padding: 20px 18px 24px 0; font-size: 0.92rem; color: #b9d7d3; }
+    .facts li + li { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.14); }
+    .facts strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+
+    /* ---------- SECTIONS ---------- */
+    .section { padding: 72px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-head h2, .split-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 0 0 12px; }
+    .section-head p, .split-head p { color: var(--muted); margin: 0; max-width: 60ch; }
+
+    /* Avantages : titre à gauche, liste à droite */
+    .split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
+    .split-head { position: sticky; top: 100px; }
+    .benefits { list-style: none; margin: 0; padding: 0; }
+    .benefits li { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 26px 0; border-top: 1px solid var(--border); }
+    .benefits li:last-child { border-bottom: 1px solid var(--border); }
+    .benefits .icon {
+      width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+      background: var(--surface-2); font-size: 1.5rem;
+    }
+    .benefits h3 { margin: 2px 0 6px; font-size: 1.25rem; }
+    .benefits p { margin: 0; color: var(--muted); }
+
+    /* Étapes */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+    .step { position: relative; padding: 0 28px 0 0; }
+    .step::before {
+      content: attr(data-n);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--orange); color: var(--teal-dark);
+      display: grid; place-items: center;
+      font: 800 1.1rem var(--font-display);
+      position: relative; z-index: 1; margin-bottom: 18px;
+    }
+    .step::after {
+      content: ""; position: absolute; top: 21px; left: 44px; right: 0; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--border) 0 8px, transparent 8px 16px);
+    }
+    .step:last-child::after { display: none; }
+    .step h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    /* Tarifs */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow-x: auto; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 18px 20px; border-bottom: 1px solid var(--border); font-size: 0.97rem; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--accent-text); font-size: 0.88rem; font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    .price { font: 800 1.2rem var(--font-display); color: var(--accent-text); white-space: nowrap; }
+    .table-note { margin: 16px 0 0; color: var(--muted); font-size: 0.93rem; }
+    .table-note strong { color: var(--text); }
+
+    /* Sécurité */
+    .band { background: var(--surface-2); }
+    .safety { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; }
+    .safety li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--border); }
+    .safety .tick {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--teal); color: #fff; font-weight: 800;
+    }
+    .safety h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .safety p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    /* FAQ */
+    .faq { max-width: 820px; }
+    .faq details { border-top: 1px solid var(--border); }
+    .faq details:last-child { border-bottom: 1px solid var(--border); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative;
+      font: 700 1.08rem var(--font-display);
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      font-size: 1.6rem; font-weight: 600; color: var(--accent-text); transition: transform 0.2s ease;
+    }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq details p { margin: 0 0 22px; color: var(--muted); max-width: 62ch; }
+
+    /* Réservation */
+    .reservation { background: var(--surface-2); }
+    .reservation-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: start; }
+    .reservation-info h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin: 0 0 12px; }
+    .reservation-info > p { color: var(--muted); margin: 0 0 22px; }
+    .info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .info-list li {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.95rem;
+    }
+
+    .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    input, select {
+      width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 10px; padding: 12px 13px; font: 500 1rem var(--font-body);
+    }
+    input:focus, select:focus { outline: 3px solid rgba(242,140,40,0.55); outline-offset: 1px; border-color: var(--teal); }
+    .check { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .check input { width: 20px; height: 20px; accent-color: var(--teal); }
+
+    .estimate {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface-2); border: 1px dashed var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.95rem; margin-top: 4px;
+    }
+    .estimate strong { font: 800 1.15rem var(--font-display); color: var(--accent-text); }
+    .form-note { margin: 14px 0 16px; color: var(--muted); font-size: 0.86rem; }
+    .form-error { margin: 0 0 14px; color: #b42318; font-weight: 600; font-size: 0.92rem; }
+    .form-error:empty { display: none; }
+    .form-card .btn { width: 100%; }
+
+    /* Footer */
+    footer { background: var(--teal-dark); color: #d8ece9; padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 0.9fr; gap: 28px; margin-bottom: 28px; }
+    footer h3, footer h4 { color: #fff; margin: 0 0 12px; }
+    footer p { margin: 0 0 8px; font-size: 0.94rem; color: #b9d7d3; }
+    footer a:hover { color: var(--orange); }
+    .footer-links { display: grid; gap: 8px; font-size: 0.94rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px;
+      font-size: 0.84rem; color: #9fc6c1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Bouton WhatsApp flottant (mobile) */
+    .fab {
+      display: none; position: fixed; right: 16px; bottom: 16px; z-index: 40;
+      background: #25d366; color: #073b1a; font-weight: 800; border-radius: 999px;
+      padding: 13px 20px; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .hero-grid, .reservation-grid, .footer-grid, .split { grid-template-columns: 1fr; }
+      .split { gap: 28px; }
+      .split-head { position: static; }
+      .facts { grid-template-columns: repeat(2, 1fr); margin-top: 36px; }
+      .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .facts li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.14); }
+      .steps { grid-template-columns: 1fr; gap: 30px; }
+      .step { padding-right: 0; padding-left: 62px; }
+      .step::before { position: absolute; left: 0; top: 0; margin: 0; }
+      .step::after { top: 44px; bottom: -30px; left: 21px; right: auto; width: 2px; height: auto;
+        background: repeating-linear-gradient(180deg, var(--border) 0 8px, transparent 8px 16px); }
+      .safety { grid-template-columns: 1fr; }
+      .fab { display: inline-flex; }
+
+      .menu-toggle { display: block; }
+      .nav { position: relative; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: -20px; right: -20px;
+        background: var(--teal-dark); padding: 18px 20px 22px;
+        flex-direction: column; align-items: flex-start;
+        border-top: 1px solid rgba(255,255,255,0.12);
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 54px 0; }
+      .hero { padding-top: 40px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+
+      /* Tableau empilé */
+      thead { position: absolute; left: -9999px; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
+      tr:last-child { border-bottom: 0; }
+      td { border: 0; padding: 4px 18px; display: flex; justify-content: space-between; gap: 16px; }
+      td::before { content: attr(data-label); font-weight: 700; color: var(--muted); flex: 0 0 38%; }
+      td:first-child { font-family: var(--font-display); font-size: 1.1rem; }
+      td:first-child::before { content: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    /* ---------- Thème clair ---------- */
+    .site-header { background: #fff; color: var(--text); border-bottom: 1px solid var(--border); }
+    .logo { flex-direction: row; align-items: center; gap: 10px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo-text b { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--text); }
+    .logo-text small { color: var(--teal); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; }
+    .menu-toggle { color: var(--text); }
+    .nav-links a:not(.btn):hover { color: var(--teal); }
+    .btn-outline { color: var(--teal); border-color: var(--teal); }
+    .btn-outline:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    .hero { background: linear-gradient(180deg, #e8f3fb, var(--bg)); color: var(--text); }
+    .status { background: #fff; border-color: var(--border); color: var(--muted); }
+    .hero h1 .slogan { color: var(--teal); }
+    .hero h1 .promise { color: var(--text); }
+    .hero p.lead { color: var(--muted); }
+    .hero-art, .zone-map { width: 100%; max-width: 480px; margin-inline: auto; display: block; }
+    .hero-art { border-radius: 28px; box-shadow: var(--shadow); }
+    .zone-map { margin-top: 32px; }
+    .facts { border-top-color: var(--border); }
+    .facts li { color: var(--muted); }
+    .facts li + li { border-left-color: var(--border); }
+    .facts strong { color: var(--text); }
+
+    .safety-layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
+    .helmet-art { width: 100%; }
+
+    footer { background: var(--surface-2); color: var(--text); border-top: 1px solid var(--border); }
+    footer h3, footer h4 { color: var(--text); }
+    footer p { color: var(--muted); }
+    footer a:hover { color: var(--teal); }
+    .footer-bottom { border-top-color: var(--border); color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .nav-links { background: #fff; border-top-color: var(--border); }
+      .facts li:nth-child(n+3) { border-top-color: var(--border); }
+      .safety-layout { grid-template-columns: 1fr; gap: 20px; }
+      .helmet-art { max-width: 180px; margin-inline: auto; }
+    }
+
+    /* ---------- Photos et localisation ---------- */
+    .hero-photo { margin: 0; position: relative; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-photo img { display: block; width: 100%; height: auto; }
+    .hero-photo figcaption {
+      position: absolute; left: 16px; top: 16px; background: #fff; color: var(--teal);
+      font: 800 1rem var(--font-display); padding: 10px 18px; border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(18, 48, 74, 0.18);
+    }
+    .safety-photo, .side-photo { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+    .safety-photo img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 70% 50%; }
+    .side-photo { margin-top: 20px; }
+    .side-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 92% 40%; }
+    .safety-layout { grid-template-columns: 300px 1fr; align-items: stretch; }
+    .locate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .form-card .btn-locate { width: auto; background: #fff; color: var(--teal); border: 2px solid var(--teal); padding: 11px 18px; }
+    .form-card .btn-locate:hover { background: var(--surface-2); }
+    .form-card .btn-locate:disabled { opacity: 0.6; cursor: wait; }
+    #locateStatus { font-size: 0.86rem; color: var(--muted); flex: 1 1 220px; }
+    @media (max-width: 900px) {
+      .safety-layout { grid-template-columns: 1fr; }
+      .safety-photo img { min-height: 0; aspect-ratio: 16 / 9; }
+    }
+
+    /* ---------- Avis, newsletter, contact ---------- */
+    .sr-only { position: absolute; left: -9999px; }
+    .social-proof { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); box-shadow: 0 2px 8px rgba(18,48,74,0.06); }
+    .stars { color: var(--orange); letter-spacing: 2px; }
+    .social-proof strong { color: var(--text); }
+    .reviews-summary { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 24px; box-shadow: var(--shadow); }
+    .rating-big { font: 800 2.8rem var(--font-display); color: var(--teal); line-height: 1; }
+    .reviews-summary .stars { font-size: 1.3rem; }
+    .reviews-summary small { color: var(--muted); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .review-card .stars { font-size: 1rem; margin-bottom: 10px; }
+    .review-card p { flex: 1; margin: 0 0 16px; font-size: 0.98rem; }
+    .review-author { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .review-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 800 1rem var(--font-display); flex-shrink: 0; }
+    .review-author strong { display: block; font-size: 0.95rem; }
+    .review-author span { font-size: 0.85rem; color: var(--muted); }
+    .ugc-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+    .ugc-item { aspect-ratio: 1; border-radius: 16px; background-color: var(--surface-2); background-image: url(images/mahdia-riders.jpg); background-repeat: no-repeat; border: 1px solid var(--border); transition: transform 0.2s; }
+    .ugc-item:hover { transform: translateY(-3px); }
+    .ugc-caption { margin: 14px 0 0; font-size: 0.88rem; color: var(--muted); text-align: center; }
+    .ugc-caption a { color: var(--teal); font-weight: 700; }
+
+    .newsletter-wrap { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); border-radius: 26px; padding: 44px 42px; color: #fff; box-shadow: var(--shadow); }
+    .newsletter-wrap h2 { color: #fff; margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .newsletter-wrap p { color: #d6e9f5; margin: 0 0 22px; max-width: 50ch; }
+    .newsletter-form { display: flex; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 8px; border-radius: 14px; }
+    .newsletter-form input { flex: 1; min-width: 200px; background: transparent; border: 0; color: #fff; padding: 12px 14px; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.7); }
+    .newsletter-form button { background: var(--orange); color: var(--teal-dark); border: 0; padding: 12px 22px; border-radius: 10px; font: 800 0.95rem var(--font-body); cursor: pointer; }
+    .newsletter-form button:hover { background: var(--orange-hover); }
+    .newsletter-wrap .newsletter-msg { margin: 12px 0 0; font-size: 0.92rem; color: #b8f0c8; min-height: 1.3em; }
+    .newsletter-wrap .newsletter-msg.error { color: #ffc2c2; }
+
+    .success-panel { display: none; text-align: center; padding: 20px 10px; }
+    .success-panel.show { display: block; }
+    .ok-mark { width: 88px; height: 88px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center; margin: 0 auto 20px; font-size: 3rem; line-height: 1; }
+    .success-panel h3 { font-size: 1.6rem; margin: 0 0 10px; }
+    .success-panel p { color: var(--muted); margin: 0 0 18px; }
+    .success-panel .offre { display: inline-block; background: #fff7e6; color: #8a5000; border: 1px dashed var(--orange); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; margin-bottom: 20px; }
+    .success-panel .btn { width: 100%; margin-bottom: 10px; }
+    .success-panel .btn-ghost { background: transparent; color: var(--muted); font-weight: 600; width: auto; padding: 10px; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .contact-card h3 { margin: 0 0 14px; font-size: 1.15rem; }
+    .contact-card > p { color: var(--muted); font-size: 0.94rem; margin: 0 0 14px; }
+    .contact-links { display: grid; gap: 8px; }
+    .contact-links a { padding: 10px 14px; border-radius: 10px; background: var(--surface-2); font-weight: 600; font-size: 0.94rem; transition: background 0.15s; }
+    .contact-links a:hover { background: var(--border); }
+    .contact-card ul { list-style: none; padding: 0; margin: 0; font-size: 0.94rem; color: var(--muted); }
+    .contact-card ul li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .contact-card ul li:last-child { border-bottom: 0; }
+    .contact-card ul strong { color: var(--text); }
+    .map-wrap { margin-top: 26px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; box-shadow: 0 -8px 24px rgba(18,48,74,0.12); grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sticky-cta .btn { padding: 13px 12px; font-size: 0.9rem; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .reviews-grid, .contact-grid { grid-template-columns: 1fr; }
+      .ugc-mini { grid-template-columns: repeat(2, 1fr); }
+      .newsletter-wrap { padding: 32px 24px; }
+      .sticky-cta { display: grid; }
+      body { padding-bottom: 78px; }
+    }
+
+    /* ---------- Inspiration inDrive / Yassir ---------- */
+    [hidden] { display: none !important; }
+    .quick-book { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; max-width: 660px; padding: 14px; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+    .quick-book input { background: var(--bg); }
+    .qb-alt { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
+    .qb-alt a { color: var(--teal); font-weight: 700; text-decoration: underline; }
+    .driver-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 34px; background: #fff; border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
+    .driver-cta h2 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    .driver-cta p { margin: 0; color: var(--muted); max-width: 52ch; }
+    .driver-cta .btn { flex-shrink: 0; }
+    @media (max-width: 900px) {
+      .quick-book { grid-template-columns: 1fr; }
+      .driver-cta { flex-direction: column; align-items: flex-start; padding: 24px; }
+    }
+
+    /* ---------- Refonte : polices, couleurs, design ---------- */
+    ::selection { background: var(--orange); color: var(--teal-dark); }
+    body { font-size: 1.02rem; }
+    h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; }
+    .section-head h2, .split-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+
+    .site-header { background: rgba(255, 250, 240, 0.88); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+    .btn { padding: 15px 26px; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-orange { box-shadow: 0 10px 22px rgba(255, 183, 3, 0.35); }
+    .btn-small { padding: 10px 18px; }
+
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(700px 360px at 92% 0%, rgba(255, 183, 3, 0.24), transparent 65%),
+        radial-gradient(620px 380px at 0% 35%, rgba(11, 99, 206, 0.10), transparent 65%),
+        linear-gradient(180deg, #e9f3fc, var(--bg));
+    }
+    .hero-grid { gap: 52px; }
+    .hero h1 .slogan { display: inline-block; padding: 0 0.06em; background: linear-gradient(transparent 66%, rgba(255, 183, 3, 0.65) 66%); }
+    .hero h1 .promise { max-width: 22ch; }
+    .hero p.lead { font-size: 1.12rem; }
+
+    .hero-photo { transform: rotate(2.2deg); border: 6px solid #fff; border-radius: 30px; box-shadow: 0 30px 60px rgba(13, 37, 64, 0.22); }
+    .hero-photo::after {
+      content: "Dès 3 DT"; position: absolute; right: 14px; bottom: 14px; transform: rotate(-4deg);
+      background: var(--orange); color: var(--teal-dark); font: 800 1.05rem var(--font-display);
+      padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(13, 37, 64, 0.25);
+    }
+
+    .quick-book { border: 2px solid var(--teal-dark); border-radius: 22px; box-shadow: 6px 6px 0 var(--orange); }
+    .quick-book label { font-size: 0.8rem; color: var(--muted); }
+    .quick-book input { border-radius: 12px; }
+    .facts strong { font-size: 1.25rem; }
+
+    .benefits .icon { border-radius: 18px; background: #fff; border: 1px solid var(--border); }
+    .band { background: var(--surface-2); }
+    .step::before { background: var(--teal); color: #fff; }
+    .table-wrap, .form-card, .review-card, .contact-card, .reviews-summary, .driver-cta { border-radius: 24px; }
+    .review-card, .contact-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .review-card:hover, .contact-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(13, 37, 64, 0.13); }
+    .price { color: var(--teal); }
+    .stars { color: #f59e0b; }
+
+    .newsletter-wrap { background: linear-gradient(135deg, #ffe9a8, #ffcd57); color: var(--teal-dark); }
+    .newsletter-wrap h2 { color: var(--teal-dark); }
+    .newsletter-wrap p { color: #5e4a0c; }
+    .newsletter-form { background: #fff; border-color: rgba(13, 37, 64, 0.12); }
+    .newsletter-form input { color: var(--text); }
+    .newsletter-form input::placeholder { color: #7b8a99; }
+    .newsletter-form button { background: var(--teal-dark); color: #fff; }
+    .newsletter-form button:hover { background: var(--teal); }
+    .newsletter-wrap .newsletter-msg { color: #0a6b2d; font-weight: 600; }
+    .newsletter-wrap .newsletter-msg.error { color: #b42318; }
+
+    footer { background: var(--surface-2); }
+    @media (max-width: 900px) {
+      .hero-photo { transform: rotate(1.4deg); margin: 8px 6px 0; }
+    }
+
+    /* ---------- Simplification ---------- */
+    .qb-hint { margin: 12px 0 0; min-height: 1.4em; font-weight: 800; color: var(--teal); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 14px; font: 700 0.85rem var(--font-body); cursor: pointer; }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .when { display: flex; gap: 8px; }
+    .when-btn { flex: 1; padding: 13px 10px; border-radius: 12px; border: 2px solid var(--border); background: #fff; color: var(--text); font: 700 0.92rem var(--font-body); cursor: pointer; }
+    .when-btn.active { border-color: var(--teal); background: var(--surface-2); color: var(--teal); }
+    .safety li { align-items: center; }
+    .safety h3 { margin: 0; }
+    .reservation { background: #fff4d6; }
+    .sticky-cta { grid-template-columns: 1.2fr 1fr 1fr; }
+
+    /* ---------- Galerie ---------- */
+    .ugc-mini { grid-template-columns: repeat(3, 1fr); }
+    .shot { margin: 0; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .shot:hover img { transform: scale(1.04); }
+    @media (max-width: 900px) { .ugc-mini { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ---------- Espace fidélité / parrainage / historique ---------- */
+    .espace-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; }
+    .espace-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
+    .espace-card h3 { margin: 0 0 6px; font-size: 1.22rem; }
+    .espace-card > p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .espace-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .espace-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .loyalty-count { display: flex; align-items: baseline; gap: 3px; font: 700 0.95rem var(--font-body); color: var(--muted); white-space: nowrap; margin: 0; }
+    .loyalty-count strong { font: 800 2.3rem var(--font-display); color: var(--teal); line-height: 1; }
+    .stamps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 18px 0 14px; }
+    .stamp { display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px; border: 1px dashed var(--border); background: var(--bg); font-size: 0.8rem; opacity: 0.45; }
+    .stamp.on { border: 1px solid var(--teal); background: var(--surface-2); opacity: 1; }
+    .espace-note { font-size: 0.88rem; color: var(--muted); margin: 0; }
+    .reference-card { display: flex; flex-direction: column; gap: 14px; }
+    .ref-row { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; padding: 8px 8px 8px 14px; }
+    .ref-row code { flex: 1; font: 800 1.05rem var(--font-display); letter-spacing: 0.08em; color: var(--teal); }
+    .ref-row .chip { background: var(--surface); }
+    .reference-card .btn { align-self: flex-start; }
+    .rides-block { margin-top: 26px; }
+    .rides-block h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .rides-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .ride { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; }
+    .ride-main { flex: 1 1 260px; min-width: 0; }
+    .ride-route { margin: 0; font-weight: 700; font-size: 0.97rem; overflow-wrap: anywhere; }
+    .ride-route span { color: var(--muted); margin: 0 4px; }
+    .ride-meta { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .ride-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rides-empty { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .ride-ref { font-size: 0.9rem; color: var(--muted); margin: 0 0 12px; }
+    .ride-ref strong { color: var(--teal); letter-spacing: 0.1em; }
+    .success-extra { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+    .success-panel .success-extra .btn { width: auto; margin: 0; padding: 10px 14px; }
+    .map-note { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .map-note a { color: var(--teal); font-weight: 700; }
+    .nav-links a:not(.btn)[aria-current="true"] { color: var(--teal); }
+
+    @media (max-width: 900px) {
+      .espace-grid { grid-template-columns: 1fr; }
+      .stamps { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* ---------- Compte local : reconnaissance automatique au retour ---------- */
+    .nav-account { display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 5px 13px 5px 5px; font: 700 0.86rem var(--font-body); cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
+    .nav-account:hover { border-color: var(--teal); color: var(--teal); }
+    .nav-account .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 800 0.78rem var(--font-display); flex-shrink: 0; }
+    .nav-account.signed .avatar { background: var(--orange); color: var(--teal-dark); }
+    .account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 901px) and (max-width: 1150px) {
+      .account-name { display: none; }
+      .nav-account { padding: 5px; }
+    }
+
+    .welcome { display: none; align-items: center; flex-wrap: wrap; gap: 8px 10px; width: fit-content; max-width: 100%; margin: 0 0 14px; padding: 6px 6px 6px 14px; background: #fff; border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; color: var(--muted); box-shadow: 0 4px 14px rgba(18, 48, 74, 0.06); }
+    .welcome.show { display: flex; }
+    .welcome strong { color: var(--text); }
+    .welcome .link { background: none; border: 0; padding: 5px 10px; border-radius: 999px; color: var(--muted); font: 600 0.8rem var(--font-body); text-decoration: underline; cursor: pointer; }
+    .welcome .link:hover { color: var(--teal); }
+
+    .modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(13, 37, 64, 0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .modal-card { position: relative; width: min(470px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: var(--surface); border-radius: 24px; padding: 26px 24px; box-shadow: 0 30px 70px rgba(13, 37, 64, 0.35); animation: modal-pop 0.18s ease-out; }
+    @keyframes modal-pop { from { transform: translateY(10px) scale(0.98); opacity: 0; } }
+    .modal-card h2 { margin: 0 0 6px; font-size: 1.4rem; padding-right: 36px; }
+    .modal-card > p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; }
+    .modal-close:hover { color: var(--text); border-color: var(--teal); }
+    .modal .form-grid { gap: 12px; }
+    .modal .opt { font-weight: 500; color: var(--muted); }
+    .modal .btn { width: 100%; margin-top: 8px; }
+    .modal-error { margin: 10px 0 0; color: #b42318; font-weight: 600; font-size: 0.88rem; }
+    .modal-error:empty { display: none; }
+    .modal-foot { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .signout-btn { width: 100%; margin-top: 10px; padding: 8px; background: none; border: 0; color: var(--muted); font: 600 0.84rem var(--font-body); text-decoration: underline; cursor: pointer; }
+    .signout-btn:hover { color: #b42318; }
+
+    .toast { position: fixed; left: 16px; bottom: 16px; z-index: 110; display: flex; align-items: flex-start; gap: 12px; max-width: 340px; padding: 14px 12px 14px 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 14px; box-shadow: 0 20px 44px rgba(13, 37, 64, 0.18); animation: toast-in 0.2s ease-out; }
+    @keyframes toast-in { from { transform: translateY(10px); opacity: 0; } }
+    .toast strong { display: block; font-family: var(--font-display); font-size: 0.98rem; }
+    .toast p { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .toast button { background: none; border: 0; color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+    .toast button:hover { color: var(--text); }
+
+    .espace-signup { margin-top: 16px; }
+    .saved-note { margin: 0 0 12px; font-size: 0.86rem; color: #0a6b2d; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .toast { left: 12px; right: 12px; bottom: 86px; max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-card, .toast { animation: none; }
+    }
+
+    /* ---------- Analyse de la demande + tarification intelligente ---------- */
+    .demand .section-head p { max-width: 68ch; }
+    .demand-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .demand-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+    .demand-card h3 { margin: 0 0 16px; font-size: 1.08rem; }
+    .demand-live { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .demand-live strong { color: var(--text); }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18); animation: live-pulse 2.2s infinite; }
+    @keyframes live-pulse { 50% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); } }
+    .demand-badge { margin-left: auto; background: var(--surface-2); border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 800; color: var(--teal); }
+    .zone-list { list-style: none; margin: 0; padding: 0; }
+    .zone-row { display: grid; gap: 5px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .zone-row:first-child { border-top: 0; padding-top: 0; }
+    .zone-top { display: flex; align-items: center; gap: 10px; }
+    .zone-name { margin: 0; font: 800 1rem var(--font-display); }
+    .zone-level { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .lvl-3 .zone-level { background: #fee2e2; color: #b91c1c; }
+    .lvl-2 .zone-level { background: #ffedd5; color: #b45309; }
+    .lvl-1 .zone-level { background: #dcfce7; color: #15803d; }
+    .lvl-0 .zone-level { background: #e0f2fe; color: #0369a1; }
+    .zone-price { margin-left: auto; font: 800 0.95rem var(--font-display); color: var(--teal); white-space: nowrap; }
+    .zone-area { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .zone-meter { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .zone-meter span { display: block; height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.5s ease; }
+    .lvl-3 .zone-meter span { background: #ef4444; }
+    .lvl-2 .zone-meter span { background: var(--orange); }
+    .lvl-1 .zone-meter span { background: #22c55e; }
+    .lvl-0 .zone-meter span { background: #7dd3fc; }
+    .demand-note { margin: 16px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+    .chart { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; align-items: end; height: 148px; padding-top: 8px; }
+    .bar { position: relative; height: 100%; display: flex; align-items: flex-end; border-radius: 5px 5px 0 0; background: var(--bg); }
+    .bar-fill { display: block; width: 100%; border-radius: 5px 5px 0 0; background: var(--teal); opacity: 0.45; transition: height 0.4s ease; }
+    .bar.peak .bar-fill { background: var(--orange); opacity: 0.95; }
+    .bar.off .bar-fill { background: #22c55e; opacity: 0.8; }
+    .bar.now { box-shadow: inset 0 0 0 2px var(--teal-dark); }
+    .chart-axis { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin-top: 6px; font-size: 0.66rem; color: var(--muted); text-align: center; }
+    .chart-legend { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 0.76rem; color: var(--muted); }
+    .chart-legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-left: 8px; }
+    .chart-legend .dot:first-child { margin-left: 0; }
+    .chart-legend .dot.peak { background: var(--orange); }
+    .chart-legend .dot.off { background: #22c55e; }
+    .demand-hint { margin: 12px 0 0; font-size: 0.9rem; font-weight: 600; color: var(--text); min-height: 2.6em; }
+
+    .estimate-main { display: grid; gap: 2px; }
+    #priceWhy { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .estimate.is-peak { background: #fff7e6; border-color: var(--orange); }
+    .estimate.is-off { background: #eefbf1; border-color: #22c55e; }
+
+    @media (max-width: 900px) {
+      .demand-grid { grid-template-columns: 1fr; }
+      .chart { height: 120px; }
+    }
+
+    /* ---------- Planning hebdomadaire ---------- */
+    .planning .section-head p { max-width: 70ch; }
+    .plan-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .plan-week { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
+    .plan-week button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem; line-height: 1; }
+    .plan-week button:hover { border-color: var(--teal); color: var(--teal); }
+    .plan-margin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+    .margin-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; font: 700 0.8rem var(--font-body); cursor: pointer; }
+    .margin-btn:hover { border-color: var(--teal); }
+    .margin-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    .plan-add { display: grid; grid-template-columns: 130px 1fr 1fr 140px auto; gap: 10px 12px; align-items: end; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .plan-add label { font-size: 0.8rem; }
+    .plan-add input, .plan-add select { padding: 10px 12px; font-size: 0.92rem; }
+    .plan-add .btn { padding: 11px 18px; }
+    .plan-add .plan-student { grid-column: 1 / -1; font-size: 0.85rem; }
+    .plan-error { grid-column: 1 / -1; margin: 0; color: #b42318; font-size: 0.85rem; font-weight: 600; }
+    .plan-error:empty { display: none; }
+    #planCancel { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 0.82rem; font-weight: 600; cursor: pointer; align-self: center; }
+
+    .plan-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 1100px) {
+      .plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .day-col { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 10px; min-height: 128px; display: flex; flex-direction: column; gap: 8px; }
+    .day-col.today { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.1); }
+    .day-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .day-name { font: 800 0.78rem var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; }
+    .day-date { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    .day-add { width: 24px; height: 24px; border-radius: 8px; border: 1px dashed var(--border); background: transparent; color: var(--muted); cursor: pointer; font-size: 0.9rem; line-height: 1; }
+    .day-add:hover { border-color: var(--teal); color: var(--teal); }
+
+    .plan-trip { border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: grid; gap: 3px; background: var(--bg); }
+    .plan-trip.conflict { border-color: #ef4444; background: #fff1f1; }
+    .trip-time { font: 800 0.85rem var(--font-display); color: var(--text); }
+    .trip-time span { font-weight: 600; color: var(--muted); font-size: 0.72rem; }
+    .trip-route { margin: 0; font-size: 0.78rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .trip-route span { color: var(--muted); margin: 0 2px; }
+    .trip-meta { margin: 0; font-size: 0.7rem; color: var(--muted); }
+    .trip-actions { display: flex; gap: 8px; margin-top: 2px; }
+    .trip-actions button { border: 0; background: transparent; color: var(--muted); font: 600 0.72rem var(--font-body); cursor: pointer; padding: 0; text-decoration: underline; }
+    .trip-actions button:hover { color: var(--teal); }
+    .plan-empty { margin: 0; font-size: 0.75rem; color: var(--muted); }
+
+    .plan-foot { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 18px; align-items: start; }
+    .plan-kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; min-width: 112px; }
+    .kpi strong { display: block; font: 800 1.15rem var(--font-display); }
+    .kpi span { font-size: 0.74rem; color: var(--muted); }
+    .kpi.total { border-color: var(--orange); background: #fff7e6; }
+    .plan-conflicts { margin-top: 14px; }
+    .plan-conflicts h3 { margin: 0 0 8px; font-size: 0.95rem; }
+    .conflict-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .conflict-list li { background: #fff1f1; border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; color: #7f1d1d; }
+    .conflict-list strong { display: block; color: #991b1b; }
+    .plan-actions { display: grid; gap: 10px; }
+    .plan-actions .btn { width: 100%; }
+    .plan-actions .btn-ghost { background: transparent; color: var(--muted); font-weight: 600; padding: 10px; }
+    .plan-note { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .plan-note.ok { color: #0a6b2d; font-weight: 700; }
+    .qb-plan { margin: 8px 0 0; font-size: 0.92rem; }
+    .qb-plan a { color: var(--teal); font-weight: 700; text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .plan-add { grid-template-columns: 1fr 1fr; }
+      .plan-add .btn { grid-column: 1 / -1; }
+      .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-foot { grid-template-columns: 1fr; }
+      .plan-margin { margin-left: 0; }
+    }
+    @media (max-width: 560px) {
+      .plan-grid { grid-template-columns: 1fr; }
+      .plan-add { grid-template-columns: 1fr; }
+    }
+    /* ---------- Correctifs front-end (v2) ---------- */
+    /* 1. Surlignage du slogan : suit chaque ligne au lieu d'un gros bloc */
+    .hero h1 .slogan { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.12em; }
+
+    /* 2. Zones tactiles >= 44 px sur écran tactile */
+    @media (pointer: coarse) {
+      .chip, .margin-btn, .when-btn, .ref-row .chip, .btn-small { min-height: 44px; }
+      .chip, .margin-btn { padding-inline: 16px; }
+      .day-add { width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem; }
+      .plan-week button { width: 44px; height: 44px; }
+      .faq summary { padding-block: 24px; }
+      .menu-toggle { min-width: 44px; min-height: 44px; }
+    }
+
+    /* 3. Planning : cartes de jours compactes sur mobile */
+    @media (max-width: 560px) {
+      .day-col { min-height: 0; padding: 12px; }
+    }
+
+    /* 4. Barre d'actions mobile masquée pendant la réservation (évite le doublon + libère l'écran) */
+    body.in-form .sticky-cta { display: none; }
+    body.in-form { padding-bottom: 0; }
+
+    /* 5. Message d'aide du formulaire express */
+    .qb-hint.warn { color: #b42318; }
+    .quick-book input.invalid { border-color: #b42318; outline: 2px solid rgba(180, 35, 24, 0.25); }
+    /* Carte : boutons toujours visibles (l'iframe est parfois bloquée sur téléphone / navigateurs intégrés) */
+    .map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) {
+      .map-wrap { aspect-ratio: 4 / 3; }
+      .map-actions .btn { flex: 1 1 100%; min-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- EN-TÊTE -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#accueil" class="logo" aria-label="WASSLNI Mahdia, accueil">
+        <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0b63ce"/><path d="M24 9c-7 0-12 5.2-12 11.6C12 28.6 24 40 24 40s12-11.4 12-19.4C36 14.2 31 9 24 9z" fill="#fff"/><circle cx="24" cy="20.6" r="5" fill="#ffb703"/><path d="M10 43h28" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="logo-text"><b>WASSLNI</b><small>TAXI MOTO</small></span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#comment-ca-marche">Comment ça marche</a>
+        <a href="#zones">Tarifs</a>
+        <a href="#avis">Avis</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="nav-account" id="accountBtn" aria-haspopup="dialog">
+          <span class="avatar" id="accountAvatar" aria-hidden="true">👤</span>
+          <span class="account-name" id="accountName">S’inscrire</span>
+        </button>
+        <a href="#reserver" class="btn btn-orange btn-small">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HÉRO -->
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="welcome" id="welcome">
+              <strong id="welcomeName">Bonjour</strong>
+              <span id="welcomeMeta">Vos infos sont déjà remplies.</span>
+              <button type="button" class="link" id="welcomeSwitch">Ce n’est pas moi ?</button>
+            </span>
+            <span class="status" id="status" role="status"><i></i><span id="statusText">Lun-Sam 7h-21h, Dim 9h-18h</span></span>
+
+            <h1>
+              <span class="slogan">Win theb, nowselek !</span>
+              <span class="promise">Votre taxi moto à Mahdia, réservé en quelques clics</span>
+            </h1>
+
+            <p class="lead">Dès 3 DT, casque fourni, tarif étudiant.</p>
+
+            <form class="quick-book" id="quickBook">
+              <label>A · Départ<input type="text" id="qbFrom" placeholder="Ex. FSEG Mahdia" autocomplete="off" /></label>
+              <label>B · Destination<input type="text" id="qbTo" placeholder="Ex. Centre-ville" autocomplete="off" list="places" /></label>
+              <button type="submit" class="btn btn-orange">Voir le tarif</button>
+            </form>
+            <p class="qb-hint" id="qbHint" aria-live="polite"></p>
+            <div class="chips"><button type="button" class="chip" data-place="Centre-ville">Centre-ville</button><button type="button" class="chip" data-place="Gare">Gare</button><button type="button" class="chip" data-place="Hôpital">Hôpital</button><button type="button" class="chip" data-place="Port">Port</button><button type="button" class="chip" data-place="Hiboun">Hiboun</button><button type="button" class="chip" data-place="Rejiche">Rejiche</button></div>
+            <datalist id="places"><option value="Centre-ville"><option value="Port"><option value="Corniche"><option value="Pôles universitaires"><option value="Gare"><option value="Hôpital"><option value="Hiboun"><option value="Rejiche"><option value="Ksour Essaf"></datalist>
+            <p class="qb-alt">Vous préférez WhatsApp ? <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener">Écrivez-nous</a></p>
+            <p class="qb-plan"><a href="#planning">🗓️ Planifier toute ma semaine →</a></p>
+            <div class="social-proof" aria-label="Note moyenne 4,9 sur 5, basée sur 47 avis">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span><strong>4,9/5</strong> · 47 avis étudiants</span>
+            </div>
+          </div>
+
+          <!-- Illustration -->
+          <figure class="hero-photo">
+            <img src="images/hero.jpg" data-art="hero" alt="Motards WASSLNI en veste noire et verte sur la corniche de Mahdia, face à la mer et aux remparts" width="512" height="343" fetchpriority="high" decoding="async" />
+            <figcaption>Win theb, nowselek !</figcaption>
+          </figure>
+        </div>
+
+        <ul class="facts">
+          <li><strong>Dès 3 DT</strong>par trajet</li>
+          <li><strong>Casque</strong>fourni</li>
+          <li><strong>Étudiants</strong>tarif réduit</li>
+          <li><strong>7h – 21h</strong>dim. 9h – 18h</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AVANTAGES -->
+    <!-- COMMENT ÇA MARCHE -->
+    <section class="section band" id="comment-ca-marche">
+      <div class="container">
+        <div class="section-head"><h2>3 étapes, c’est tout</h2></div>
+        <ol class="steps">
+          <li class="step" data-n="1"><h3>Choisissez</h3><p>Départ, destination, heure.</p></li>
+          <li class="step" data-n="2"><h3>Réservez</h3><p>Formulaire ou WhatsApp.</p></li>
+          <li class="step" data-n="3"><h3>Roulez</h3><p>Confirmation sur WhatsApp.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ZONES ET TARIFS -->
+    <section class="section" id="zones">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zones et tarifs</h2>
+          <p>Tarifs de base, par trajet et pour 1 passager. Le prix final s’ajuste selon l’heure.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Zone</th>
+                <th scope="col">Lieux desservis</th>
+                <th scope="col">Tarif normal</th>
+                <th scope="col">Tarif étudiant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Zone"><strong>Zone 1</strong></td>
+                <td data-label="Lieux">Centre-ville, port, corniche, pôles universitaires, gare, hôpital</td>
+                <td data-label="Tarif normal" class="price">3 DT</td>
+                <td data-label="Tarif étudiant" class="price">2,5 DT</td>
+              </tr>
+              <tr>
+                <td data-label="Zone"><strong>Zone 2</strong></td>
+                <td data-label="Lieux">Hiboun et quartiers périphériques</td>
+                <td data-label="Tarif normal" class="price">5 DT</td>
+                <td data-label="Tarif étudiant" class="price">4,5 DT</td>
+              </tr>
+              <tr>
+                <td data-label="Zone"><strong>Zone 3</strong></td>
+                <td data-label="Lieux">Rejiche et Ksour Essaf, sur demande, selon disponibilité</td>
+                <td data-label="Tarif normal" class="price">8 DT</td>
+                <td data-label="Tarif étudiant" class="price">7 DT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note"><strong>-20 %</strong> sur la 1ère course. Paiement en espèces à l’arrivée. Le tarif final est ajusté selon la demande du moment : <a href="#demande">voir la demande en direct</a>.</p>
+        <svg class="zone-map" viewBox="0 0 480 440" role="img" aria-label="Schéma des trois zones autour du centre-ville de Mahdia : zone 1 à 3 DT, zone 2 à 5 DT, zone 3 à 8 DT">
+          <circle cx="240" cy="220" r="205" fill="#eaf4fb" stroke="#9cc4e0" stroke-dasharray="4 7"/>
+          <circle cx="240" cy="220" r="140" fill="#d4e8f6" stroke="#7fb3d8" stroke-dasharray="4 7"/>
+          <circle cx="240" cy="220" r="72" fill="#ffe3ad" stroke="#ffb703" stroke-width="1.5"/>
+          <g font-family="Manrope, system-ui, sans-serif" text-anchor="middle" font-size="13" fill="#0d2540">
+            <text x="240" y="46" font-weight="600">Zone 3 · Rejiche, Ksour Essaf</text>
+            <text x="240" y="113" font-weight="600">Zone 2 · Hiboun</text>
+            <text x="240" y="195" font-weight="700">Zone 1</text>
+            <text x="240" y="212" font-size="11">Centre-ville, port, gare</text>
+          </g>
+          <g fill="#ffb703"><rect x="212" y="56" width="56" height="24" rx="12"/><rect x="212" y="122" width="56" height="24" rx="12"/><rect x="212" y="266" width="56" height="24" rx="12"/></g>
+          <g font-family="Manrope, system-ui, sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#0d2540">
+            <text x="240" y="73">8 DT</text><text x="240" y="139">5 DT</text><text x="240" y="283">3 DT</text>
+          </g>
+          <path d="M200 242C240 252 292 246 322 214S345 196 352 180" fill="none" stroke="#0b63ce" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          <circle cx="200" cy="242" r="5" fill="#0b63ce"/>
+          <path d="M352 180m0-20a12 12 0 1 1 .01 0z" fill="#0b63ce"/><circle cx="352" cy="160" r="4.5" fill="#fff"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ANALYSE DE LA DEMANDE + TARIFICATION INTELLIGENTE -->
+    <section class="section demand" id="demande">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zones de forte demande</h2>
+          <p>WASSLNI suit les heures de pointe à Mahdia pour placer les motards au bon endroit et proposer le juste prix : +15 % maximum en pointe, −10 % en heure creuse. Jamais de mauvaise surprise.</p>
+        </div>
+
+        <div class="demand-grid">
+          <div class="demand-card">
+            <div class="demand-live">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>En direct · <strong id="demandClock">--:--</strong></span>
+              <span class="demand-badge" id="demandState">Calcul…</span>
+            </div>
+            <ul class="zone-list" id="zoneList"></ul>
+            <p class="demand-note">Estimation calculée à partir de l’heure, du jour, de la zone et de vos courses enregistrées sur cet appareil. Aucune donnée n’est envoyée à un serveur.</p>
+          </div>
+
+          <div class="demand-card">
+            <h3>Demande prévue aujourd’hui</h3>
+            <div class="chart" id="demandChart" role="img" aria-label="Demande prévue heure par heure, de 7h à 21h"></div>
+            <div class="chart-axis" id="chartAxis" aria-hidden="true"></div>
+            <p class="chart-legend"><span class="dot peak"></span> heure de pointe <span class="dot off"></span> heure creuse</p>
+            <p class="demand-hint" id="demandHint" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="avis">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ils ont testé WASSLNI</h2>
+          
+        </div>
+        <div class="reviews-summary">
+          <div class="rating-big">4,9</div>
+          <div><div class="stars">★★★★★</div><small>Basé sur 47 avis étudiants</small></div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card"><div class="stars">★★★★★</div><p>« Réservation en 2 minutes sur WhatsApp, motard ponctuel, casque nickel. Je gagne 10 min sur mon trajet quotidien. »</p><div class="review-author"><div class="review-avatar">YB</div><div><strong>Yassine B.</strong><span>Étudiant, FSEG Mahdia</span></div></div></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>« Le tarif étudiant est respecté, la confirmation arrive vite. Je recommande pour les trajets du quotidien. »</p><div class="review-author"><div class="review-avatar">IT</div><div><strong>Ines T.</strong><span>Jeune active, Mahdia</span></div></div></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>« Enfin un service fiable pour les petits trajets. Slogan confirmé : win theb, nowselek ! »</p><div class="review-author"><div class="review-avatar">AM</div><div><strong>Ahmed M.</strong><span>Habitant de Mahdia</span></div></div></article>
+        </div>
+        <div class="ugc-mini">
+          <figure class="shot"><img src="images/galerie-1.jpg" data-art="corniche" alt="Motard WASSLNI avec un client sur la corniche" loading="lazy" decoding="async" width="512" height="343" /></figure>
+          <figure class="shot"><img src="images/galerie-2.jpg" data-art="helmet" alt="Casque fourni à chaque course" loading="lazy" decoding="async" width="512" height="343" /></figure>
+          <figure class="shot"><img src="images/galerie-3.jpg" data-art="moto" alt="Moto WASSLNI à Mahdia" loading="lazy" decoding="async" width="512" height="343" /></figure>
+          <figure class="shot"><img src="images/galerie-4.jpg" data-art="medina" alt="Médina de Mahdia" loading="lazy" decoding="async" width="512" height="343" /></figure>
+          <figure class="shot"><img src="images/galerie-5.jpg" data-art="campus" alt="Étudiants devant la faculté" loading="lazy" decoding="async" width="512" height="343" /></figure>
+          <figure class="shot"><img src="images/galerie-6.jpg" data-art="group" alt="Les motards WASSLNI" loading="lazy" decoding="async" width="512" height="343" /></figure>
+        </div>
+        <p class="ugc-caption">Partagez votre trajet avec <a href="https://instagram.com/wasslni.mahdia" target="_blank" rel="noopener">#WASSLNI</a> sur Instagram.</p>
+      </div>
+    </section>
+
+    <!-- SÉCURITÉ -->
+    <section class="section" id="securite">
+      <div class="container">
+        <div class="section-head">
+          <h2>Roulez en sécurité</h2>
+          
+        </div>
+
+        <div class="safety-layout">
+          <figure class="safety-photo"><img src="images/securite.jpg" data-art="group" alt="Groupe de motards WASSLNI casqués sur la route de Mahdia" loading="lazy" decoding="async" /></figure>
+          <ul class="safety">
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>Casque fourni</h3></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>Motards identifiables</h3></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>1 passager par moto</h3></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>Code de la route respecté</h3></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>Paiement à l’arrivée</h3></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><h3>Confirmation WhatsApp</h3></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section band" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Questions fréquentes</h2>
+          
+        </div>
+
+        <div class="faq">
+          <details name="faq"><summary>Comment réserver un taxi moto à Mahdia ?</summary><p>Formulaire ou WhatsApp. Réservez 15 min à l’avance.</p></details>
+          <details name="faq"><summary>Combien coûte une course ?</summary><p>3 DT (zone 1), 5 DT (zone 2), 8 DT (zone 3). Étudiants : 2,5 / 4,5 / 7 DT.</p></details>
+          <details name="faq"><summary>Comment obtenir le tarif étudiant ?</summary><p>Montrez votre carte d’étudiant au motard.</p></details>
+          <details name="faq"><summary>Le casque est-il fourni ?</summary><p>Oui, à chaque course. Si vous avez votre propre casque, vous pouvez le porter.</p></details>
+          <details name="faq"><summary>Comment payer ma course ?</summary><p>En espèces, à l’arrivée.</p></details>
+          <details name="faq"><summary>Puis-je réserver pour un proche ?</summary><p>Oui : cochez « Je réserve pour un proche » dans le formulaire et indiquez le nom et le téléphone du passager.</p></details>
+          <details name="faq"><summary>Et si je dois annuler ?</summary><p>Écrivez-nous sur WhatsApp avec votre référence de course (WSL-…). L’annulation est gratuite jusqu’à 5 min avant l’heure prévue.</p></details>
+          <details name="faq"><summary>Allez-vous jusqu’à Rejiche et Ksour Essaf ?</summary><p>Oui, en zone 3, sur demande.</p></details>
+          <details name="faq"><summary>Quels sont vos horaires ?</summary><p>Lun-Sam 7h-21h, dim. 9h-18h.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉSERVATION -->
+    <section id="reserver" class="section reservation">
+      <div class="container reservation-grid">
+        <div class="reservation-info">
+          <h2>Réserver</h2>
+          <p>Nous confirmons par WhatsApp.</p>
+          <ul class="info-list">
+            <li>✅ Dès 3 DT, casque fourni</li>
+            <li>🎁 -20 % sur la 1ère course</li>
+            <li>📍 Partagez votre position</li>
+          </ul>
+          <figure class="side-photo"><img src="images/reservation.jpg" data-art="medina" alt="Corniche de Mahdia et porte bleue de la médina" loading="lazy" decoding="async" /></figure>
+        </div>
+
+        <div class="form-card">
+        <form id="reservationForm" novalidate>
+          <div class="form-grid">
+            <label>
+              Nom
+              <input type="text" name="nom" placeholder="Votre nom" autocomplete="name" required />
+            </label>
+
+            <label>
+              Téléphone
+              <input type="tel" name="telephone" placeholder="Ex. 22 333 444" autocomplete="tel" inputmode="tel" required />
+            </label>
+
+            <label>
+              Départ
+              <input type="text" name="depart" placeholder="Ex. FSEG Mahdia" required />
+            </label>
+
+            <label>
+              Destination
+              <input type="text" name="destination" placeholder="Ex. Centre-ville" list="places" required />
+            </label>
+
+            <div class="when full" role="group" aria-label="Quand ?">
+              <button type="button" class="when-btn active" data-when="now">⚡ Dès que possible</button>
+              <button type="button" class="when-btn" data-when="later">🗓️ Plus tard</button>
+            </div>
+            <label id="dateLabel" hidden>Date<input type="date" name="date" id="dateInput" /></label>
+            <label id="timeLabel" hidden>Heure<input type="time" name="heure" /></label>
+
+            <label class="full">
+              Zone de destination
+              <select name="zone" id="zoneSelect" required>
+                <option value="">Choisir une zone</option>
+                <option value="1">Zone 1 : centre-ville, port, corniche, pôles universitaires, gare, hôpital</option>
+                <option value="2">Zone 2 : Hiboun et quartiers périphériques</option>
+                <option value="3">Zone 3 : Rejiche, Ksour Essaf (sur demande)</option>
+                <option value="0">Je ne sais pas, WASSLNI me confirmera</option>
+              </select>
+            </label>
+
+            <label class="check full"><input type="checkbox" name="pourProche" id="otherCheck" />Je réserve pour un proche</label>
+            <label id="otherName" hidden>Nom du passager<input type="text" name="passager" placeholder="Personne qui voyage" /></label>
+            <label id="otherPhone" hidden>Téléphone du passager<input type="tel" name="telPassager" inputmode="tel" placeholder="Ex. 22 333 444" /></label>
+
+            <div class="locate full">
+              <button type="button" class="btn btn-locate" id="locateBtn">📍 Partager ma position</button>
+              <span id="locateStatus" role="status">Optionnel : le motard vous retrouve plus vite.</span>
+            </div>
+
+            <label class="check full">
+              <input type="checkbox" name="etudiant" id="studentCheck" />
+              Étudiant(e) avec carte
+            </label>
+
+            <label class="check full">
+              <input type="checkbox" name="premiere" id="firstCheck" />
+              1ère course (-20 %)
+            </label>
+
+            <div class="estimate full" aria-live="polite">
+              <span class="estimate-main">
+                <span id="estimateLabel">Tarif estimé</span>
+                <small id="priceWhy">Tarif normal</small>
+              </span>
+              <strong id="estimateValue">à partir de 3 DT</strong>
+            </div>
+          </div>
+
+          <p class="form-note">Vous serez redirigé vers WhatsApp.</p>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button type="submit" class="btn btn-orange">
+            Réserver maintenant sur WhatsApp
+          </button>
+        </form>
+
+        <div class="success-panel" id="successPanel">
+          <div class="ok-mark">✓</div>
+          <h3>Merci<span id="succName"></span> ! Votre demande est prête 🏍️</h3>
+          <p>Si WhatsApp ne s’est pas ouvert, cliquez ci-dessous pour confirmer votre course.</p>
+          <p class="ride-ref">Référence : <strong id="rideRef">…</strong></p>
+          <p class="saved-note" id="savedNote" hidden>✅ Vos infos sont enregistrées sur cet appareil : on vous reconnaîtra la prochaine fois.</p>
+          <div class="offre">🎁 -20 % sur votre 1ère course : <strong>WELCOME20</strong></div>
+          <a id="whatsappConfirmBtn" class="btn btn-orange" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+          <a id="shareRideBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">👥 Partager mon trajet avec un proche</a>
+          <div class="success-extra">
+            <button type="button" class="btn btn-ghost" id="icsBtn" hidden>🗓️ Ajouter à mon agenda</button>
+            <button type="button" class="btn btn-ghost" id="copyBtn">📋 Copier le récap</button>
+            <a class="btn btn-ghost" href="#espace">⭐ Ma fidélité</a>
+          </div>
+          <button type="button" class="btn btn-ghost" id="newRideBtn">Nouvelle course</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ESPACE CLIENT : FIDÉLITÉ, PARRAINAGE, HISTORIQUE (données locales, sans compte) -->
+    <section class="section band" id="espace">
+      <div class="container">
+        <div class="section-head">
+          <h2>Votre espace fidélité</h2>
+          <p>Tampons, parrainage et dernières courses : tout reste sur cet appareil, sans compte à créer.</p>
+        </div>
+
+        <div class="espace-grid">
+          <article class="espace-card">
+            <div class="espace-head">
+              <div>
+                <h3>10 courses = 1 offerte</h3>
+                <p>Une course zone 1 offerte, utilisable quand vous voulez.</p>
+              </div>
+              <p class="loyalty-count"><strong id="stampCount">0</strong><span>/ 10</span></p>
+            </div>
+            <div class="stamps" id="stamps" aria-hidden="true"></div>
+            <p class="espace-note" id="loyaltyNote">Réservez depuis ce site : chaque course ajoute un tampon automatiquement.</p>
+            <button type="button" class="btn btn-orange btn-small espace-signup" id="espaceSignup">Créer mon compte gratuit</button>
+          </article>
+
+          <article class="espace-card reference-card">
+            <h3>Parrainez un ami</h3>
+            <p>Votre ami a <strong>-20 %</strong> sur sa 1re course. Vous gagnez <strong>1 course offerte</strong> dès qu’il roule avec nous.</p>
+            <div class="ref-row">
+              <code id="refCode">…</code>
+              <button type="button" class="chip" id="copyRef">Copier</button>
+            </div>
+            <a class="btn btn-orange btn-small" id="shareRef" href="#" target="_blank" rel="noopener">Partager mon code</a>
+          </article>
+        </div>
+
+        <div class="rides-block">
+          <h3>Mes dernières courses</h3>
+          <ul class="rides-list" id="ridesList"></ul>
+          <p class="rides-empty" id="ridesEmpty">Aucune course enregistrée pour l’instant. Après votre première réservation, elle s’affichera ici pour être refaite en un clic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNING HEBDOMADAIRE -->
+    <section class="section planning" id="planning">
+      <div class="container">
+        <div class="section-head">
+          <h2>Planifiez toute votre semaine</h2>
+          <p>Ajoutez vos trajets une seule fois : WASSLNI calcule l’heure de départ idéale (durée du trajet + marge de sécurité), repère les conflits, puis transforme tout le planning en réservations en un clic.</p>
+        </div>
+
+        <div class="plan-toolbar">
+          <div class="plan-week">
+            <button type="button" id="planPrev" aria-label="Semaine précédente">‹</button>
+            <span id="planWeekLabel">Cette semaine</span>
+            <button type="button" id="planNext" aria-label="Semaine suivante">›</button>
+          </div>
+          <div class="plan-margin" role="group" aria-label="Marge de sécurité">
+            <span>Marge de sécurité</span>
+            <button type="button" class="margin-btn" data-margin="5">5 min</button>
+            <button type="button" class="margin-btn active" data-margin="10">10 min</button>
+            <button type="button" class="margin-btn" data-margin="15">15 min</button>
+          </div>
+        </div>
+
+        <form class="plan-add" id="planForm" novalidate>
+          <label>Jour
+            <select id="planDay">
+              <option value="1">Lundi</option>
+              <option value="2">Mardi</option>
+              <option value="3">Mercredi</option>
+              <option value="4">Jeudi</option>
+              <option value="5">Vendredi</option>
+              <option value="6">Samedi</option>
+              <option value="0">Dimanche</option>
+            </select>
+          </label>
+          <label>Départ<input type="text" id="planFrom" placeholder="Ex. FSEG Mahdia" autocomplete="off" /></label>
+          <label>Destination<input type="text" id="planTo" placeholder="Ex. Centre-ville" list="places" autocomplete="off" /></label>
+          <label>Arrivée souhaitée<input type="time" id="planArrive" value="08:30" /></label>
+          <button type="submit" class="btn btn-orange" id="planSubmit">Ajouter</button>
+          <label class="check plan-student"><input type="checkbox" id="planStudent" /> Tarif étudiant</label>
+          <button type="button" id="planCancel" hidden>Annuler la modification</button>
+          <p class="plan-error" id="planError" role="alert"></p>
+        </form>
+
+        <div class="plan-grid" id="planGrid" aria-live="polite"></div>
+
+        <div class="plan-foot">
+          <div>
+            <div class="plan-kpis" id="planKpis"></div>
+            <div class="plan-conflicts" id="planConflicts"></div>
+          </div>
+          <div class="plan-actions">
+            <button type="button" class="btn btn-orange" id="planConfirmAll">Confirmer tout le planning</button>
+            <button type="button" class="btn btn-outline" id="planIcs">🗓️ Ajouter à mon agenda</button>
+            <button type="button" class="btn btn-ghost" id="planReset">Tout effacer</button>
+            <p class="plan-note" id="planNote">Aucune réservation n’est envoyée avant votre confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motards">
+      <div class="container">
+        <div class="driver-cta">
+          <div>
+            <h2>Vous avez une moto ?</h2>
+            <p>Rejoignez les motards WASSLNI via WhatsApp.</p>
+          </div>
+          <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite devenir motard partenaire à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener" class="btn btn-outline">Devenir motard</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-wrap">
+          <h2>-20 % sur votre première course</h2>
+          <p>Recevez l’offre de bienvenue par WhatsApp.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Votre e-mail</label>
+            <input type="email" id="newsletterEmail" name="email" placeholder="Votre e-mail" autocomplete="email" required />
+            <button type="submit">Recevoir l’offre</button>
+          </form>
+          <p class="newsletter-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contactez WASSLNI</h2>
+          
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>📱 WhatsApp</h3>
+            <p>Réservation rapide.</p>
+            <div class="contact-links">
+              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai une question." href="https://wa.me/21600000000" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite modifier ou annuler ma course. Référence : " href="https://wa.me/21600000000" target="_blank" rel="noopener">Modifier / annuler une course</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai oublié un objet dans la moto." href="https://wa.me/21600000000" target="_blank" rel="noopener">Objet oublié dans la moto</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, je voudrais un tarif pour un trajet." href="https://wa.me/21600000000" target="_blank" rel="noopener">Demander un tarif</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>📸 Réseaux sociaux</h3>
+            <p>Suivez nos offres.</p>
+            <div class="contact-links">
+              <a href="https://instagram.com/wasslni.mahdia" target="_blank" rel="noopener">Instagram · @wasslni.mahdia</a>
+              <a href="https://facebook.com/wasslni.mahdia" target="_blank" rel="noopener">Facebook · @wasslni.mahdia</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>🕒 Horaires et zone</h3>
+            <ul>
+              <li><span>Lundi – Samedi</span><strong>7h – 21h</strong></li>
+              <li><span>Dimanche</span><strong>9h – 18h</strong></li>
+              <li><span>Zone</span><strong>Mahdia, Tunisie</strong></li>
+            </ul>
+          </article>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Carte de Mahdia, Tunisie" src="https://www.google.com/maps?q=Mahdia,Tunisia&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-orange btn-small" href="https://www.google.com/maps/search/?api=1&query=Mahdia%2C+Tunisie" target="_blank" rel="noopener">📍 Ouvrir dans Google Maps</a>
+          <a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=Mahdia%2C+Tunisie" target="_blank" rel="noopener">🧭 Itinéraire</a>
+        </div>
+        <p class="map-note">La carte ne s’affiche pas ? Utilisez les boutons ci-dessus. Nous roulons dans tout Mahdia et sa périphérie.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE / CONTACT -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>WASSLNI</h3>
+          <p>Win theb, nowselek !</p>
+          <p>Taxi moto à Mahdia, sur réservation.</p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <div class="footer-links">
+            <a href="#accueil">Accueil</a>
+            <a href="#comment-ca-marche">Comment ça marche</a>
+            <a href="#zones">Zones et tarifs</a>
+            <a href="#demande">Demande en direct</a>
+            <a href="#planning">Planning de la semaine</a>
+            <a href="#avis">Avis</a>
+            <a href="#espace">Fidélité</a>
+            <a href="#faq">Questions fréquentes</a>
+            <a href="#reserver">Réserver</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a data-wa href="https://wa.me/21600000000" target="_blank" rel="noopener">WhatsApp : <span id="waDisplay">+216 XX XXX XXX</span></a>
+            <a href="https://instagram.com/wasslni.mahdia" target="_blank" rel="noopener">Instagram : @wasslni.mahdia</a>
+            <a href="https://facebook.com/wasslni.mahdia" target="_blank" rel="noopener">Facebook : @wasslni.mahdia</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© WASSLNI, Taxi Moto à Mahdia</span>
+        <span>Site vitrine, projet Marketing digital, FSEG Mahdia</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" aria-label="Actions rapides">
+    <a href="#reserver" class="btn btn-orange">Réserver</a>
+    <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+    <a data-tel href="tel:+21600000000" class="btn btn-outline">Appeler</a>
+  </div>
+
+  <!-- COMPTE LOCAL : inscription + reconnaissance automatique au retour -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="accountTitle">Créer mon compte</h2>
+      <p id="accountIntro">Pas de mot de passe : vos infos restent sur cet appareil et remplissent vos réservations automatiquement.</p>
+      <form id="accountForm" novalidate>
+        <div class="form-grid">
+          <label class="full">
+            Nom et prénom
+            <input type="text" name="nom" id="accountNom" placeholder="Ex. Yassine Ben Ali" autocomplete="name" required />
+          </label>
+          <label class="full">
+            Téléphone WhatsApp
+            <input type="tel" name="tel" id="accountTel" placeholder="Ex. 22 333 444" inputmode="tel" autocomplete="tel" required />
+          </label>
+          <label class="full">
+            E-mail <span class="opt">(optionnel)</span>
+            <input type="email" name="email" id="accountEmail" placeholder="vous@exemple.tn" autocomplete="email" />
+          </label>
+        </div>
+        <p class="modal-error" id="accountError" role="alert"></p>
+        <button type="submit" class="btn btn-orange" id="accountSubmit">Créer mon compte</button>
+        <button type="button" class="signout-btn" id="accountSignout" hidden>Se déconnecter de cet appareil</button>
+        <p class="modal-foot">Aucune donnée n’est envoyée à un serveur.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MESSAGE DE BIENVENUE (reconnaissance automatique) -->
+  <div class="toast" id="welcomeToast" role="status" aria-live="polite" hidden>
+    <div>
+      <strong id="toastTitle">Bonjour</strong>
+      <p id="toastText">Vos infos sont déjà remplies.</p>
+    </div>
+    <button type="button" id="toastClose" aria-label="Fermer le message">✕</button>
+  </div>
+
+  <script>
+    // ===== ⚠️ À MODIFIER : numéro WhatsApp au format international, sans + ni espaces =====
+    const CONFIG = {
+      whatsapp: "21600000000",
+      affichage: "+216 XX XXX XXX"
+    };
+
+    // Tous les liens WhatsApp du site utilisent le même numéro
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      const text = el.dataset.waText;
+      el.href = "https://wa.me/" + CONFIG.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+    });
+    document.getElementById("waDisplay").textContent = CONFIG.affichage;
+    document.querySelectorAll("[data-tel]").forEach((el) => { el.href = "tel:+" + CONFIG.whatsapp; });
+
+    // Menu mobile
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
+    menuToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+    // ===== Horaires (heure de Tunis) =====
+    const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+    function hoursFor(dow) {
+      return dow === 0 ? [9 * 60, 18 * 60] : [7 * 60, 21 * 60];
+    }
+
+    function tunisNow() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Tunis", weekday: "short", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      const get = (type) => parts.find((p) => p.type === type).value;
+      return {
+        dow: DAYS[get("weekday")],
+        minutes: parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10),
+        ymd: get("year") + "-" + get("month") + "-" + get("day")
+      };
+    }
+
+    function updateStatus() {
+      const now = tunisNow();
+      const [open, close] = hoursFor(now.dow);
+      const box = document.getElementById("status");
+      const text = document.getElementById("statusText");
+      box.classList.remove("open", "closed");
+
+      if (now.minutes >= open && now.minutes < close) {
+        box.classList.add("open");
+        text.textContent = "Ouvert maintenant, jusqu’à " + close / 60 + "h";
+      } else if (now.minutes < open) {
+        box.classList.add("closed");
+        text.textContent = "Fermé, ouverture à " + open / 60 + "h";
+      } else {
+        box.classList.add("closed");
+        text.textContent = "Fermé, réouverture demain à " + hoursFor((now.dow + 1) % 7)[0] / 60 + "h";
+      }
+    }
+    updateStatus();
+    setInterval(updateStatus, 60000); // le badge « Ouvert / Fermé » reste juste si l’onglet reste ouvert
+
+    // ===== Formulaire =====
+    const form = document.getElementById("reservationForm");
+    const dateInput = document.getElementById("dateInput");
+    const zoneSelect = document.getElementById("zoneSelect");
+    const studentCheck = document.getElementById("studentCheck");
+    const errorBox = document.getElementById("formError");
+    const estimateLabel = document.getElementById("estimateLabel");
+    const estimateValue = document.getElementById("estimateValue");
+    const priceWhy = document.getElementById("priceWhy");
+    const estimateBox = estimateValue.closest(".estimate");
+
+    const PRICES = { 1: [3, 2.5], 2: [5, 4.5], 3: [8, 7] }; // [tarif de base, tarif étudiant]
+    const fmt = (n) => String(n).replace(".", ",") + " DT";
+
+    // ===== Tarification intelligente =====
+    // Le tarif suit la demande : +15 % max en heure de pointe, −10 % en heure creuse.
+    // Plafond dur : jamais plus de +20 % ni moins de −15 % par rapport au tarif de base.
+    const PRICE_CAP = { high: 1.2, low: 0.85 };
+    const DEMAND_RULES = [
+      { from: 7, to: 9.5, factor: 1.15, label: "pointe du matin" },
+      { from: 9.5, to: 11.5, factor: 0.9, label: "heure creuse" },
+      { from: 11.5, to: 13.5, factor: 1.12, label: "pointe de midi" },
+      { from: 13.5, to: 16.5, factor: 0.9, label: "heure creuse" },
+      { from: 17, to: 20, factor: 1.15, label: "pointe du soir" },
+      { from: 20, to: 21, factor: 0.9, label: "heure creuse" }
+    ];
+
+    let whenMode = "now";
+
+    function factorFor(dow, minutes) {
+      if (dow === 0) return { factor: 0.95, label: "tarif du dimanche" };
+      const hour = minutes / 60;
+      const rule = DEMAND_RULES.find((r) => hour >= r.from && hour < r.to);
+      return rule || { factor: 1, label: "tarif normal" };
+    }
+
+    function priceFactor() {
+      if (whenMode === "later") {
+        const day = dateInput.value;
+        const time = form.elements.heure.value;
+        if (day && time) {
+          const d = day.split("-").map(Number);
+          const t = time.split(":").map(Number);
+          const dow = new Date(d[0], d[1] - 1, d[2]).getDay();
+          return factorFor(dow, t[0] * 60 + t[1]);
+        }
+      }
+      const now = tunisNow();
+      return factorFor(now.dow, now.minutes);
+    }
+
+    function cappedFactor(rule) {
+      return Math.min(PRICE_CAP.high, Math.max(PRICE_CAP.low, rule.factor));
+    }
+
+    function smartPrice(base) {
+      return Math.round(base * cappedFactor(priceFactor()) * 10) / 10;
+    }
+
+    function priceLabel(rule) {
+      const pct = Math.round((cappedFactor(rule) - 1) * 100);
+      if (pct > 0) return "+" + pct + " % · " + rule.label;
+      if (pct < 0) return "−" + Math.abs(pct) + " % · " + rule.label;
+      return "tarif normal";
+    }
+
+    const today = tunisNow().ymd;
+    function todayYmd() { return tunisNow().ymd; }
+    dateInput.value = today;
+    dateInput.min = today;
+
+    function basePrice() {
+      const zone = zoneSelect.value;
+      if (!PRICES[zone]) return null;
+      return PRICES[zone][studentCheck.checked ? 1 : 0];
+    }
+
+    function currentEstimate() {
+      const base = basePrice();
+      return base === null ? null : smartPrice(base);
+    }
+
+    function updateEstimate() {
+      const base = basePrice();
+      const rule = priceFactor();
+      const pct = Math.round((cappedFactor(rule) - 1) * 100);
+      estimateBox.classList.toggle("is-peak", pct > 0);
+      estimateBox.classList.toggle("is-off", pct < 0);
+
+      if (base === null) {
+        estimateLabel.textContent = "Tarif estimé";
+        estimateValue.textContent = "à partir de " + fmt(smartPrice(studentCheck.checked ? 2.5 : 3));
+        priceWhy.textContent = priceLabel(rule);
+        return;
+      }
+      estimateLabel.textContent = "Tarif estimé" + (zoneSelect.value === "3" ? " (sur demande)" : "");
+      estimateValue.textContent = fmt(smartPrice(base));
+      priceWhy.textContent = "Base " + fmt(base) + " · " + priceLabel(rule);
+    }
+    zoneSelect.addEventListener("change", updateEstimate);
+    studentCheck.addEventListener("change", updateEstimate);
+    form.elements.heure.addEventListener("change", updateEstimate);
+    dateInput.addEventListener("change", updateEstimate);
+    updateEstimate();
+
+    function validate(data) {
+      if (data.get("pourProche") && !String(data.get("passager")).trim()) return "Indiquez le nom de la personne qui voyage.";
+      const phone = String(data.get("telephone")).replace(/[\s.\-()]/g, "");
+      if (!/^(?:\+216|00216|216)?\d{8}$/.test(phone)) {
+        return "Numéro de téléphone invalide. Exemple : 22 333 444.";
+      }
+      const phonePassager = String(data.get("telPassager") || "").replace(/[\s.\-()]/g, "");
+      if (data.get("pourProche") && phonePassager && !/^(?:\+216|00216|216)?\d{8}$/.test(phonePassager)) {
+        return "Numéro du passager invalide. Exemple : 22 333 444.";
+      }
+
+      if (whenMode === "now") {
+        const n = tunisNow();
+        const [o, c] = hoursFor(n.dow);
+        return n.minutes >= o && n.minutes < c ? "" : "WASSLNI est fermé pour le moment. Choisissez « Plus tard ».";
+      }
+      const date = String(data.get("date"));
+      const time = String(data.get("heure"));
+      if (!date || !time) return "Choisissez la date et l’heure de votre course.";
+
+      const now = tunisNow();
+      if (date < now.ymd) return "La date choisie est déjà passée.";
+
+      const [y, m, d] = date.split("-").map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      const [open, close] = hoursFor(dow);
+      const [hh, mm] = time.split(":").map(Number);
+      const minutes = hh * 60 + mm;
+
+      if (minutes < open || minutes > close) {
+        return dow === 0
+          ? "Le dimanche, WASSLNI roule de 9h à 18h."
+          : "Du lundi au samedi, WASSLNI roule de 7h à 21h.";
+      }
+      if (date === now.ymd && minutes < now.minutes + 15) {
+        return "Réservez au moins 15 minutes à l’avance.";
+      }
+      return "";
+    }
+
+    // ===== Localisation du client =====
+    const locateBtn = document.getElementById("locateBtn");
+    const locateStatus = document.getElementById("locateStatus");
+    let position = null;
+
+    locateBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locateStatus.textContent = "Localisation indisponible sur cet appareil. Écrivez votre adresse dans Départ.";
+        return;
+      }
+      locateBtn.disabled = true;
+      locateStatus.textContent = "Recherche de votre position…";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          position = {
+            lat: pos.coords.latitude.toFixed(6),
+            lng: pos.coords.longitude.toFixed(6),
+            acc: Math.round(pos.coords.accuracy)
+          };
+          locateBtn.disabled = false;
+          locateBtn.textContent = "📍 Position partagée ✓";
+          locateStatus.textContent = "Position enregistrée (précision ±" + position.acc + " m). Elle sera envoyée avec votre message.";
+          if (!form.elements.depart.value.trim()) form.elements.depart.value = "Ma position actuelle";
+        },
+        (err) => {
+          locateBtn.disabled = false;
+          locateStatus.textContent =
+            err.code === 1 ? "Autorisation refusée. Activez la localisation du navigateur ou écrivez votre adresse dans Départ." :
+            err.code === 3 ? "Délai dépassé. Réessayez en extérieur ou écrivez votre adresse dans Départ." :
+            "Position introuvable. Écrivez votre adresse dans Départ.";
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      errorBox.textContent = ""; // évite d'afficher une ancienne erreur si la validation native bloque
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const error = validate(data);
+      errorBox.textContent = error;
+      if (error) return;
+
+      const zone = data.get("zone");
+      try { localStorage.setItem("wasslni", JSON.stringify({ nom: data.get("nom"), tel: data.get("telephone") })); } catch (e) {}
+      const zoneText = zone === "0" ? "à confirmer" : "Zone " + zone;
+      const price = currentEstimate();
+
+      // Référence de course : sert au suivi WhatsApp, à l’annulation et à la fidélité
+      const ride = {
+        ref: newRef(),
+        at: new Date().toISOString(),
+        depart: String(data.get("depart") || "").slice(0, 80),
+        dest: String(data.get("destination") || "").slice(0, 80),
+        zone: zoneText,
+        price: price === null ? "" : fmt(price),
+        when: whenMode === "now" ? "" : String(data.get("date")) + "T" + String(data.get("heure"))
+      };
+
+      const lines = [
+        "Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia.",
+        "",
+        "Référence : " + ride.ref,
+        "Nom : " + data.get("nom"),
+        "Téléphone : " + data.get("telephone"),
+        "Départ : " + data.get("depart"),
+        "Destination : " + data.get("destination"),
+        "Zone : " + zoneText,
+        whenMode === "now" ? "Quand : dès que possible" : "Quand : " + data.get("date") + " à " + data.get("heure"),
+        "Tarif étudiant : " + (data.get("etudiant") ? "oui" : "non"),
+        "Première course (-20 %) : " + (data.get("premiere") ? "oui" : "non")
+      ];
+      if (price !== null) {
+        const rule = priceFactor();
+        const pct = Math.round((cappedFactor(rule) - 1) * 100);
+        lines.push("Tarif estimé : " + fmt(price) + (pct ? " (" + (pct > 0 ? "+" : "−") + Math.abs(pct) + " % · " + rule.label + ")" : ""));
+      }
+      if (position) lines.push("Ma position : https://www.google.com/maps?q=" + position.lat + "," + position.lng);
+      if (data.get("pourProche")) lines.push("Passager : " + data.get("passager") + (data.get("telPassager") ? " (" + data.get("telPassager") + ")" : ""));
+      lines.push("", "Merci de me confirmer la course.");
+
+      const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+
+      // Enregistrement local : historique, re-réservation en 1 clic, tampons de fidélité
+      saveRides([ride].concat(loadRides()));
+      lastRide = ride;
+      rideRefEl.textContent = ride.ref;
+      icsBtn.hidden = !ride.when;
+      renderLoyalty();
+      renderRides();
+
+      // Reconnaissance : la personne qui réserve devient un client connu de cet appareil
+      const wasKnown = !!profile;
+      if (!profile) {
+        storeProfile({
+          nom: String(data.get("nom") || "").trim(),
+          tel: String(data.get("telephone") || "").trim(),
+          email: "",
+          since: new Date().toISOString(),
+          source: "reservation"
+        });
+        renderAccount();
+      }
+      const succNameEl = document.getElementById("succName");
+      const savedNoteEl = document.getElementById("savedNote");
+      if (succNameEl) succNameEl.textContent = profile ? " " + firstName(profile.nom) : "";
+      if (savedNoteEl) {
+        savedNoteEl.hidden = false;
+        savedNoteEl.textContent = wasKnown
+          ? "✅ Vos infos sont enregistrées sur cet appareil : on vous reconnaîtra la prochaine fois."
+          : "✅ Compte créé automatiquement : à votre prochaine visite, votre nom et votre numéro seront déjà remplis.";
+      }
+
+      form.style.display = "none";
+      successPanel.classList.add("show");
+      whatsappConfirmBtn.href = url;
+      const share = ["Je pars en taxi moto WASSLNI à Mahdia.", "De : " + data.get("depart"), "Vers : " + data.get("destination"), (whenMode === "now" ? "Départ dès que possible" : "Le " + data.get("date") + " à " + data.get("heure"))];
+      if (position) share.push("Ma position : https://www.google.com/maps?q=" + position.lat + "," + position.lng);
+      document.getElementById("shareRideBtn").href = "https://wa.me/?text=" + encodeURIComponent(share.join("\n"));
+      window.open(url, "_blank"); // si le popup est bloqué, le client clique sur « Ouvrir WhatsApp »
+    });
+
+    const successPanel = document.getElementById("successPanel");
+    const whatsappConfirmBtn = document.getElementById("whatsappConfirmBtn");
+
+    document.getElementById("newRideBtn").addEventListener("click", () => {
+      form.reset();
+      dateInput.value = todayYmd();
+      dateInput.min = todayYmd();
+      position = null;
+      lastRide = null;
+      rideRefEl.textContent = "…";
+      icsBtn.hidden = true;
+      document.getElementById("savedNote").hidden = true;
+      document.getElementById("succName").textContent = "";
+      locateBtn.textContent = "📍 Partager ma position";
+      locateStatus.textContent = "Optionnel : le motard vous retrouve plus vite.";
+      updateEstimate();
+      form.style.display = "";
+      successPanel.classList.remove("show");
+      errorBox.textContent = "";
+      toggleOther();
+      setWhen("now");
+      // un client reconnu n’a pas à retaper ses coordonnées
+      if (profile) {
+        form.elements.nom.value = profile.nom || "";
+        form.elements.telephone.value = profile.tel || "";
+      }
+      form.elements.nom.focus({ preventScroll: true });
+    });
+
+    // ===== Réservation express (A → B) =====
+    document.getElementById("quickBook").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const qbFromEl = document.getElementById("qbFrom");
+      const qbToEl = document.getElementById("qbTo");
+      const qbHintEl = document.getElementById("qbHint");
+      [qbFromEl, qbToEl].forEach((el) => el.classList.remove("invalid"));
+      qbHintEl.classList.remove("warn");
+      const missing = [qbFromEl, qbToEl].filter((el) => !el.value.trim());
+      if (missing.length) {
+        missing.forEach((el) => el.classList.add("invalid"));
+        qbHintEl.classList.add("warn");
+        qbHintEl.textContent = missing.length === 2 ? "Indiquez votre départ et votre destination." : (missing[0] === qbFromEl ? "Indiquez votre point de départ." : "Indiquez votre destination.");
+        missing[0].focus();
+        return;
+      }
+      form.elements.depart.value = qbFromEl.value.trim();
+      form.elements.destination.value = qbToEl.value.trim();
+      const z = zoneFor(form.elements.destination.value);
+      if (z) { zoneSelect.value = z; updateEstimate(); }
+      else { qbHintEl.textContent = "Lieu non reconnu : choisissez la zone dans le formulaire (ou on la confirme sur WhatsApp)."; }
+      document.getElementById("reserver").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => zoneSelect.focus({ preventScroll: true }), 600);
+    });
+
+    // ===== Lieux, zone automatique, « Quand ? », infos mémorisées =====
+    const PLACES = [[/centre/, 1], [/\bport\b/, 1], [/corniche/, 1], [/\bgare\b/, 1], [/h[oô]pital/, 1], [/universit/, 1], [/hiboun/, 2], [/rejiche/, 3], [/ksour/, 3]];
+    function zoneFor(text) {
+      const t = String(text).toLowerCase();
+      const hit = PLACES.find(([re]) => re.test(t));
+      return hit ? String(hit[1]) : "";
+    }
+
+    const qbTo = document.getElementById("qbTo");
+    const qbHint = document.getElementById("qbHint");
+    function showHint() {
+      const z = zoneFor(qbTo.value);
+      qbHint.textContent = z
+        ? "Zone " + z + " · " + fmt(smartPrice(PRICES[z][0])) + " (étudiant " + fmt(smartPrice(PRICES[z][1])) + ")"
+        : "";
+    }
+    qbTo.addEventListener("input", () => { qbTo.classList.remove("invalid"); qbHint.classList.remove("warn"); showHint(); });
+    document.getElementById("qbFrom").addEventListener("input", (e) => e.target.classList.remove("invalid"));
+    document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { qbTo.value = c.dataset.place; showHint(); }));
+    form.elements.destination.addEventListener("input", () => {
+      const z = zoneFor(form.elements.destination.value);
+      if (z) { zoneSelect.value = z; updateEstimate(); }
+    });
+
+    function setWhen(mode) {
+      whenMode = mode;
+      document.querySelectorAll(".when-btn").forEach((b) => b.classList.toggle("active", b.dataset.when === mode));
+      document.getElementById("dateLabel").hidden = mode === "now";
+      document.getElementById("timeLabel").hidden = mode === "now";
+      updateEstimate(); // le tarif dépend de l’heure demandée
+    }
+    document.querySelectorAll(".when-btn").forEach((b) => b.addEventListener("click", () => setWhen(b.dataset.when)));
+
+    // Si WASSLNI est fermé, on propose directement « Plus tard » à la prochaine ouverture
+    (function presetNextOpening() {
+      const now = tunisNow();
+      const [open, close] = hoursFor(now.dow);
+      if (now.minutes >= open && now.minutes < close) return;
+      const [y, m, d] = now.ymd.split("-").map(Number);
+      const base = new Date(y, m - 1, d);
+      let dayOffset = now.minutes < open ? 0 : 1;
+      base.setDate(base.getDate() + dayOffset);
+      const pad = (n) => String(n).padStart(2, "0");
+      const openMin = hoursFor(base.getDay())[0];
+      dateInput.value = base.getFullYear() + "-" + pad(base.getMonth() + 1) + "-" + pad(base.getDate());
+      form.elements.heure.value = pad(Math.floor(openMin / 60)) + ":" + pad(openMin % 60);
+      setWhen("later");
+    })();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("wasslni") || "{}");
+      if (saved.nom) form.elements.nom.value = saved.nom;
+      if (saved.tel) form.elements.telephone.value = saved.tel;
+    } catch (e) {}
+
+    // ===== Réserver pour un proche =====
+    const otherCheck = document.getElementById("otherCheck");
+    function toggleOther() {
+      document.getElementById("otherName").hidden = !otherCheck.checked;
+      document.getElementById("otherPhone").hidden = !otherCheck.checked;
+    }
+    otherCheck.addEventListener("change", toggleOther);
+
+    // ===== Newsletter =====
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterMsg = document.getElementById("newsletterMsg");
+    newsletterForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = newsletterForm.email.value.trim();
+      newsletterMsg.classList.remove("error");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        newsletterMsg.textContent = "Merci d’entrer une adresse e-mail valide.";
+        newsletterMsg.classList.add("error");
+        return;
+      }
+      newsletterMsg.textContent = "Merci ! Votre offre de bienvenue vous attend sur WhatsApp.";
+      newsletterForm.reset();
+      const text = "Bonjour WASSLNI, je souhaite recevoir l’offre de bienvenue (-20 %). Mon e-mail : " + email;
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank");
+    });
+
+    // ===== Fidélité, parrainage, historique (100 % local, aucun compte) =====
+    const STORE = { rides: "wasslni.rides", ref: "wasslni.ref" };
+    const LOYALTY_GOAL = 10; // 10 courses = 1 course offerte (zone 1)
+    const rideRefEl = document.getElementById("rideRef");
+    const icsBtn = document.getElementById("icsBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const stampsEl = document.getElementById("stamps");
+    let lastRide = null;
+
+    const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+
+    function loadRides() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORE.rides) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+    function saveRides(list) {
+      try { localStorage.setItem(STORE.rides, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+    }
+    function newRef() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return "WSL-" + out;
+    }
+    function myReferralCode() {
+      let code = "";
+      try { code = localStorage.getItem(STORE.ref) || ""; } catch (e) {}
+      if (!code) {
+        code = "WSL" + String(Math.floor(100 + Math.random() * 900));
+        try { localStorage.setItem(STORE.ref, code); } catch (e) {}
+      }
+      return code;
+    }
+
+    // Tampons
+    if (stampsEl) {
+      for (let i = 0; i < LOYALTY_GOAL; i++) {
+        const stamp = document.createElement("span");
+        stamp.className = "stamp";
+        stamp.textContent = "🏍";
+        stampsEl.appendChild(stamp);
+      }
+    }
+
+    function renderLoyalty() {
+      if (!stampsEl) return;
+      const total = loadRides().length;
+      const done = total % LOYALTY_GOAL;
+      const unlocked = total > 0 && done === 0;
+      const filled = unlocked ? LOYALTY_GOAL : done;
+      const rest = LOYALTY_GOAL - done;
+      Array.prototype.forEach.call(stampsEl.children, (el, i) => el.classList.toggle("on", i < filled));
+      document.getElementById("stampCount").textContent = String(filled);
+      document.getElementById("loyaltyNote").textContent = unlocked
+        ? "🎉 Course offerte débloquée ! Dites « FIDÉLITÉ » dans votre prochaine réservation."
+        : "Encore " + rest + (rest > 1 ? " courses" : " course") + " avant votre course offerte en zone 1.";
+    }
+
+    function renderRides() {
+      const rides = loadRides();
+      const list = document.getElementById("ridesList");
+      const empty = document.getElementById("ridesEmpty");
+      if (!list) return;
+      list.innerHTML = "";
+      if (empty) empty.hidden = rides.length > 0;
+      rides.slice(0, 3).forEach((ride) => {
+        const li = document.createElement("li");
+        li.className = "ride";
+        const when = new Date(ride.at);
+        const dateText = isNaN(when.getTime()) ? "" : when.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+        const meta = [dateText, ride.zone, ride.price, ride.ref].filter(Boolean).join(" · ");
+        const cancel = "Bonjour WASSLNI, je souhaite annuler ma course " + ride.ref + ".";
+        li.innerHTML =
+          '<div class="ride-main">' +
+            '<p class="ride-route">' + esc(ride.depart) + '<span>→</span>' + esc(ride.dest) + '</p>' +
+            '<p class="ride-meta">' + esc(meta) + '</p>' +
+          '</div>' +
+          '<div class="ride-actions">' +
+            '<button type="button" class="chip" data-ride-ref="' + esc(ride.ref) + '">↻ Refaire</button>' +
+            '<a class="chip" target="_blank" rel="noopener" href="https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(cancel) + '">Annuler</a>' +
+          '</div>';
+        list.appendChild(li);
+      });
+    }
+
+    // Re-réserver une course passée en 1 clic
+    const ridesListEl = document.getElementById("ridesList");
+    if (ridesListEl) {
+      ridesListEl.addEventListener("click", (event) => {
+        const btn = event.target.closest("button[data-ride-ref]");
+        if (!btn) return;
+        const ride = loadRides().find((item) => item.ref === btn.dataset.rideRef);
+        if (!ride) return;
+        form.elements.depart.value = ride.depart;
+        form.elements.destination.value = ride.dest;
+        const zoneFromText = (/Zone (\d)/.exec(ride.zone) || [])[1] || "";
+        const zone = zoneFor(ride.dest) || zoneFromText;
+        if (zone) { zoneSelect.value = zone; updateEstimate(); }
+        setWhen("now");
+        document.getElementById("reserver").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => form.elements.nom.focus({ preventScroll: true }), 500);
+      });
+    }
+
+    // Parrainage
+    const shareRefEl = document.getElementById("shareRef");
+    const myCode = myReferralCode();
+    document.getElementById("refCode").textContent = myCode;
+    if (shareRefEl) {
+      const invite = "Je te recommande WASSLNI, taxi moto à Mahdia (dès 3 DT, casque fourni). " +
+        "Avec mon code " + myCode + " tu as -20 % sur ta 1re course → https://wasslni.tn/";
+      shareRefEl.href = "https://wa.me/?text=" + encodeURIComponent(invite);
+    }
+
+    // Copie dans le presse-papiers (avec repli si l’API est bloquée)
+    function fallbackCopy(text, done) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+    function copyText(text, button) {
+      const label = button.textContent;
+      const done = () => {
+        button.textContent = "✓ Copié";
+        setTimeout(() => { button.textContent = label; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    document.getElementById("copyRef").addEventListener("click", (event) => {
+      copyText(myCode, event.currentTarget);
+    });
+
+    function recapText(ride) {
+      if (!ride) return "";
+      return [
+        "Course WASSLNI " + ride.ref,
+        ride.depart + " → " + ride.dest,
+        ride.zone + (ride.price ? " · " + ride.price : ""),
+        ride.when ? "Le " + ride.when.replace("T", " à ") : "Dès que possible"
+      ].join("\n");
+    }
+    copyBtn.addEventListener("click", (event) => {
+      if (!lastRide) return;
+      copyText(recapText(lastRide), event.currentTarget);
+    });
+
+    // Agenda (.ics) pour les courses programmées
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function icsText(value) {
+      return String(value).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    }
+    function icsFor(ride) {
+      if (!ride || !ride.when) return "";
+      const start = new Date(ride.when);
+      if (isNaN(start.getTime())) return "";
+      const end = new Date(start.getTime() + 45 * 60000);
+      const stamp = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+      const now = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      return [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WASSLNI//Taxi moto Mahdia//FR",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:" + ride.ref + "@wasslni.tn",
+        "DTSTAMP:" + now,
+        "DTSTART:" + stamp(start),
+        "DTEND:" + stamp(end),
+        "SUMMARY:" + icsText("Taxi moto WASSLNI : " + ride.depart + " - " + ride.dest),
+        "LOCATION:" + icsText("Mahdia, Tunisie"),
+        "DESCRIPTION:" + icsText("Course " + ride.ref + (ride.price ? " (" + ride.price + ")" : "") + ". Confirmation par WhatsApp."),
+        "BEGIN:VALARM",
+        "TRIGGER:-PT30M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Votre taxi moto WASSLNI part dans 30 minutes",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+    }
+    icsBtn.addEventListener("click", () => {
+      const data = icsFor(lastRide);
+      if (!data) return;
+      const blob = new Blob([data], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "wasslni-" + lastRide.ref + ".ics";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+    });
+
+    renderLoyalty();
+    renderRides();
+
+    // ===== Compte local : inscription + reconnaissance automatique au retour =====
+    const PROFILE_KEY = "wasslni.profile";
+    const accountModal = document.getElementById("accountModal");
+    const accountForm = document.getElementById("accountForm");
+    const accountBtn = document.getElementById("accountBtn");
+    const accountNameEl = document.getElementById("accountName");
+    const accountAvatarEl = document.getElementById("accountAvatar");
+    const accountTitleEl = document.getElementById("accountTitle");
+    const accountIntroEl = document.getElementById("accountIntro");
+    const accountErrorEl = document.getElementById("accountError");
+    const accountSubmitEl = document.getElementById("accountSubmit");
+    const accountSignoutEl = document.getElementById("accountSignout");
+    const accountNomEl = document.getElementById("accountNom");
+    const accountTelEl = document.getElementById("accountTel");
+    const accountEmailEl = document.getElementById("accountEmail");
+    const welcomeEl = document.getElementById("welcome");
+    const welcomeNameEl = document.getElementById("welcomeName");
+    const welcomeMetaEl = document.getElementById("welcomeMeta");
+    const welcomeToastEl = document.getElementById("welcomeToast");
+    const espaceSignupEl = document.getElementById("espaceSignup");
+    let profile = getProfile();
+
+    function readStored(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
+    }
+    function getProfile() {
+      const saved = readStored(PROFILE_KEY);
+      if (!saved) return null;
+      const digits = String(saved.tel || "").replace(/\D/g, "");
+      return digits.length >= 8 && String(saved.nom || "").trim() ? saved : null;
+    }
+    function storeProfile(data) {
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(data)); } catch (e) {}
+      // compatibilité avec l’ancienne clé déjà utilisée par le formulaire
+      try { localStorage.setItem("wasslni", JSON.stringify({ nom: data.nom, tel: data.tel })); } catch (e) {}
+      profile = data;
+    }
+    function removeProfile() {
+      try { localStorage.removeItem(PROFILE_KEY); localStorage.removeItem("wasslni"); } catch (e) {}
+      profile = null;
+    }
+    function firstName(nom) {
+      return String(nom || "").trim().split(/\s+/)[0] || "";
+    }
+    function initialsOf(nom) {
+      const parts = String(nom || "").trim().split(/\s+/).filter(Boolean);
+      const ini = (((parts[0] || "")[0] || "") + ((parts[1] || "")[0] || "")).toUpperCase();
+      return ini || "👤";
+    }
+
+    function showWelcomeToast(title, text, ms) {
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastText").textContent = text;
+      welcomeToastEl.hidden = false;
+      clearTimeout(showWelcomeToast.timer);
+      showWelcomeToast.timer = setTimeout(() => { welcomeToastEl.hidden = true; }, ms || 7000);
+    }
+
+    function renderAccount() {
+      const signed = !!profile;
+      const name = signed ? firstName(profile.nom) : "";
+      accountBtn.classList.toggle("signed", signed);
+      accountAvatarEl.textContent = signed ? initialsOf(profile.nom) : "👤";
+      accountNameEl.textContent = signed ? (name ? "Bonjour " + name : "Mon compte") : "S’inscrire";
+      accountBtn.setAttribute("aria-label", signed ? "Mon compte : " + profile.nom : "Créer mon compte");
+      welcomeEl.classList.toggle("show", signed);
+
+      if (signed) {
+        const count = loadRides().length;
+        welcomeNameEl.textContent = "Bonjour " + name + " 👋";
+        welcomeMetaEl.textContent = count
+          ? (count > 1 ? count + " courses" : "1 course") + " sur cet appareil · formulaire déjà rempli"
+          : "Vos infos sont déjà remplies";
+        if (!form.elements.nom.value.trim()) form.elements.nom.value = profile.nom || "";
+        if (!form.elements.telephone.value.trim()) form.elements.telephone.value = profile.tel || "";
+        if (profile.email && !newsletterForm.email.value) newsletterForm.email.value = profile.email;
+      }
+
+      accountTitleEl.textContent = signed ? "Mon compte" : "Créer mon compte";
+      accountIntroEl.textContent = "Pas de mot de passe : vos infos restent sur cet appareil et remplissent vos réservations automatiquement.";
+      accountSubmitEl.textContent = signed ? "Enregistrer mes informations" : "Créer mon compte";
+      accountSignoutEl.hidden = !signed;
+      espaceSignupEl.hidden = signed;
+      accountNomEl.value = signed ? profile.nom || "" : "";
+      accountTelEl.value = signed ? profile.tel || "" : "";
+      accountEmailEl.value = signed ? profile.email || "" : "";
+    }
+
+    let accountReturnFocus = null;
+    function openAccount() {
+      accountErrorEl.textContent = "";
+      accountReturnFocus = document.activeElement;
+      if (navLinks.classList.contains("open")) setMenu(false);
+      accountModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(() => accountNomEl.focus(), 40);
+    }
+    function closeAccount() {
+      if (accountModal.hidden) return;
+      accountModal.hidden = true;
+      document.body.style.overflow = "";
+      if (accountReturnFocus && accountReturnFocus.focus) accountReturnFocus.focus();
+    }
+
+    accountBtn.addEventListener("click", openAccount);
+    if (espaceSignupEl) espaceSignupEl.addEventListener("click", openAccount);
+    Array.prototype.forEach.call(
+      accountModal.querySelectorAll("[data-close-modal]"),
+      (el) => el.addEventListener("click", closeAccount)
+    );
+
+    document.addEventListener("keydown", (event) => {
+      if (accountModal.hidden) return;
+      if (event.key === "Escape") { closeAccount(); return; }
+      if (event.key !== "Tab") return;
+      const items = Array.prototype.filter.call(
+        accountModal.querySelectorAll("input, button, a[href]"),
+        (el) => !el.disabled && !el.hidden && el.offsetParent !== null
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    accountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nom = accountNomEl.value.trim();
+      const tel = accountTelEl.value.trim();
+      const email = accountEmailEl.value.trim();
+      const digits = tel.replace(/[\s.\-()]/g, "");
+      if (nom.length < 2) { accountErrorEl.textContent = "Indiquez votre nom et prénom."; accountNomEl.focus(); return; }
+      if (!/^(?:\+216|00216|216)?\d{8}$/.test(digits)) {
+        accountErrorEl.textContent = "Numéro invalide. Exemple : 22 333 444.";
+        accountTelEl.focus();
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        accountErrorEl.textContent = "Adresse e-mail invalide.";
+        accountEmailEl.focus();
+        return;
+      }
+      const isNew = !profile;
+      storeProfile({
+        nom: nom,
+        tel: tel,
+        email: email,
+        since: (profile && profile.since) || new Date().toISOString(),
+        source: (profile && profile.source) || "inscription"
+      });
+      accountErrorEl.textContent = "";
+      renderAccount();
+      closeAccount();
+      showWelcomeToast(
+        (isNew ? "Bienvenue " : "C’est enregistré, ") + firstName(nom) + " 👋",
+        isNew
+          ? "Votre compte est créé sur cet appareil. À votre prochaine visite, on vous reconnaît et le formulaire est déjà rempli."
+          : "Vos informations sont à jour sur cet appareil.",
+        isNew ? 9000 : 5000
+      );
+    });
+
+    accountSignoutEl.addEventListener("click", () => {
+      const name = profile ? firstName(profile.nom) : "";
+      removeProfile();
+      accountForm.reset();
+      form.elements.nom.value = "";
+      form.elements.telephone.value = "";
+      renderAccount();
+      closeAccount();
+      showWelcomeToast("Déconnecté", "Vos informations ne sont plus enregistrées sur cet appareil" + (name ? ", au revoir " + name : "") + ".", 6000);
+    });
+
+    document.getElementById("welcomeSwitch").addEventListener("click", () => {
+      removeProfile();
+      form.elements.nom.value = "";
+      form.elements.telephone.value = "";
+      renderAccount();
+      showWelcomeToast("D’accord", "On ne vous reconnaîtra plus sur cet appareil. Vous pouvez vous réinscrire quand vous voulez.", 6000);
+    });
+
+    document.getElementById("toastClose").addEventListener("click", () => { welcomeToastEl.hidden = true; });
+
+    renderAccount();
+    // Accueil personnalisé à l’entrée sur le site (une seule fois par session)
+    if (profile) {
+      let alreadyGreeted = false;
+      try { alreadyGreeted = sessionStorage.getItem("wasslni.greeted") === "1"; } catch (e) {}
+      if (!alreadyGreeted) {
+        showWelcomeToast(
+          "Re-bonjour " + firstName(profile.nom) + " 👋",
+          "On vous a reconnu : votre nom et votre numéro sont déjà remplis dans le formulaire.",
+          9000
+        );
+        try { sessionStorage.setItem("wasslni.greeted", "1"); } catch (e) {}
+      }
+    }
+
+    // ===== Analyse des zones de forte demande =====
+    const ZONE_META = [
+      { id: "1", name: "Zone 1", area: "Centre-ville, port, gare, universités" },
+      { id: "2", name: "Zone 2", area: "Hiboun et quartiers périphériques" },
+      { id: "3", name: "Zone 3", area: "Rejiche, Ksour Essaf (sur demande)" }
+    ];
+    const ZONE_WEIGHT = { 1: 74, 2: 46, 3: 24 };
+
+    function tunisClock() {
+      return new Intl.DateTimeFormat("fr-FR", {
+        timeZone: "Africa/Tunis", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(new Date());
+    }
+
+    function zoneHistoryBonus(zoneId) {
+      const needle = "Zone " + zoneId;
+      let bonus = 0;
+      loadRides().slice(0, 15).forEach((ride) => {
+        if (String(ride.zone || "").indexOf(needle) === 0) bonus += 3;
+      });
+      return Math.min(12, bonus);
+    }
+
+    function zoneScore(zoneId, dow, minutes, withHistory) {
+      const rule = factorFor(dow, minutes);
+      let score = ZONE_WEIGHT[zoneId] + (cappedFactor(rule) - 1) * 200;
+      if (dow === 6) score += 4;
+      if (dow === 0) score -= 10;
+      if (withHistory) score += zoneHistoryBonus(zoneId);
+      return Math.max(6, Math.min(99, Math.round(score)));
+    }
+
+    function levelOf(score) {
+      if (score >= 80) return { cls: "lvl-3", label: "Très forte" };
+      if (score >= 60) return { cls: "lvl-2", label: "Forte" };
+      if (score >= 40) return { cls: "lvl-1", label: "Moyenne" };
+      return { cls: "lvl-0", label: "Faible" };
+    }
+
+    function renderZones() {
+      const listEl = document.getElementById("zoneList");
+      if (!listEl) return;
+      const now = tunisNow();
+      const factor = cappedFactor(factorFor(now.dow, now.minutes));
+      listEl.innerHTML = "";
+      ZONE_META.forEach((zone) => {
+        const [openMin, closeMin] = hoursFor(now.dow);
+        const isClosed = !(now.minutes >= openMin && now.minutes < closeMin);
+        const score = isClosed ? 0 : zoneScore(zone.id, now.dow, now.minutes, true);
+        const level = isClosed ? { cls: "lvl-0", label: "Hors service" } : levelOf(score);
+        const price = Math.round(PRICES[zone.id][0] * factor * 10) / 10;
+        const li = document.createElement("li");
+        li.className = "zone-row " + level.cls;
+        li.innerHTML =
+          '<div class="zone-top">' +
+            '<p class="zone-name">' + zone.name + '</p>' +
+            '<span class="zone-level">' + level.label + '</span>' +
+            '<span class="zone-price">' + fmt(price) + '</span>' +
+          '</div>' +
+          '<p class="zone-area">' + zone.area + '</p>' +
+          '<div class="zone-meter"><span style="width:' + score + '%"></span></div>';
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderChart() {
+      const chartEl = document.getElementById("demandChart");
+      const axisEl = document.getElementById("chartAxis");
+      if (!chartEl) return;
+      const now = tunisNow();
+      chartEl.innerHTML = "";
+      if (axisEl) axisEl.innerHTML = "";
+      for (let hour = 7; hour <= 21; hour++) {
+        const rule = factorFor(now.dow, hour * 60);
+        const factor = cappedFactor(rule);
+        const score = Math.round(
+          (zoneScore("1", now.dow, hour * 60, false) +
+            zoneScore("2", now.dow, hour * 60, false) +
+            zoneScore("3", now.dow, hour * 60, false)) / 3
+        );
+        const bar = document.createElement("div");
+        bar.className = "bar" + (factor > 1.001 ? " peak" : factor < 0.999 ? " off" : "");
+        if (now.minutes >= hour * 60 && now.minutes < (hour + 1) * 60) bar.classList.add("now");
+        bar.title = hour + "h · demande " + score + "/100";
+        bar.innerHTML = '<span class="bar-fill" style="height:' + Math.max(10, score) + '%"></span>';
+        chartEl.appendChild(bar);
+
+        if (axisEl) {
+          const tick = document.createElement("span");
+          tick.textContent = hour % 3 === 1 || hour === 21 ? hour + "h" : "";
+          axisEl.appendChild(tick);
+        }
+      }
+      chartEl.setAttribute(
+        "aria-label",
+        "Demande prévue de 7h à 21h. Les barres orange sont les heures de pointe, les vertes les heures creuses."
+      );
+    }
+
+    function renderDemandState() {
+      const clockEl = document.getElementById("demandClock");
+      const stateEl = document.getElementById("demandState");
+      const hintEl = document.getElementById("demandHint");
+      const now = tunisNow();
+      const rule = factorFor(now.dow, now.minutes);
+      const pct = Math.round((cappedFactor(rule) - 1) * 100);
+      const open = hoursFor(now.dow);
+      const isOpen = now.minutes >= open[0] && now.minutes < open[1];
+
+      if (clockEl) clockEl.textContent = tunisClock();
+      if (stateEl) stateEl.textContent = isOpen ? "Ouvert" : "Fermé";
+      if (!hintEl) return;
+
+      if (!isOpen) {
+        hintEl.textContent = "WASSLNI est fermé pour le moment. Réouverture à " + open[0] / 60 + "h, au tarif de base.";
+        return;
+      }
+      if (pct > 0) {
+        let nextOff = "";
+        for (let m = now.minutes + 30; m < 21 * 60; m += 15) {
+          if (cappedFactor(factorFor(now.dow, m)) < 0.999) { nextOff = Math.floor(m / 60); break; }
+        }
+        hintEl.textContent = "Heure de pointe : tarif +" + pct + " % (plafonné)." + (nextOff ? " Il baisse dès " + nextOff + "h." : "");
+        return;
+      }
+      if (pct < 0) {
+        hintEl.textContent = "Heure creuse : tarif −" + Math.abs(pct) + " %. C’est le bon moment pour réserver.";
+        return;
+      }
+      hintEl.textContent = "Tarif normal en ce moment.";
+    }
+
+    function renderDemand() {
+      renderZones();
+      renderChart();
+      renderDemandState();
+    }
+    renderDemand();
+    setInterval(renderDemand, 60000);
+
+    // ===== Planning hebdomadaire =====
+    const PLAN_KEY = "wasslni.plan";
+    const PLAN_MARGIN_KEY = "wasslni.planMargin";
+    const PLAN_CONFIRMED_KEY = "wasslni.planConfirmed";
+    const PLAN_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+    const PLAN_DAY_NAMES = { 0: "Dimanche", 1: "Lundi", 2: "Mardi", 3: "Mercredi", 4: "Jeudi", 5: "Vendredi", 6: "Samedi" };
+    const TRIP_BASE_MIN = { 1: 9, 2: 16, 3: 26 }; // durée de trajet estimée par zone
+    const TURNAROUND = 10; // minutes entre deux courses pour le même motard
+    const MARGINS = [5, 10, 15];
+
+    const planGridEl = document.getElementById("planGrid");
+    const planKpisEl = document.getElementById("planKpis");
+    const planConflictsEl = document.getElementById("planConflicts");
+    const planNoteEl = document.getElementById("planNote");
+    const planErrorEl = document.getElementById("planError");
+    const planFormEl = document.getElementById("planForm");
+    const planDayEl = document.getElementById("planDay");
+    const planFromEl = document.getElementById("planFrom");
+    const planToEl = document.getElementById("planTo");
+    const planArriveEl = document.getElementById("planArrive");
+    const planStudentEl = document.getElementById("planStudent");
+    const planSubmitEl = document.getElementById("planSubmit");
+    const planCancelEl = document.getElementById("planCancel");
+    const planWeekLabelEl = document.getElementById("planWeekLabel");
+    const planConfirmEl = document.getElementById("planConfirmAll");
+    let planEditingId = null;
+    let planWeekOffset = 0;
+
+    function planRead() {
+      try {
+        const list = JSON.parse(localStorage.getItem(PLAN_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+    function planWrite(list) {
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function planMarginValue() {
+      let margin = 10;
+      try { margin = parseInt(localStorage.getItem(PLAN_MARGIN_KEY) || "10", 10); } catch (e) {}
+      return MARGINS.indexOf(margin) >= 0 ? margin : 10;
+    }
+    function planNewId() {
+      return "P" + Date.now().toString(36) + Math.floor(Math.random() * 100).toString(36);
+    }
+    function toMinutes(value) {
+      const parts = String(value || "").split(":");
+      if (parts.length < 2) return null;
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m) || h > 23 || m > 59) return null;
+      return h * 60 + m;
+    }
+    function toClock(minutes) {
+      const total = Math.max(0, Math.round(minutes));
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+    }
+    function fmtDuration(minutes) {
+      const h = Math.floor(minutes / 60);
+      const m = minutes % 60;
+      return h ? h + "h" + (m < 10 ? "0" + m : m) : m + " min";
+    }
+
+    function planDuration(zone, day, minutes) {
+      const base = TRIP_BASE_MIN[zone] || 12;
+      const factor = cappedFactor(factorFor(Number(day), Math.max(0, minutes)));
+      return Math.max(5, Math.round(base * factor));
+    }
+
+    function planTripDetails(trip) {
+      const day = Number(trip.day);
+      const arrive = toMinutes(trip.arrive);
+      if (arrive === null) return null;
+      const storedZone = String(trip.zone || "");
+      const zone = storedZone || "1";
+      const margin = planMarginValue();
+      const duration = planDuration(zone, day, arrive);
+      const depart = arrive - duration - margin;
+      const factor = cappedFactor(factorFor(day, Math.max(0, depart)));
+      const student = !!(planStudentEl && planStudentEl.checked);
+      const base = PRICES[zone][student ? 1 : 0];
+      const hours = hoursFor(day);
+      return {
+        id: trip.id,
+        day: day,
+        arrive: arrive,
+        depart: depart,
+        duration: duration,
+        zone: zone,
+        price: Math.round(base * factor * 10) / 10,
+        open: hours[0],
+        close: hours[1],
+        from: String(trip.from || ""),
+        to: String(trip.to || ""),
+        guessed: !storedZone
+      };
+    }
+
+    function planDateFor(day) {
+      const now = new Date();
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7) + planWeekOffset * 7);
+      const offset = (Number(day) + 6) % 7;
+      return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + offset);
+    }
+
+    function planWeekLabel() {
+      const shortDate = (d) => d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+      const monday = planDateFor(1);
+      const sunday = planDateFor(0);
+      return (planWeekOffset === 0 ? "Cette semaine · " : "Semaine du ") + shortDate(monday) + " au " + shortDate(sunday);
+    }
+
+    function planAnalyze(list) {
+      const details = list.map(planTripDetails).filter(Boolean);
+      const conflicts = [];
+      const errors = [];
+      const conflictIds = {};
+      PLAN_DAY_ORDER.forEach((day) => {
+        const dayTrips = details.filter((t) => t.day === day).sort((a, b) => a.depart - b.depart);
+        dayTrips.forEach((trip) => {
+          if (trip.depart < trip.open) {
+            trip.error = "Départ conseillé à " + toClock(Math.max(0, trip.depart)) + ", mais WASSLNI ouvre à " + trip.open / 60 + "h ce jour-là.";
+            errors.push(trip);
+          } else if (trip.arrive > trip.close) {
+            trip.error = "Arrivée à " + toClock(trip.arrive) + ", mais WASSLNI ferme à " + trip.close / 60 + "h ce jour-là.";
+            errors.push(trip);
+          }
+        });
+        for (let i = 1; i < dayTrips.length; i++) {
+          const prev = dayTrips[i - 1];
+          const cur = dayTrips[i];
+          const earliest = prev.arrive + TURNAROUND;
+          if (cur.depart < earliest) {
+            const shift = Math.ceil((earliest - cur.depart) / 5) * 5;
+            conflictIds[prev.id] = true;
+            conflictIds[cur.id] = true;
+            conflicts.push({
+              id: cur.id,
+              day: day,
+              message: PLAN_DAY_NAMES[day] + " : départ conseillé " + toClock(cur.depart) + ", alors que le trajet précédent se termine à " + toClock(prev.arrive) + ".",
+              suggestion: "Décale ce trajet de " + shift + " min (arrivée à " + toClock(cur.arrive + shift) + ") ou choisis un autre jour.",
+              shift: shift
+            });
+          }
+        }
+      });
+      return { details: details, conflicts: conflicts, errors: errors, conflictIds: conflictIds };
+    }
+
+    function planResetForm() {
+      planEditingId = null;
+      planSubmitEl.textContent = "Ajouter";
+      planCancelEl.hidden = true;
+      planErrorEl.textContent = "";
+      planFromEl.value = "";
+      planToEl.value = "";
+      planArriveEl.value = "08:30";
+    }
+
+    function renderPlan() {
+      if (!planGridEl) return;
+      const list = planRead();
+      const analysis = planAnalyze(list);
+      const today = new Date();
+
+      planGridEl.innerHTML = "";
+      PLAN_DAY_ORDER.forEach((day) => {
+        const date = planDateFor(day);
+        const isToday = planWeekOffset === 0 && date.toDateString() === today.toDateString();
+        const col = document.createElement("article");
+        col.className = "day-col" + (isToday ? " today" : "");
+        col.innerHTML =
+          '<div class="day-head">' +
+            '<span class="day-name">' + PLAN_DAY_NAMES[day].slice(0, 3) +
+              '<span class="day-date">' + date.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + '</span>' +
+            '</span>' +
+            '<button type="button" class="day-add" data-add-day="' + day + '" aria-label="Ajouter un trajet le ' + PLAN_DAY_NAMES[day] + '">+</button>' +
+          '</div>';
+
+        const trips = analysis.details.filter((t) => t.day === day).sort((a, b) => a.depart - b.depart);
+        if (!trips.length) {
+          const empty = document.createElement("p");
+          empty.className = "plan-empty";
+          empty.textContent = "Aucun trajet";
+          col.appendChild(empty);
+        }
+        trips.forEach((trip) => {
+          const item = document.createElement("div");
+          item.className = "plan-trip" + (analysis.conflictIds[trip.id] ? " conflict" : "");
+          item.innerHTML =
+            '<p class="trip-time">' + toClock(trip.depart) + ' <span>→ ' + toClock(trip.arrive) + '</span></p>' +
+            '<p class="trip-route">' + esc(trip.from) + '<span>→</span>' + esc(trip.to) + '</p>' +
+            '<p class="trip-meta">Zone ' + trip.zone + (trip.guessed ? " (estimée)" : "") + ' · ' + trip.duration + " min · " + fmt(trip.price) + '</p>' +
+            '<div class="trip-actions">' +
+              '<button type="button" data-edit="' + trip.id + '">Modifier</button>' +
+              '<button type="button" data-del="' + trip.id + '">Supprimer</button>' +
+            '</div>';
+          col.appendChild(item);
+        });
+        planGridEl.appendChild(col);
+      });
+
+      const totalPrice = Math.round(analysis.details.reduce((sum, t) => sum + t.price, 0) * 10) / 10;
+      const totalMinutes = analysis.details.reduce((sum, t) => sum + t.duration, 0);
+      const daysUsed = {};
+      analysis.details.forEach((t) => { daysUsed[t.day] = true; });
+      if (planKpisEl) {
+        planKpisEl.innerHTML =
+          '<div class="kpi"><strong>' + analysis.details.length + '</strong><span>trajet(s)</span></div>' +
+          '<div class="kpi"><strong>' + Object.keys(daysUsed).length + '</strong><span>jour(s)</span></div>' +
+          '<div class="kpi"><strong>' + fmtDuration(totalMinutes) + '</strong><span>de route</span></div>' +
+          '<div class="kpi total"><strong>' + fmt(totalPrice) + '</strong><span>coût estimé</span></div>';
+      }
+
+      if (planConflictsEl) {
+        const points = analysis.conflicts.length + analysis.errors.length;
+        if (points) {
+          let html = '<h3>⚠️ ' + points + ' point(s) à corriger</h3><ul class="conflict-list">';
+          analysis.errors.forEach((err) => {
+            html += '<li><strong>' + PLAN_DAY_NAMES[err.day] + ' · ' + esc(err.from) + ' → ' + esc(err.to) + '</strong>' + esc(err.error) + '</li>';
+          });
+          analysis.conflicts.forEach((conflict) => {
+            html += '<li><strong>Conflit d’horaire</strong>' + esc(conflict.message) + '<br>' + esc(conflict.suggestion) + '</li>';
+          });
+          html += "</ul>";
+          if (analysis.conflicts.length) {
+            html += '<button type="button" class="btn btn-outline btn-small" id="planAutoFix" style="margin-top:10px">Corriger automatiquement</button>';
+          }
+          planConflictsEl.innerHTML = html;
+          planConflictsEl.hidden = false;
+        } else {
+          planConflictsEl.innerHTML = "";
+          planConflictsEl.hidden = true;
+        }
+      }
+
+      if (planConfirmEl) planConfirmEl.disabled = analysis.details.length === 0;
+      if (planWeekLabelEl) planWeekLabelEl.textContent = planWeekLabel();
+      document.querySelectorAll(".margin-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.margin) === planMarginValue());
+      });
+
+      if (planNoteEl) {
+        let confirmed = null;
+        try { confirmed = JSON.parse(localStorage.getItem(PLAN_CONFIRMED_KEY) || "null"); } catch (e) {}
+        if (confirmed && confirmed.at) {
+          const when = new Date(confirmed.at);
+          planNoteEl.textContent = "✅ Planning confirmé le " + when.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) +
+            " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) +
+            " · " + confirmed.count + " trajets · " + fmt(confirmed.total);
+          planNoteEl.classList.add("ok");
+        } else {
+          planNoteEl.textContent = "Aucune réservation n’est envoyée avant votre confirmation.";
+          planNoteEl.classList.remove("ok");
+        }
+      }
+    }
+
+    function planAutoFix() {
+      const list = planRead();
+      let fixed = 0;
+      PLAN_DAY_ORDER.forEach((day) => {
+        const dayTrips = list
+          .filter((t) => Number(t.day) === day)
+          .map((t) => ({ raw: t, detail: planTripDetails(t) }))
+          .filter((item) => item.detail)
+          .sort((a, b) => a.detail.depart - b.detail.depart);
+        for (let i = 1; i < dayTrips.length; i++) {
+          const prev = dayTrips[i - 1].detail;
+          const cur = dayTrips[i];
+          if (cur.detail.depart < prev.arrive + TURNAROUND) {
+            const shift = Math.ceil((prev.arrive + TURNAROUND - cur.detail.depart) / 5) * 5;
+            cur.raw.arrive = toClock(cur.detail.arrive + shift);
+            cur.detail = planTripDetails(cur.raw);
+            fixed++;
+          }
+        }
+      });
+      if (fixed) {
+        planWrite(list);
+        showWelcomeToast("Planning corrigé", fixed + " trajet(s) décalé(s) pour éviter les conflits.", 5000);
+      } else {
+        showWelcomeToast("Tout est bon", "Aucun conflit d’horaire détecté.", 4000);
+      }
+      renderPlan();
+    }
+
+    function icsStamp(date) {
+      return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate()) + "T" + pad2(date.getHours()) + pad2(date.getMinutes()) + "00";
+    }
+    function downloadFile(text, name, type) {
+      const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+    }
+
+    if (planFormEl) {
+      // réglages mémorisés
+      try { planStudentEl.checked = localStorage.getItem("wasslni.planStudent") === "1"; } catch (e) {}
+      planDayEl.value = String(new Date().getDay());
+
+      planFormEl.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const from = planFromEl.value.trim();
+        const to = planToEl.value.trim();
+        const arrive = planArriveEl.value;
+        planErrorEl.textContent = "";
+        if (from.length < 2) { planErrorEl.textContent = "Indiquez le lieu de départ."; planFromEl.focus(); return; }
+        if (to.length < 2) { planErrorEl.textContent = "Indiquez la destination."; planToEl.focus(); return; }
+        if (toMinutes(arrive) === null) { planErrorEl.textContent = "Choisissez l’heure d’arrivée souhaitée."; planArriveEl.focus(); return; }
+
+        const zone = zoneFor(to);
+        const trip = {
+          id: planEditingId || planNewId(),
+          day: Number(planDayEl.value),
+          from: from,
+          to: to,
+          arrive: arrive,
+          zone: zone || "",
+          zoneGuessed: !zone
+        };
+        const detail = planTripDetails(trip);
+        if (!detail) { planErrorEl.textContent = "Heure invalide."; return; }
+        if (detail.depart < detail.open) {
+          planErrorEl.textContent = "Trop tôt : départ conseillé à " + toClock(Math.max(0, detail.depart)) + ", alors que WASSLNI ouvre à " + detail.open / 60 + "h. Choisissez une arrivée plus tardive.";
+          return;
+        }
+        if (detail.arrive > detail.close) {
+          planErrorEl.textContent = "Trop tard : WASSLNI ferme à " + detail.close / 60 + "h ce jour-là.";
+          return;
+        }
+
+        const list = planRead();
+        const wasEditing = !!planEditingId;
+        if (wasEditing) {
+          const index = list.findIndex((t) => t.id === planEditingId);
+          if (index >= 0) list[index] = trip; else list.push(trip);
+        } else {
+          list.push(trip);
+        }
+        planWrite(list);
+        planResetForm();
+        renderPlan();
+        showWelcomeToast(wasEditing ? "Trajet mis à jour" : "Trajet ajouté", "Départ conseillé " + toClock(detail.depart) + " · " + fmt(detail.price) + " estimés.", 4500);
+      });
+
+      planGridEl.addEventListener("click", (event) => {
+        const addBtn = event.target.closest("[data-add-day]");
+        if (addBtn) {
+          planDayEl.value = addBtn.dataset.addDay;
+          planErrorEl.textContent = "";
+          planFromEl.focus();
+          return;
+        }
+        const editBtn = event.target.closest("[data-edit]");
+        if (editBtn) {
+          const trip = planRead().find((t) => t.id === editBtn.dataset.edit);
+          if (!trip) return;
+          planEditingId = trip.id;
+          planDayEl.value = String(trip.day);
+          planFromEl.value = trip.from || "";
+          planToEl.value = trip.to || "";
+          planArriveEl.value = trip.arrive || "08:30";
+          planSubmitEl.textContent = "Mettre à jour";
+          planCancelEl.hidden = false;
+          planFormEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => planFromEl.focus({ preventScroll: true }), 400);
+          return;
+        }
+        const delBtn = event.target.closest("[data-del]");
+        if (delBtn) {
+          planWrite(planRead().filter((t) => t.id !== delBtn.dataset.del));
+          if (planEditingId === delBtn.dataset.del) planResetForm();
+          renderPlan();
+        }
+      });
+
+      planCancelEl.addEventListener("click", () => { planResetForm(); planFromEl.focus(); });
+
+      document.querySelectorAll(".margin-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          try { localStorage.setItem(PLAN_MARGIN_KEY, btn.dataset.margin); } catch (e) {}
+          renderPlan();
+        });
+      });
+
+      document.getElementById("planPrev").addEventListener("click", () => { planWeekOffset -= 1; renderPlan(); });
+      document.getElementById("planNext").addEventListener("click", () => { planWeekOffset += 1; renderPlan(); });
+
+      planStudentEl.addEventListener("change", () => {
+        try { localStorage.setItem("wasslni.planStudent", planStudentEl.checked ? "1" : "0"); } catch (e) {}
+        renderPlan();
+      });
+
+      planConflictsEl.addEventListener("click", (event) => {
+        if (event.target.closest("#planAutoFix")) planAutoFix();
+      });
+
+      document.getElementById("planReset").addEventListener("click", () => {
+        if (!planRead().length) return;
+        if (!window.confirm("Effacer tous les trajets du planning ?")) return;
+        planWrite([]);
+        try { localStorage.removeItem(PLAN_CONFIRMED_KEY); } catch (e) {}
+        planResetForm();
+        renderPlan();
+      });
+
+      document.getElementById("planIcs").addEventListener("click", () => {
+        const analysis = planAnalyze(planRead());
+        if (!analysis.details.length) {
+          showWelcomeToast("Planning vide", "Ajoutez des trajets avant d’exporter l’agenda.", 4000);
+          return;
+        }
+        const events = analysis.details.map((trip) => {
+          const date = planDateFor(trip.day);
+          const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(trip.depart / 60), trip.depart % 60);
+          const end = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(trip.arrive / 60), trip.arrive % 60);
+          return [
+            "BEGIN:VEVENT",
+            "UID:" + trip.id + "@wasslni.tn",
+            "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z",
+            "DTSTART:" + icsStamp(start),
+            "DTEND:" + icsStamp(end),
+            "SUMMARY:" + icsText("Taxi moto WASSLNI : " + trip.from + " - " + trip.to),
+            "LOCATION:" + icsText("Mahdia, Tunisie"),
+            "DESCRIPTION:" + icsText("Départ conseillé " + toClock(trip.depart) + " (marge " + planMarginValue() + " min). " + fmt(trip.price) + " estimés."),
+            "END:VEVENT"
+          ].join("\r\n");
+        });
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//WASSLNI//Planning//FR",
+          "CALSCALE:GREGORIAN"
+        ].concat(events, ["END:VCALENDAR"]).join("\r\n");
+        downloadFile(ics, "wasslni-planning.ics", "text/calendar;charset=utf-8");
+      });
+
+      planConfirmEl.addEventListener("click", () => {
+        const analysis = planAnalyze(planRead());
+        if (!analysis.details.length) {
+          showWelcomeToast("Planning vide", "Ajoutez au moins un trajet avant de confirmer.", 5000);
+          return;
+        }
+        if (analysis.errors.length) {
+          showWelcomeToast("À corriger d’abord", "Un trajet tombe en dehors des horaires d’ouverture.", 6000);
+          return;
+        }
+        if (analysis.conflicts.length && !window.confirm(analysis.conflicts.length + " conflit(s) d’horaire détecté(s). Envoyer quand même le planning ?")) {
+          return;
+        }
+        const reference = planNewId().toUpperCase();
+        const total = Math.round(analysis.details.reduce((sum, t) => sum + t.price, 0) * 10) / 10;
+        const lines = ["Bonjour WASSLNI, je confirme mon planning de la semaine.", "Référence planning : " + reference, ""];
+        PLAN_DAY_ORDER.forEach((day) => {
+          const dayTrips = analysis.details.filter((t) => t.day === day).sort((a, b) => a.depart - b.depart);
+          if (!dayTrips.length) return;
+          lines.push(PLAN_DAY_NAMES[day] + " " + planDateFor(day).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }));
+          dayTrips.forEach((trip) => {
+            lines.push("• " + toClock(trip.depart) + " → arrivée " + toClock(trip.arrive) + " : " + trip.from + " → " + trip.to + " · Zone " + trip.zone + " · " + fmt(trip.price));
+          });
+          lines.push("");
+        });
+        lines.push("Total estimé : " + fmt(total) + " (" + analysis.details.length + " trajets)");
+        lines.push("Marge de sécurité : " + planMarginValue() + " min");
+        lines.push("Merci de me confirmer le planning.");
+        const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+        try {
+          localStorage.setItem(PLAN_CONFIRMED_KEY, JSON.stringify({ at: new Date().toISOString(), total: total, count: analysis.details.length, ref: reference }));
+        } catch (e) {}
+        window.open(url, "_blank");
+        renderPlan();
+        showWelcomeToast("Planning envoyé 🏍️", analysis.details.length + " trajets · " + fmt(total) + " estimés. Confirmez sur WhatsApp.", 9000);
+      });
+
+      renderPlan();
+    }
+
+    // ===== Barre d'actions mobile : masquée pendant la réservation =====
+    (function () {
+      const zone = document.getElementById("reserver");
+      if (!zone || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => document.body.classList.toggle("in-form", e.isIntersecting));
+      }, { threshold: 0.15 }).observe(zone);
+    })();
+
+    // ===== Lien de navigation actif pendant le défilement =====
+    (function () {
+      const links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"))
+        .filter((a) => !a.classList.contains("btn"));
+      const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      if (!("IntersectionObserver" in window) || !sections.length) return;
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((a) => a.removeAttribute("aria-current"));
+          const active = links.find((a) => a.getAttribute("href") === "#" + entry.target.id);
+          if (active) active.setAttribute("aria-current", "true");
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      sections.forEach((s) => spy.observe(s));
+    })();
+
+    // ===== Apparition au défilement =====
+    if ("IntersectionObserver" in window) {
+      const targets = document.querySelectorAll("main > section");
+      targets.forEach((el) => el.classList.add("reveal"));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      targets.forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>
