@@ -29,24 +29,24 @@
   <title>Taxi moto à Mahdia : réservez avec WASSLNI en quelques clics</title>
   <meta name="description" content="WASSLNI, taxi moto à Mahdia. Dès 3 DT, casque fourni, tarif étudiant. Réservez via WhatsApp, Instagram ou Facebook. Lun-Sam 7h-21h, Dim 9h-18h." />
   <meta name="keywords" content="taxi moto Mahdia, réserver taxi moto Mahdia, transport moto Mahdia, WASSLNI, taxi étudiant Mahdia" />
-  <!-- Adresse du site : à remplacer par votre domaine (ex. https://wasslni.tn/) dès qu'il est en ligne -->
+  <!-- Adresse du site : https://achref005.github.io/wasslni/ (à changer si un domaine est ajouté plus tard) -->
   <link rel="canonical" href="https://achref005.github.io/wasslni/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b63ce'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E%F0%9F%8F%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="WASSLNI — Taxi moto à Mahdia" />
-  <meta property="og:description" content="Win theb, nowselek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
+  <meta property="og:description" content="Win theb, nwasslek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://achref005.github.io/wasslni/" />
   <meta property="og:image" content="https://achref005.github.io/wasslni/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="WASSLNI, taxi moto à Mahdia : win theb, nowselek !" />
+  <meta property="og:image:alt" content="WASSLNI, taxi moto à Mahdia : win theb, nwasslek !" />
   <meta property="og:site_name" content="WASSLNI" />
   <meta property="og:locale" content="fr_TN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="WASSLNI — Taxi moto à Mahdia" />
-  <meta name="twitter:description" content="Win theb, nowselek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
+  <meta name="twitter:description" content="Win theb, nwasslek ! Votre taxi moto à Mahdia, réservé en quelques clics. Dès 3 DT, casque fourni." />
   <meta name="twitter:image" content="https://achref005.github.io/wasslni/og-image.png" />
 
   <!-- Données structurées : entreprise locale -->
@@ -56,7 +56,7 @@
     "@type": "LocalBusiness",
     "name": "WASSLNI",
     "description": "Service de taxi moto à Mahdia sur réservation.",
-    "slogan": "Win theb, nowselek !",
+    "slogan": "Win theb, nwasslek !",
     "url": "https://achref005.github.io/wasslni/",
     "image": "https://achref005.github.io/wasslni/og-image.png",
     "areaServed": "Mahdia",
@@ -67,7 +67,7 @@
       "itemListElement": [
         { "@type": "Offer", "name": "Zone 1 — centre-ville, port, corniche, universités, gare, hôpital", "price": "3", "priceCurrency": "TND" },
         { "@type": "Offer", "name": "Zone 2 — Hiboun et quartiers périphériques", "price": "5", "priceCurrency": "TND" },
-        { "@type": "Offer", "name": "Zone 3 — Rejiche et Ksour Essaf", "price": "8", "priceCurrency": "TND" }
+        { "@type": "Offer", "name": "Zone 3 — Rejiche et Ksour Essef", "price": "8", "priceCurrency": "TND" }
       ]
     },
     "telephone": "+21646563868",
@@ -144,7 +144,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..900&display=swap" rel="stylesheet" />
 
   <!--
     ILLUSTRATIONS DE SECOURS
@@ -156,28 +156,64 @@
     (function () {
       "use strict";
       var INK = "#0d2540", TEAL = "#0b63ce", ORANGE = "#ffb703", CREAM = "#fffaf0";
+      var SEA = "#5fb0d8", SEA_LIGHT = "#a9d9ee", SAND = "#f7ead2";
 
-      function moto(x, y, s, body) {
-        body = body || TEAL;
-        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
-          '<ellipse cx="70" cy="99" rx="60" ry="7" fill="' + INK + '" opacity=".10"/>' +
-          '<circle cx="30" cy="78" r="16" fill="' + INK + '"/><circle cx="30" cy="78" r="7" fill="' + CREAM + '"/>' +
-          '<circle cx="108" cy="78" r="16" fill="' + INK + '"/><circle cx="108" cy="78" r="7" fill="' + CREAM + '"/>' +
-          '<path d="M30 78 L56 56 L92 56 L108 78" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
-          '<path d="M56 56 L61 43 L82 43 L92 56 Z" fill="' + body + '"/>' +
-          '<path d="M92 56 L88 34 M88 34 L74 28" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
-          '<path d="M58 46 L64 66 L76 74" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M57 45 L74 22" fill="none" stroke="' + INK + '" stroke-width="13" stroke-linecap="round"/>' +
-          '<circle cx="79" cy="15" r="9" fill="' + INK + '"/>' +
-          '<path d="M70 13 a9 9 0 0 1 18 0 Z" fill="' + ORANGE + '"/>' +
+      function cloud(x, y, s, opacity) {
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="#ffffff" opacity="' + (opacity || .5) + '">' +
+          '<ellipse cx="0" cy="0" rx="34" ry="14"/><ellipse cx="26" cy="4" rx="26" ry="11"/><ellipse cx="-24" cy="5" rx="22" ry="9"/>' +
           '</g>';
       }
 
-      /* Roue avant/arrière posées sur la chaussée (y = 300) */
-      function motoOn(x, s) { return moto(x, 300 - 78 * s, s); }
+      function palm(x, y, s, color) {
+        var c = color || "#357a63";
+        var leaves = [-78, -46, -12, 22, 58];
+        var out = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+          '<path d="M0 0 Q -7 -32 -3 -64" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/>';
+        leaves.forEach(function (angle) {
+          out += '<ellipse cx="27" cy="-64" rx="29" ry="8" fill="' + c + '" transform="rotate(' + angle + ' 0 -64)"/>';
+        });
+        out += '<circle cx="0" cy="-64" r="5" fill="' + c + '"/></g>';
+        return out;
+      }
 
-      function helmet(x, y) {
-        return '<g transform="translate(' + x + ' ' + y + ')">' +
+      function skyline(x, y, s) {
+        var c = "#c2d4e2";
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="' + c + '">' +
+          '<rect x="0" y="22" width="152" height="24"/>' +
+          '<path d="M28 22 a19 19 0 0 1 38 0 Z"/>' +
+          '<rect x="98" y="-14" width="11" height="36"/>' +
+          '<path d="M98 -14 a5.5 5.5 0 0 1 11 0 Z"/>' +
+          '<rect x="124" y="6" width="18" height="40"/>' +
+          '</g>';
+      }
+
+      /* Motard + moto, vue de profil, roues posées sur la ligne y=80 (locale) */
+      function rider(x, y, s, jacket, helmetColor) {
+        jacket = jacket || INK;
+        helmetColor = helmetColor || ORANGE;
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+          '<ellipse cx="70" cy="103" rx="64" ry="8" fill="' + INK + '" opacity=".13"/>' +
+          '<circle cx="32" cy="80" r="19" fill="' + INK + '"/><circle cx="32" cy="80" r="8" fill="' + CREAM + '"/>' +
+          '<circle cx="110" cy="80" r="19" fill="' + INK + '"/><circle cx="110" cy="80" r="8" fill="' + CREAM + '"/>' +
+          '<path d="M32 80 L58 58 L96 58 L110 80" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linejoin="round"/>' +
+          '<path d="M58 58 L64 44 L86 44 L96 58 Z" fill="' + TEAL + '"/>' +
+          '<path d="M96 58 L92 34" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M92 34 L76 30" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="101" cy="48" r="5" fill="' + ORANGE + '"/>' +
+          '<path d="M62 50 L68 72 L82 80" fill="none" stroke="' + INK + '" stroke-width="11" stroke-linecap="round"/>' +
+          '<path d="M60 48 C58 32 66 22 78 18" fill="none" stroke="' + jacket + '" stroke-width="15" stroke-linecap="round"/>' +
+          '<path d="M76 26 L80 31" fill="none" stroke="' + jacket + '" stroke-width="9" stroke-linecap="round"/>' +
+          '<circle cx="82" cy="12" r="10" fill="' + INK + '"/>' +
+          '<path d="M72 11 a10 10 0 0 1 20 0 Z" fill="' + helmetColor + '"/>' +
+          '<path d="M88 9 l6 3 -6 3 Z" fill="#ffffff" opacity=".92"/>' +
+          '</g>';
+      }
+
+      function motoOn(x, s) { return rider(x, 300 - 80 * s, s); }
+
+      function helmet(x, y, s) {
+        s = s || 1;
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
           '<path d="M56 96 a84 84 0 0 1 168 0 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="7"/>' +
           '<path d="M140 12 a84 84 0 0 1 84 44" fill="none" stroke="' + ORANGE + '" stroke-width="13" stroke-linecap="round"/>' +
           '<path d="M74 96 c34 20 98 20 132 0" fill="none" stroke="' + TEAL + '" stroke-width="9" stroke-linecap="round"/>' +
@@ -196,6 +232,8 @@
         s += '<path d="M236 6 a13 13 0 0 1 26 0 Z" fill="' + ORANGE + '"/>';
         s += '<path d="M118 190 v-56 a32 32 0 0 1 64 0 v56 Z" fill="' + TEAL + '"/>';
         s += '<circle cx="150" cy="152" r="5" fill="' + ORANGE + '"/>';
+        // lanterne
+        s += '<g transform="translate(212 104)"><path d="M0 -14 v8" stroke="' + INK + '" stroke-width="3"/><path d="M-9 -6 h18 l-4 26 h-10 Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/></g>';
         s += '</g>';
         return s;
       }
@@ -206,6 +244,13 @@
           '<path d="M0 8 v22" stroke="' + color + '" stroke-width="13" stroke-linecap="round"/>' +
           '<path d="M0 30 l-7 16 M0 30 l7 16" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
           '<rect x="8" y="4" width="10" height="16" rx="3" fill="' + ORANGE + '"/>' +
+          '</g>';
+      }
+
+      function tree(x, y, s) {
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+          '<rect x="-4" y="-30" width="8" height="30" fill="#7a5b43"/>' +
+          '<circle cx="0" cy="-44" r="26" fill="#3f8a6b"/><circle cx="-18" cy="-32" r="18" fill="#4d9b79"/><circle cx="18" cy="-32" r="18" fill="#357a63"/>' +
           '</g>';
       }
 
@@ -220,41 +265,121 @@
         s += '<rect x="138" y="140" width="48" height="60" fill="' + TEAL + '"/>';
         s += '<path d="M300 34 v-30" stroke="' + INK + '" stroke-width="4"/>';
         s += '<path d="M300 4 h34 l-9 11 9 11 h-34 Z" fill="' + ORANGE + '"/>';
-        s += person(96, 226, TEAL) + person(180, 232, "#2a9d8f");
         s += '</g>';
         return s;
       }
 
-      function scene(opts) {
-        var o = opts || {};
-        var sky = o.sky || ["#d6ecfb", "#fff4dc"];
-        var p = [];
-        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
-        p.push('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>');
-        p.push('<rect width="512" height="343" fill="' + sky[1] + '"/>');
-        p.push('<rect width="512" height="262" fill="url(#sky)"/>');
-        p.push('<circle cx="408" cy="64" r="36" fill="' + ORANGE + '" opacity=".8"/>');
-        if (o.sea) {
-          p.push('<rect y="212" width="512" height="48" fill="#69b5db"/>');
-          p.push('<path d="M0 224q32 8 64 0t64 0 64 0 64 0 64 0 64 0 64 0 64 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".5"/>');
-        }
-        p.push('<rect y="256" width="512" height="8" fill="#f4e8d2"/>');
-        p.push('<rect y="264" width="512" height="79" fill="#e6edf5"/>');
-        p.push('<path d="M28 320h116M196 320h116M364 320h116" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>');
-        if (o.art) p.push(o.art);
+      function frame(p, vignetteId) {
+        p.push('<rect width="512" height="343" fill="url(#' + vignetteId + ')"/>');
         p.push('</svg>');
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p.join(""));
       }
 
+      function streetScene(o) {
+        o = o || {};
+        var sky = o.sky || ["#cfe6fa", "#eaf3f7", "#fff3d8"];
+        var sunX = o.sunX === undefined ? 402 : o.sunX;
+        var sunY = o.sunY === undefined ? 84 : o.sunY;
+        var p = [];
+        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
+        p.push('<defs>' +
+          '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".6" stop-color="' + sky[1] + '"/><stop offset="1" stop-color="' + sky[2] + '"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="glow"><stop offset="0" stop-color="' + ORANGE + '" stop-opacity=".55"/><stop offset="1" stop-color="' + ORANGE + '" stop-opacity="0"/></radialGradient>' +
+          '<radialGradient id="vig"><stop offset=".55" stop-color="' + INK + '" stop-opacity="0"/><stop offset="1" stop-color="' + INK + '" stop-opacity=".2"/></radialGradient>' +
+          '</defs>');
+        p.push('<rect width="512" height="343" fill="url(#sky)"/>');
+        p.push('<circle cx="' + sunX + '" cy="' + sunY + '" r="82" fill="url(#glow)"/>');
+        p.push('<circle cx="' + sunX + '" cy="' + sunY + '" r="26" fill="' + ORANGE + '"/>');
+        p.push(cloud(112, 70, 1, .55));
+        p.push(cloud(318, 46, .65, .4));
+        p.push(skyline(332, 150, 1));
+        p.push('<rect y="198" width="512" height="62" fill="' + SEA + '"/>');
+        p.push('<path d="M0 216q40 9 80 0t80 0 80 0 80 0 80 0 80 0" fill="none" stroke="' + SEA_LIGHT + '" stroke-width="4" opacity=".85"/>');
+        p.push('<path d="M0 238q48 7 96 0t96 0 96 0 96 0 96 0" fill="none" stroke="' + SEA_LIGHT + '" stroke-width="3" opacity=".55"/>');
+        if (o.palms !== false) {
+          p.push(palm(44, 254, .95, "#2f6f5b"));
+          p.push(palm(104, 256, .7, "#3d8069"));
+        }
+        p.push('<rect y="252" width="512" height="10" fill="' + SAND + '"/>');
+        p.push('<rect y="262" width="512" height="4" fill="#e2d2b2" opacity=".9"/>');
+        p.push('<rect y="266" width="512" height="77" fill="#e8eef5"/>');
+        p.push('<g fill="#ffffff" opacity=".9"><rect x="26" y="320" width="46" height="5" rx="2"/><rect x="146" y="320" width="46" height="5" rx="2"/><rect x="266" y="320" width="46" height="5" rx="2"/><rect x="386" y="320" width="46" height="5" rx="2"/></g>');
+        if (o.art) p.push(o.art);
+        return frame(p, "vig");
+      }
+
+      function plazaScene(o) {
+        o = o || {};
+        var p = [];
+        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
+        p.push('<defs>' +
+          '<linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ebfb"/><stop offset="1" stop-color="#fff2da"/></linearGradient>' +
+          '<radialGradient id="pglow"><stop offset="0" stop-color="' + ORANGE + '" stop-opacity=".5"/><stop offset="1" stop-color="' + ORANGE + '" stop-opacity="0"/></radialGradient>' +
+          '<radialGradient id="pvig"><stop offset=".55" stop-color="' + INK + '" stop-opacity="0"/><stop offset="1" stop-color="' + INK + '" stop-opacity=".18"/></radialGradient>' +
+          '</defs>');
+        p.push('<rect width="512" height="343" fill="url(#psky)"/>');
+        p.push('<circle cx="96" cy="72" r="76" fill="url(#pglow)"/>');
+        p.push('<circle cx="96" cy="72" r="24" fill="' + ORANGE + '"/>');
+        p.push(cloud(300, 60, .8, .5));
+        p.push('<rect y="264" width="512" height="79" fill="#efe3cd"/>');
+        p.push('<g stroke="#ddcdb2" stroke-width="3" opacity=".85"><path d="M0 298h512"/><path d="M0 326h512"/><path d="M120 264v79"/><path d="M300 264v79"/><path d="M430 264v79"/></g>');
+        if (o.palms !== false) p.push(palm(458, 264, .85, "#357a63"));
+        if (o.art) p.push(o.art);
+        return frame(p, "pvig");
+      }
+
+      function studioScene(o) {
+        o = o || {};
+        var p = [];
+        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
+        p.push('<defs>' +
+          '<linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e9d8"/><stop offset="1" stop-color="#e3d1bd"/></linearGradient>' +
+          '<radialGradient id="svig"><stop offset=".5" stop-color="' + INK + '" stop-opacity="0"/><stop offset="1" stop-color="' + INK + '" stop-opacity=".14"/></radialGradient>' +
+          '</defs>');
+        p.push('<rect width="512" height="343" fill="url(#sbg)"/>');
+        p.push('<circle cx="256" cy="150" r="140" fill="#ffffff" opacity=".3"/>');
+        p.push('<rect y="264" width="512" height="79" fill="#d8c3ab"/>');
+        p.push('<ellipse cx="256" cy="266" rx="112" ry="9" fill="' + INK + '" opacity=".14"/>');
+        if (o.art) p.push(o.art);
+        return frame(p, "svig");
+      }
+
+      function nightScene() {
+        var p = [];
+        p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 343">');
+        p.push('<defs>' +
+          '<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06111f"/><stop offset=".55" stop-color="#0d2540"/><stop offset="1" stop-color="#1b3f66"/></linearGradient>' +
+          '<radialGradient id="nbeam"><stop offset="0" stop-color="#ffd88a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>' +
+          '<radialGradient id="nvil"><stop offset=".55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".4"/></radialGradient>' +
+          '</defs>');
+        p.push('<rect width="512" height="343" fill="url(#nsky)"/>');
+        [[60, 38, 1.8], [128, 66, 1.1], [206, 34, 1.2], [262, 78, 1.7], [318, 40, 1], [466, 96, 1.3], [154, 104, 1], [372, 108, 1.6]].forEach(function (s) {
+          p.push('<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '" fill="#ffffff" opacity=".75"/>');
+        });
+        p.push('<circle cx="412" cy="72" r="40" fill="#f4e6c8" opacity=".08"/>');
+        p.push('<circle cx="412" cy="72" r="23" fill="#f4e6c8" opacity=".95"/>');
+        p.push('<g fill="#08182b"><rect x="0" y="196" width="56" height="70"/><rect x="60" y="212" width="38" height="54"/><rect x="102" y="188" width="34" height="78"/><rect x="452" y="200" width="60" height="66"/></g>');
+        p.push('<g fill="#0a1b2e"><rect y="266" width="512" height="77"/></g>');
+        p.push('<g fill="#f4e6c8" opacity=".45"><rect x="26" y="320" width="46" height="5" rx="2"/><rect x="146" y="320" width="46" height="5" rx="2"/><rect x="266" y="320" width="46" height="5" rx="2"/><rect x="386" y="320" width="46" height="5" rx="2"/></g>');
+        p.push('<path d="M318 262 L512 206 L512 322 Z" fill="url(#nbeam)"/>');
+        p.push('<path d="M120 266 v-96" stroke="#f4e6c8" stroke-width="3" opacity=".5"/><circle cx="120" cy="166" r="6" fill="#ffd88a"/><circle cx="120" cy="166" r="16" fill="#ffd88a" opacity=".18"/>');
+        p.push(rider(200, 208, 1.15, "#132c47", ORANGE));
+        p.push('<rect width="512" height="343" fill="url(#nvil)"/>');
+        p.push('</svg>');
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p.join("")); 
+      }
+
       var ART = {
-        hero: scene({ sea: true, art: motoOn(146, 1.3) }),
-        corniche: scene({ sea: true, art: motoOn(96, 1) }),
-        moto: scene({ sea: true, art: motoOn(160, 1.15) }),
-        group: scene({ sea: true, art: motoOn(10, .8) + motoOn(150, .95) + motoOn(288, 1.08) }),
-        helmet: scene({ art: helmet(116, 141) }),
-        medina: scene({ art: medina(106, 74) }),
-        campus: scene({ art: campus(96, 64) })
+        hero: streetScene({ art: motoOn(140, 1.32) }),
+        corniche: streetScene({ art: motoOn(120, 1.08), sunX: 92, sunY: 92 }),
+        moto: streetScene({ art: motoOn(160, 1.18) }),
+        group: streetScene({ art: motoOn(8, .8) + motoOn(150, .94) + motoOn(292, 1.05) }),
+        helmet: studioScene({ art: helmet(116, 141, 1) }),
+        medina: plazaScene({ art: medina(106, 74) }),
+        night: nightScene(),
+        campus: plazaScene({ art: campus(96, 64) + tree(430, 264, .9) + person(96, 226, TEAL) + person(180, 232, "#2a9d8f") })
       };
 
       window.WASSLNI_ART = ART;
@@ -288,8 +413,8 @@
       --accent-text: #0b63ce;
       --shadow: 0 18px 40px rgba(13, 37, 64, 0.09);
 
-      --font-display: "Outfit", "Manrope", system-ui, sans-serif;
-      --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
+      --font-body: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --max: 1120px;
       color-scheme: light;
     }
@@ -616,6 +741,9 @@
     /* ---------- Photos et localisation ---------- */
     .hero-photo { margin: 0; position: relative; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
     .hero-photo img { display: block; width: 100%; height: auto; }
+
+
+    .hero-photo
     .hero-photo figcaption {
       position: absolute; left: 16px; top: 16px; background: #fff; color: var(--teal);
       font: 800 1rem var(--font-display); padding: 10px 18px; border-radius: 999px;
@@ -625,6 +753,11 @@
     .safety-photo img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 70% 50%; }
     .side-photo { margin-top: 20px; }
     .side-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 92% 40%; }
+    .side-photo
+    .collage-item
+    .shot
+    .safety-photo
+    .night-art
     .safety-layout { grid-template-columns: 300px 1fr; align-items: stretch; }
     .locate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
     .form-card .btn-locate { width: auto; background: #fff; color: var(--teal); border: 2px solid var(--teal); padding: 11px 18px; }
@@ -831,6 +964,7 @@
     .ride-route { margin: 0; font-weight: 700; font-size: 0.97rem; overflow-wrap: anywhere; }
     .ride-route span { color: var(--muted); margin: 0 4px; }
     .ride-meta { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .ride-status { margin: 7px 0 0; font-size: .9rem; color: var(--teal-dark); }
     .ride-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .rides-empty { color: var(--muted); font-size: 0.92rem; margin: 0; }
     .ride-ref { font-size: 0.9rem; color: var(--muted); margin: 0 0 12px; }
@@ -852,7 +986,7 @@
     .nav-account .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 800 0.78rem var(--font-display); flex-shrink: 0; }
     .nav-account.signed .avatar { background: var(--orange); color: var(--teal-dark); }
     .account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    @media (min-width: 901px) and (max-width: 1150px) {
+    @media (min-width: 901px) and (max-width: 1240px) {
       .account-name { display: none; }
       .nav-account { padding: 5px; }
     }
@@ -1057,7 +1191,201 @@
       .map-wrap { aspect-ratio: 4 / 3; }
       .map-actions .btn { flex: 1 1 100%; min-height: 46px; }
     }
+
+    /* ========== ANIMATIONS SIGNATURE « LA COURSE » ==========
+       La page se lit comme un trajet : une route de progression suit le scroll,
+       les blocs arrivent avec un flou de vitesse, le titre se pose au pinceau,
+       les phares balaient le visuel et les prix roulent comme un compteur. */
+
+    /* 1. Route de progression (grands écrans) */
+    .trip { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); height: 54vh; width: 26px; z-index: 40; display: none; pointer-events: none; }
+    .trip-road { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; border-radius: 3px; background: repeating-linear-gradient(180deg, rgba(13, 37, 64, 0.2) 0 7px, transparent 7px 14px); }
+    .trip-fill { position: absolute; left: 50%; top: 0; width: 3px; margin-left: -1.5px; height: 0; border-radius: 3px; background: linear-gradient(180deg, var(--orange), var(--teal)); box-shadow: 0 0 10px rgba(255, 183, 3, 0.45); }
+    .trip-pin { position: absolute; left: 50%; top: 0; width: 26px; height: 26px; margin-left: -13px; margin-top: -13px; border-radius: 50%; background: #fff; border: 2px solid var(--orange); box-shadow: 0 6px 16px rgba(13, 37, 64, 0.22); display: grid; place-items: center; color: var(--teal-dark); transition: top 0.12s linear; }
+    .trip-pin svg { width: 14px; height: 14px; display: block; }
+    @media (min-width: 1280px) { .trip { display: block; } }
+
+    /* 2. Arrivée des blocs : flou de vitesse + décélération */
+    .reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.9, 0.2, 1), filter 0.55s ease; transition-delay: var(--d, 0s); }
+    .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+    main > section.reveal { filter: none; transform: none; transition: opacity 0.7s ease; }
+
+    /* 3. Titre posé au pinceau */
+    .slogan-wrap { display: inline-block; max-width: 100%; clip-path: inset(0 100% 0 0); animation: brush 0.95s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes brush { to { clip-path: inset(0 -3% 0 0); } }
+
+    /* 4. Entrée du reste du hero, dans l’ordre du départ */
+    @keyframes glide { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    .hero .status, .hero .welcome { animation: glide 0.5s 0.1s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .promise { animation: glide 0.6s 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .lead { animation: glide 0.6s 0.65s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .quick-book { animation: glide 0.7s 0.75s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .qb-hint, .hero .chips { animation: glide 0.6s 0.85s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .qb-alt, .hero .qb-plan { animation: glide 0.6s 0.92s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero .social-proof { animation: glide 0.6s 1s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .hero-visual-wrap { animation: glide 0.8s 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+
+    /* 5. Phares qui balaient le visuel */
+    .hero-photo::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, transparent 58%); background-size: 240% 100%; background-position: 180% 0; animation: beam 7s 2.6s ease-in-out infinite; }
+    .hero-photo::after { z-index: 3; }
+    .hero-photo figcaption { z-index: 3; }
+    @keyframes beam {
+      0%, 55% { background-position: 180% 0; }
+      82%, 100% { background-position: -80% 0; }
+    }
+
+    /* 6. Carte des zones : les anneaux se posent en radar */
+    .zone-map circle { transform-box: fill-box; transform-origin: center; }
+    .zone-map.live circle { animation: ring 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+    .zone-map.live circle:nth-of-type(2) { animation-delay: 0.14s; }
+    .zone-map.live circle:nth-of-type(3) { animation-delay: 0.28s; }
+    @keyframes ring { from { transform: scale(0.78); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* 7. Boutons : un phare passe au survol */
+    .btn { position: relative; overflow: hidden; }
+    .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-16deg); transition: left 0.5s ease; }
+    .btn:hover::after { left: 120%; }
+
+    /* 8. Graphique de demande : les barres poussent une fois */
+    .chart-intro .bar-fill { animation: grow-bar 0.75s cubic-bezier(0.2, 0.9, 0.2, 1) both; transform-origin: bottom; }
+    .chart-intro .bar:nth-child(1) .bar-fill { animation-delay: 0.02s; }
+    .chart-intro .bar:nth-child(2) .bar-fill { animation-delay: 0.05s; }
+    .chart-intro .bar:nth-child(3) .bar-fill { animation-delay: 0.08s; }
+    .chart-intro .bar:nth-child(4) .bar-fill { animation-delay: 0.11s; }
+    .chart-intro .bar:nth-child(5) .bar-fill { animation-delay: 0.14s; }
+    .chart-intro .bar:nth-child(6) .bar-fill { animation-delay: 0.17s; }
+    .chart-intro .bar:nth-child(7) .bar-fill { animation-delay: 0.2s; }
+    .chart-intro .bar:nth-child(8) .bar-fill { animation-delay: 0.23s; }
+    .chart-intro .bar:nth-child(9) .bar-fill { animation-delay: 0.26s; }
+    .chart-intro .bar:nth-child(10) .bar-fill { animation-delay: 0.29s; }
+    .chart-intro .bar:nth-child(11) .bar-fill { animation-delay: 0.32s; }
+    .chart-intro .bar:nth-child(12) .bar-fill { animation-delay: 0.35s; }
+    .chart-intro .bar:nth-child(13) .bar-fill { animation-delay: 0.38s; }
+    .chart-intro .bar:nth-child(14) .bar-fill { animation-delay: 0.41s; }
+    .chart-intro .bar:nth-child(15) .bar-fill { animation-delay: 0.44s; }
+    @keyframes grow-bar { from { transform: scaleY(0); } }
+
+    /* 9. Accessibilité : aucune animation si l’utilisateur le demande */
+    @media (prefers-reduced-motion: reduce) {
+      .trip, .slogan-wrap, .hero .status, .hero .welcome, .hero .promise, .hero .lead,
+      .hero .quick-book, .hero .qb-hint, .hero .chips, .hero .qb-alt, .hero .qb-plan,
+      .hero .social-proof, .hero-visual-wrap, .hero-photo::before,
+      .zone-map.live circle, .chart-intro .bar-fill,
+      .reveal, .toast, .modal-card { animation: none !important; }
+      .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .slogan-wrap { clip-path: none; }
+      .hero-photo::before { display: none; }
+      .trip-pin { transition: none; }
+    }
+    /* ========== DIRECTION ARTISTIQUE (matière, contraste, rythme) ========== */
+
+    /* Chapeaux numérotés au-dessus des titres */
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px; border-radius: 999px; background: rgba(11, 99, 206, 0.08); color: var(--teal); font: 800 0.72rem var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+    .eyebrow.light { background: rgba(255, 255, 255, 0.14); color: #ffd88a; }
+
+    /* Fonds : trame de points sur les bandes, sable pour la section tarifs */
+    .band { background-color: var(--surface-2); background-image: radial-gradient(rgba(11, 99, 206, 0.1) 1px, transparent 1px); background-size: 22px 22px; }
+    .band-warm { background-color: #fdf1dd; background-image: radial-gradient(rgba(189, 146, 83, 0.16) 1px, transparent 1px); background-size: 22px 22px; }
+
+    /* Tracé de route en fond du hero */
+    .hero-route { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    /* Sticker d’avis posé sur le visuel */
+    .hero-visual-wrap { position: relative; }
+    .hero-badge { position: absolute; left: 4px; bottom: 16px; z-index: 5; display: grid; gap: 1px; padding: 12px 16px; background: #fff; border-radius: 16px; box-shadow: 0 16px 34px rgba(13, 37, 64, 0.2); transform: rotate(-3deg); }
+    .hero-badge .stars { color: var(--orange); font-size: 0.78rem; letter-spacing: 2px; }
+    .hero-badge b { font: 800 1.05rem var(--font-display); }
+    .hero-badge small { color: var(--muted); font-size: 0.72rem; }
+    @media (max-width: 640px) { .hero-badge { display: none; } }
+
+    /* Chiffres clés plus présents */
+    .facts strong { font-size: 1.5rem; }
+
+    /* Bande de collage */
+    .collage { background: #fdf1dd; padding: 66px 0 58px; overflow: hidden; }
+    .collage-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: min(1180px, calc(100% - 40px)); margin: 0 auto; align-items: center; }
+    .collage-item { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(13, 37, 64, 0.45); border: 6px solid #fff; transform: rotate(-2deg); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .collage-item.raised { transform: rotate(2deg) translateY(-18px); }
+    .collage-item:hover { transform: rotate(0) translateY(-6px) scale(1.02); box-shadow: 0 34px 60px -26px rgba(13, 37, 64, 0.55); }
+    .collage-item img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .collage-caption { text-align: center; margin: 28px 0 0; font: 700 0.78rem var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: #8a6f4e; }
+
+    /* Bande de nuit */
+    .night { position: relative; overflow: hidden; padding: 96px 0; color: #fff; background: radial-gradient(900px 520px at 88% 8%, rgba(255, 183, 3, 0.16), transparent 62%), radial-gradient(720px 420px at 0% 100%, rgba(11, 99, 206, 0.32), transparent 60%), #0b1f36; }
+    .night-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 54px; align-items: center; }
+    .night h2 { color: #fff; font-size: clamp(2rem, 3.8vw, 3.1rem); margin: 0 0 16px; }
+    .night p { color: rgba(255, 255, 255, 0.72); max-width: 52ch; }
+    .night-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn-ghost-light { background: transparent; border: 2px solid rgba(255, 255, 255, 0.42); color: #fff; }
+    .btn-ghost-light:hover { border-color: var(--orange); color: var(--orange); }
+    .night-art { margin: 0; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); transform: rotate(-1.5deg); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .night-art img { width: 100%; display: block; }
+
+    /* Avis : guillemet décoratif */
+    .review { position: relative; overflow: hidden; }
+    .review::before { content: "\201C"; position: absolute; top: -10px; right: 16px; font: 700 5rem/1 Georgia, serif; color: rgba(11, 99, 206, 0.12); }
+
+    /* Pied de page sombre + trame */
+    footer { position: relative; overflow: hidden; background: #0b1f36; color: #d8ece9; border-top: 0; }
+    footer::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none; }
+    footer .container { position: relative; z-index: 1; }
+    footer h3, footer h4 { color: #fff; }
+    footer p { color: #a9c6c2; }
+    footer a:hover { color: var(--orange); }
+    .footer-bottom { border-top-color: rgba(255, 255, 255, 0.14); color: #8fb0ad; }
+
+    @media (max-width: 900px) {
+      .collage-track { grid-template-columns: repeat(2, 1fr); }
+      .collage-item.raised { transform: rotate(1.5deg); }
+      .collage-item img { height: 150px; }
+      .night-grid { grid-template-columns: 1fr; gap: 32px; }
+      .night-art { transform: none; }
+    }
+    @media (max-width: 560px) {
+      .collage-track { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .collage-item img { height: 120px; }
+      .collage-item { border-width: 4px; border-radius: 16px; }
+    }
+    /* Typographie et respiration */
+    .section { padding: 88px 0; }
+    .section-head h2, .split-head h2 { font-size: clamp(2.05rem, 4vw, 3.15rem); }
+    .section-head p { font-size: 1.02rem; }
+    .section-head { margin-bottom: 38px; }
+    @media (max-width: 640px) { .section { padding: 60px 0; } }
+    /* ========== TYPOGRAPHIE ========== */
+    body { font-size: 1.02rem; line-height: 1.68; letter-spacing: -0.004em; font-optical-sizing: auto; }
+    h1, h2, h3, h4 { text-wrap: balance; font-optical-sizing: auto; }
+    h1 { font-weight: 800; letter-spacing: -0.038em; line-height: 0.98; font-size: clamp(3rem, 7.2vw, 5.4rem); }
+    h2 { font-weight: 700; letter-spacing: -0.032em; line-height: 1.04; }
+    h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.22; }
+    .hero h1 .slogan { letter-spacing: -0.045em; }
+    .hero h1 .promise { font-weight: 500; letter-spacing: -0.012em; line-height: 1.25; }
+    p, li, .zone-area, .ride-route { text-wrap: pretty; }
+    .section-head p, .story-copy p, .night p { font-size: 1.04rem; }
+    .btn, .chip, .margin-btn, .when-btn { letter-spacing: 0.005em; }
+    #estimateValue, .price, .facts strong, .kpi strong, .loyalty-count strong,
+    .trip-time, .zone-price, .rating-big { font-variant-numeric: tabular-nums; }
+    /* Évite la note 4,9/5 en double dans le hero quand le sticker est visible */
+    @media (min-width: 641px) { .hero .social-proof { display: none; } }
+    /* ========== LANDING PAGE : bénéfices, offre, réassurance, CTA répétés ========== */
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .benefit { background: #fff; border: 1px solid rgba(13, 37, 64, 0.08); border-radius: 22px; padding: 28px 26px 26px; box-shadow: 0 18px 40px -26px rgba(13, 37, 64, 0.35); }
+    .benefit-ico { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 16px; background: rgba(11, 99, 206, 0.1); color: var(--teal); margin-bottom: 16px; }
+    .benefit-ico svg { width: 26px; height: 26px; }
+    .benefit h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .benefit p { margin: 0; color: var(--muted); }
+    .section-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 0; }
+    .offer-chip { display: inline-block; max-width: 100%; margin: 2px 0 18px; line-height: 1.4; padding: 8px 14px; border-radius: 999px; background: #fff3d6; border: 1px dashed #f3a712; color: #6b4300; font-size: 0.9rem; font-weight: 600; }
+    .offer-chip b { letter-spacing: 0.04em; }
+    .trust-row { list-style: none; margin: 14px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+    @media (max-width: 900px) { .benefits { grid-template-columns: 1fr; } .section-cta .btn { flex: 1 1 100%; } }
   </style>
+  <!-- Mesure d'audience (KPI du TD4 : taux de conversion, taux de rebond) :
+       décommentez et remplacez G-XXXXXXXXXX par l'identifiant Google Analytics 4 du projet.
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+  -->
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -1091,6 +1419,11 @@
   <main id="main">
     <!-- HÉRO -->
     <section id="accueil" class="hero">
+      <svg class="hero-route" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 520 C 240 430 430 560 720 470 S 1160 330 1480 390" fill="none" stroke="#0b63ce" stroke-width="2.5" stroke-dasharray="10 14" opacity=".16"/>
+        <path d="M-40 120 C 300 200 620 60 900 140 S 1280 220 1480 150" fill="none" stroke="#ffb703" stroke-width="2" stroke-dasharray="2 12" opacity=".22"/>
+        <circle cx="720" cy="470" r="7" fill="#ffb703" opacity=".55"/>
+      </svg>
       <div class="container">
         <div class="hero-grid">
           <div>
@@ -1102,11 +1435,12 @@
             <span class="status" id="status" role="status"><i></i><span id="statusText">Lun-Sam 7h-21h, Dim 9h-18h</span></span>
 
             <h1>
-              <span class="slogan">Win theb, nowselek !</span>
+              <span class="slogan-wrap"><span class="slogan">Win theb, nwasslek !</span></span>
               <span class="promise">Votre taxi moto à Mahdia, réservé en quelques clics</span>
             </h1>
 
             <p class="lead">Dès 3 DT, casque fourni, tarif étudiant.</p>
+            <p class="offer-chip">🎁 −20 % sur votre 1ère course · code <b>WELCOME20</b></p>
 
             <form class="quick-book" id="quickBook">
               <label>A · Départ<input type="text" id="qbFrom" placeholder="Ex. FSEG Mahdia" autocomplete="off" /></label>
@@ -1114,9 +1448,9 @@
               <button type="submit" class="btn btn-orange">Voir le tarif</button>
             </form>
             <p class="qb-hint" id="qbHint" aria-live="polite"></p>
-            <div class="chips"><button type="button" class="chip" data-place="Centre-ville">Centre-ville</button><button type="button" class="chip" data-place="Gare">Gare</button><button type="button" class="chip" data-place="Hôpital">Hôpital</button><button type="button" class="chip" data-place="Port">Port</button><button type="button" class="chip" data-place="Hiboun">Hiboun</button><button type="button" class="chip" data-place="Rejiche">Rejiche</button></div>
-            <datalist id="places"><option value="Centre-ville"><option value="Port"><option value="Corniche"><option value="Pôles universitaires"><option value="Gare"><option value="Hôpital"><option value="Hiboun"><option value="Rejiche"><option value="Ksour Essaf"></datalist>
-            <p class="qb-alt">Vous préférez WhatsApp ? <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener">Écrivez-nous</a></p>
+            <div class="chips"><button type="button" class="chip" data-place="Centre-ville">Centre-ville</button><button type="button" class="chip" data-place="Gare">Gare</button><button type="button" class="chip" data-place="Hôpital">Hôpital</button><button type="button" class="chip" data-place="Port">Port</button><button type="button" class="chip" data-place="Hiboun">Hiboun</button><button type="button" class="chip" data-place="Rejiche">Rejiche</button><button type="button" class="chip" data-place="Ksour Essef">Ksour Essef</button></div>
+            <datalist id="places"><option value="Centre-ville"><option value="Port"><option value="Corniche"><option value="Pôles universitaires"><option value="Gare"><option value="Hôpital"><option value="Hiboun"><option value="Rejiche"><option value="Ksour Essef"></datalist>
+            <p class="qb-alt">Vous préférez WhatsApp ? <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener">Écrivez-nous</a></p>
             <p class="qb-plan"><a href="#planning">🗓️ Planifier toute ma semaine →</a></p>
             <div class="social-proof" aria-label="Note moyenne 4,9 sur 5, basée sur 47 avis">
               <span class="stars" aria-hidden="true">★★★★★</span>
@@ -1125,10 +1459,13 @@
           </div>
 
           <!-- Illustration -->
-          <figure class="hero-photo">
-            <img src="images/hero.jpg" data-art="hero" alt="Motards WASSLNI en veste noire et verte sur la corniche de Mahdia, face à la mer et aux remparts" width="512" height="343" fetchpriority="high" decoding="async" />
-            <figcaption>Win theb, nowselek !</figcaption>
-          </figure>
+          <div class="hero-visual-wrap">
+            <figure class="hero-photo">
+              <img src="images/hero.jpg" data-art="hero" alt="Motards WASSLNI en veste noire et verte sur la corniche de Mahdia, face à la mer et aux remparts" width="512" height="343" fetchpriority="high" decoding="async" />
+              <figcaption>Win theb, nwasslek !</figcaption>
+            </figure>
+            <div class="hero-badge" aria-hidden="true"><span class="stars">★★★★★</span><b>4,9/5</b><small>47 avis étudiants</small></div>
+          </div>
         </div>
 
         <ul class="facts">
@@ -1141,22 +1478,47 @@
     </section>
 
     <!-- AVANTAGES -->
+    <section class="section" id="avantages">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Pourquoi WASSLNI</p><h2>Pourquoi choisir WASSLNI ?</h2><p>Pensé pour les étudiants, les jeunes actifs et les habitants de Mahdia.</p></div>
+        <div class="benefits">
+          <article class="benefit"><span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Gain de temps</h3><p>Fini l’attente incertaine : réservez en quelques clics, par formulaire ou WhatsApp, et votre motard vient vous chercher.</p></article>
+          <article class="benefit"><span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><h3>Tarifs clairs</h3><p>Dès 3 DT par trajet, tarif étudiant dès 2,5 DT. Les zones et le prix s’affichent avant de réserver.</p></article>
+          <article class="benefit"><span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Sécurité</h3><p>Casque fourni, motards identifiables, un seul passager par moto. Paiement en espèces à l’arrivée.</p></article>
+        </div>
+        <p class="section-cta"><a class="btn btn-orange" href="#reserver">Réserver maintenant</a> <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener" class="btn btn-outline">Écrire sur WhatsApp</a></p>
+      </div>
+    </section>
+
     <!-- COMMENT ÇA MARCHE -->
     <section class="section band" id="comment-ca-marche">
       <div class="container">
-        <div class="section-head"><h2>3 étapes, c’est tout</h2></div>
+        <div class="section-head"><p class="eyebrow">01 · Le principe</p><h2>3 étapes, c’est tout</h2></div>
         <ol class="steps">
           <li class="step" data-n="1"><h3>Choisissez</h3><p>Départ, destination, heure.</p></li>
           <li class="step" data-n="2"><h3>Réservez</h3><p>Formulaire ou WhatsApp.</p></li>
           <li class="step" data-n="3"><h3>Roulez</h3><p>Confirmation sur WhatsApp.</p></li>
         </ol>
+        <p class="section-cta"><a class="btn btn-orange" href="#reserver">Réserver ma course</a> <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener" class="btn btn-outline">Écrire sur WhatsApp</a></p>
       </div>
     </section>
 
+    <!-- BANDE VISUELLE -->
+    <section class="collage" aria-label="L’ambiance WASSLNI à Mahdia">
+      <div class="collage-track">
+        <figure class="collage-item"><img src="images/galerie-1.jpg" data-art="corniche" alt="Motard WASSLNI sur la corniche de Mahdia" loading="lazy" decoding="async" width="512" height="343" /></figure>
+        <figure class="collage-item raised"><img src="images/galerie-2.jpg" data-art="medina" alt="Médina de Mahdia" loading="lazy" decoding="async" width="512" height="343" /></figure>
+        <figure class="collage-item"><img src="images/galerie-3.jpg" data-art="helmet" alt="Casque fourni à chaque course" loading="lazy" decoding="async" width="512" height="343" /></figure>
+        <figure class="collage-item raised"><img src="images/galerie-4.jpg" data-art="group" alt="Les motards WASSLNI" loading="lazy" decoding="async" width="512" height="343" /></figure>
+      </div>
+      <p class="collage-caption">Mahdia, au guidon — du centre-ville à Rejiche,Ksour Essef</p>
+    </section>
+
     <!-- ZONES ET TARIFS -->
-    <section class="section" id="zones">
+    <section class="section band-warm" id="zones">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">02 · Tarifs</p>
           <h2>Zones et tarifs</h2>
           <p>Tarifs de base, par trajet et pour 1 passager. Le prix final s’ajuste selon l’heure.</p>
         </div>
@@ -1186,7 +1548,7 @@
               </tr>
               <tr>
                 <td data-label="Zone"><strong>Zone 3</strong></td>
-                <td data-label="Lieux">Rejiche et Ksour Essaf, sur demande, selon disponibilité</td>
+                <td data-label="Lieux">Rejiche et Ksour Essef, sur demande, selon disponibilité</td>
                 <td data-label="Tarif normal" class="price">8 DT</td>
                 <td data-label="Tarif étudiant" class="price">7 DT</td>
               </tr>
@@ -1198,14 +1560,14 @@
           <circle cx="240" cy="220" r="205" fill="#eaf4fb" stroke="#9cc4e0" stroke-dasharray="4 7"/>
           <circle cx="240" cy="220" r="140" fill="#d4e8f6" stroke="#7fb3d8" stroke-dasharray="4 7"/>
           <circle cx="240" cy="220" r="72" fill="#ffe3ad" stroke="#ffb703" stroke-width="1.5"/>
-          <g font-family="Manrope, system-ui, sans-serif" text-anchor="middle" font-size="13" fill="#0d2540">
-            <text x="240" y="46" font-weight="600">Zone 3 · Rejiche, Ksour Essaf</text>
+          <g font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-size="13" fill="#0d2540">
+            <text x="240" y="46" font-weight="600">Zone 3 · Rejiche, Ksour Essef</text>
             <text x="240" y="113" font-weight="600">Zone 2 · Hiboun</text>
             <text x="240" y="195" font-weight="700">Zone 1</text>
             <text x="240" y="212" font-size="11">Centre-ville, port, gare</text>
           </g>
           <g fill="#ffb703"><rect x="212" y="56" width="56" height="24" rx="12"/><rect x="212" y="122" width="56" height="24" rx="12"/><rect x="212" y="266" width="56" height="24" rx="12"/></g>
-          <g font-family="Manrope, system-ui, sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#0d2540">
+          <g font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#0d2540">
             <text x="240" y="73">8 DT</text><text x="240" y="139">5 DT</text><text x="240" y="283">3 DT</text>
           </g>
           <path d="M200 242C240 252 292 246 322 214S345 196 352 180" fill="none" stroke="#0b63ce" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
@@ -1219,6 +1581,7 @@
     <section class="section demand" id="demande">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">03 · En direct</p>
           <h2>Zones de forte demande</h2>
           <p>WASSLNI suit les heures de pointe à Mahdia pour placer les motards au bon endroit et proposer le juste prix : +15 % maximum en pointe, −10 % en heure creuse. Jamais de mauvaise surprise.</p>
         </div>
@@ -1248,6 +1611,7 @@
     <section class="section band" id="avis">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">04 · Avis</p>
           <h2>Ils ont testé WASSLNI</h2>
           
         </div>
@@ -1258,7 +1622,7 @@
         <div class="reviews-grid">
           <article class="review-card"><div class="stars">★★★★★</div><p>« Réservation en 2 minutes sur WhatsApp, motard ponctuel, casque nickel. Je gagne 10 min sur mon trajet quotidien. »</p><div class="review-author"><div class="review-avatar">YB</div><div><strong>Yassine B.</strong><span>Étudiant, FSEG Mahdia</span></div></div></article>
           <article class="review-card"><div class="stars">★★★★★</div><p>« Le tarif étudiant est respecté, la confirmation arrive vite. Je recommande pour les trajets du quotidien. »</p><div class="review-author"><div class="review-avatar">IT</div><div><strong>Ines T.</strong><span>Jeune active, Mahdia</span></div></div></article>
-          <article class="review-card"><div class="stars">★★★★★</div><p>« Enfin un service fiable pour les petits trajets. Slogan confirmé : win theb, nowselek ! »</p><div class="review-author"><div class="review-avatar">AM</div><div><strong>Ahmed M.</strong><span>Habitant de Mahdia</span></div></div></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>« Enfin un service fiable pour les petits trajets. Slogan confirmé : win theb, nwasslek ! »</p><div class="review-author"><div class="review-avatar">AM</div><div><strong>Ahmed M.</strong><span>Habitant de Mahdia</span></div></div></article>
         </div>
         <div class="ugc-mini">
           <figure class="shot"><img src="images/galerie-1.jpg" data-art="corniche" alt="Motard WASSLNI avec un client sur la corniche" loading="lazy" decoding="async" width="512" height="343" /></figure>
@@ -1269,6 +1633,7 @@
           <figure class="shot"><img src="images/galerie-6.jpg" data-art="group" alt="Les motards WASSLNI" loading="lazy" decoding="async" width="512" height="343" /></figure>
         </div>
         <p class="ugc-caption">Partagez votre trajet avec <a href="https://instagram.com/wasslni.mahdia" target="_blank" rel="noopener">#WASSLNI</a> sur Instagram.</p>
+        <p class="section-cta"><a class="btn btn-orange" href="#reserver">Réserver maintenant</a> <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener" class="btn btn-outline">Écrire sur WhatsApp</a></p>
       </div>
     </section>
 
@@ -1276,6 +1641,7 @@
     <section class="section" id="securite">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">05 · Sécurité</p>
           <h2>Roulez en sécurité</h2>
           
         </div>
@@ -1298,6 +1664,7 @@
     <section class="section band" id="faq">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">06 · FAQ</p>
           <h2>Questions fréquentes</h2>
           
         </div>
@@ -1310,7 +1677,7 @@
           <details name="faq"><summary>Comment payer ma course ?</summary><p>En espèces, à l’arrivée.</p></details>
           <details name="faq"><summary>Puis-je réserver pour un proche ?</summary><p>Oui : cochez « Je réserve pour un proche » dans le formulaire et indiquez le nom et le téléphone du passager.</p></details>
           <details name="faq"><summary>Et si je dois annuler ?</summary><p>Écrivez-nous sur WhatsApp avec votre référence de course (WSL-…). L’annulation est gratuite jusqu’à 5 min avant l’heure prévue.</p></details>
-          <details name="faq"><summary>Allez-vous jusqu’à Rejiche et Ksour Essaf ?</summary><p>Oui, en zone 3, sur demande.</p></details>
+          <details name="faq"><summary>Allez-vous jusqu’à Rejiche et Ksour Essef ?</summary><p>Oui, en zone 3, sur demande.</p></details>
           <details name="faq"><summary>Quels sont vos horaires ?</summary><p>Lun-Sam 7h-21h, dim. 9h-18h.</p></details>
         </div>
       </div>
@@ -1320,8 +1687,9 @@
     <section id="reserver" class="section reservation">
       <div class="container reservation-grid">
         <div class="reservation-info">
+          <p class="eyebrow">07 · Réservation</p>
           <h2>Réserver</h2>
-          <p>Nous confirmons par WhatsApp.</p>
+          <p>Après l’envoi réel du message : En attente de confirmation → Confirmée par WASSLNI → Terminée. Une demande peut aussi être refusée ou annulée. L’ouverture de WhatsApp ne prouve pas que le message a été envoyé.</p>
           <ul class="info-list">
             <li>✅ Dès 3 DT, casque fourni</li>
             <li>🎁 -20 % sur la 1ère course</li>
@@ -1366,7 +1734,7 @@
                 <option value="">Choisir une zone</option>
                 <option value="1">Zone 1 : centre-ville, port, corniche, pôles universitaires, gare, hôpital</option>
                 <option value="2">Zone 2 : Hiboun et quartiers périphériques</option>
-                <option value="3">Zone 3 : Rejiche, Ksour Essaf (sur demande)</option>
+                <option value="3">Zone 3 : Rejiche, Ksour Essef (sur demande)</option>
                 <option value="0">Je ne sais pas, WASSLNI me confirmera</option>
               </select>
             </label>
@@ -1399,6 +1767,11 @@
             </div>
           </div>
 
+          <ul class="trust-row" aria-label="Nos garanties">
+            <li>✓ Confirmation par WhatsApp</li>
+            <li>✓ Paiement en espèces à l’arrivée</li>
+            <li>✓ Annulation gratuite jusqu’à 5 min avant</li>
+          </ul>
           <p class="form-note">Vous serez redirigé vers WhatsApp.</p>
 
           <p class="form-error" id="formError" role="alert"></p>
@@ -1411,11 +1784,11 @@
         <div class="success-panel" id="successPanel">
           <div class="ok-mark">✓</div>
           <h3>Merci<span id="succName"></span> ! Votre demande est prête 🏍️</h3>
-          <p>Si WhatsApp ne s’est pas ouvert, cliquez ci-dessous pour confirmer votre course.</p>
+          <p id="successStatus" role="status">Statut : demande prête à envoyer. Envoyez le message dans WhatsApp, puis attendez la confirmation WASSLNI.</p>
           <p class="ride-ref">Référence : <strong id="rideRef">…</strong></p>
           <p class="saved-note" id="savedNote" hidden>✅ Vos infos sont enregistrées sur cet appareil : on vous reconnaîtra la prochaine fois.</p>
           <div class="offre">🎁 -20 % sur votre 1ère course : <strong>WELCOME20</strong></div>
-          <a id="whatsappConfirmBtn" class="btn btn-orange" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+          <a id="whatsappConfirmBtn" class="btn btn-orange" href="#" target="_blank" rel="noopener">Envoyer la demande sur WhatsApp</a>
           <a id="shareRideBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">👥 Partager mon trajet avec un proche</a>
           <div class="success-extra">
             <button type="button" class="btn btn-ghost" id="icsBtn" hidden>🗓️ Ajouter à mon agenda</button>
@@ -1432,8 +1805,9 @@
     <section class="section band" id="espace">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">08 · Fidélité</p>
           <h2>Votre espace fidélité</h2>
-          <p>Tampons, parrainage et dernières courses : tout reste sur cet appareil, sans compte à créer.</p>
+          <p>Statuts possibles : demande prête à envoyer, demande envoyée, en attente de confirmation, confirmée, terminée, annulée ou refusée. Cet historique reste sur cet appareil : seul le statut « Terminée » ajoute un tampon. Pour un suivi partagé, il faut un serveur PHP/MySQL et un espace admin ; GitHub Pages seul ne peut pas enregistrer les réservations de façon centralisée.</p>
         </div>
 
         <div class="espace-grid">
@@ -1446,7 +1820,7 @@
               <p class="loyalty-count"><strong id="stampCount">0</strong><span>/ 10</span></p>
             </div>
             <div class="stamps" id="stamps" aria-hidden="true"></div>
-            <p class="espace-note" id="loyaltyNote">Réservez depuis ce site : chaque course ajoute un tampon automatiquement.</p>
+            <p class="espace-note" id="loyaltyNote">Les demandes et réservations ne donnent aucun tampon. Un tampon est ajouté uniquement après le statut « Terminée ».</p>
             <button type="button" class="btn btn-orange btn-small espace-signup" id="espaceSignup">Créer mon compte gratuit</button>
           </article>
 
@@ -1463,6 +1837,7 @@
 
         <div class="rides-block">
           <h3>Mes dernières courses</h3>
+          <p class="espace-note" id="demoStatusNotice" hidden>Mode de démonstration locale : les changements de statut ne sont ni vérifiés ni partagés avec WASSLNI.</p>
           <ul class="rides-list" id="ridesList"></ul>
           <p class="rides-empty" id="ridesEmpty">Aucune course enregistrée pour l’instant. Après votre première réservation, elle s’affichera ici pour être refaite en un clic.</p>
         </div>
@@ -1473,6 +1848,7 @@
     <section class="section planning" id="planning">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">09 · Planning</p>
           <h2>Planifiez toute votre semaine</h2>
           <p>Ajoutez vos trajets une seule fois : WASSLNI calcule l’heure de départ idéale (durée du trajet + marge de sécurité), repère les conflits, puis transforme tout le planning en réservations en un clic.</p>
         </div>
@@ -1529,6 +1905,22 @@
       </div>
     </section>
 
+    <!-- FIN DE JOURNÉE -->
+    <section class="night" id="nuit">
+      <div class="container night-grid">
+        <div>
+          <p class="eyebrow light">Fin de journée</p>
+          <h2>Quand la ville s’éteint,<br>on roule encore.</h2>
+          <p>Dernier départ à 21h du lundi au samedi, 18h le dimanche. Réservez à l’avance : votre motard est prévenu avant que vous sortiez.</p>
+          <div class="night-actions">
+            <a class="btn btn-orange" href="#reserver">Réserver une course</a>
+            <a class="btn btn-ghost-light" href="#planning">Planifier ma semaine</a>
+          </div>
+        </div>
+        <figure class="night-art"><img src="images/nuit.jpg" data-art="night" alt="Motard WASSLNI de nuit sur la route de Mahdia" loading="lazy" decoding="async" width="512" height="343" /></figure>
+      </div>
+    </section>
+
     <section class="section" id="motards">
       <div class="container">
         <div class="driver-cta">
@@ -1536,7 +1928,7 @@
             <h2>Vous avez une moto ?</h2>
             <p>Rejoignez les motards WASSLNI via WhatsApp.</p>
           </div>
-          <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite devenir motard partenaire à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener" class="btn btn-outline">Devenir motard</a>
+          <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite devenir motard partenaire à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener" class="btn btn-outline">Devenir motard</a>
         </div>
       </div>
     </section>
@@ -1559,6 +1951,7 @@
     <section class="section band" id="contact">
       <div class="container">
         <div class="section-head">
+          <p class="eyebrow">10 · Contact</p>
           <h2>Contactez WASSLNI</h2>
           
         </div>
@@ -1567,10 +1960,10 @@
             <h3>📱 WhatsApp</h3>
             <p>Réservation rapide.</p>
             <div class="contact-links">
-              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai une question." href="https://wa.me/21600000000" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-              <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite modifier ou annuler ma course. Référence : " href="https://wa.me/21600000000" target="_blank" rel="noopener">Modifier / annuler une course</a>
-              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai oublié un objet dans la moto." href="https://wa.me/21600000000" target="_blank" rel="noopener">Objet oublié dans la moto</a>
-              <a data-wa data-wa-text="Bonjour WASSLNI, je voudrais un tarif pour un trajet." href="https://wa.me/21600000000" target="_blank" rel="noopener">Demander un tarif</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai une question." href="https://wa.me/21646563868" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite modifier ou annuler ma course. Référence : " href="https://wa.me/21646563868" target="_blank" rel="noopener">Modifier / annuler une course</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, j’ai oublié un objet dans la moto." href="https://wa.me/21646563868" target="_blank" rel="noopener">Objet oublié dans la moto</a>
+              <a data-wa data-wa-text="Bonjour WASSLNI, je voudrais un tarif pour un trajet." href="https://wa.me/21646563868" target="_blank" rel="noopener">Demander un tarif</a>
             </div>
           </article>
           <article class="contact-card">
@@ -1608,7 +2001,7 @@
       <div class="footer-grid">
         <div>
           <h3>WASSLNI</h3>
-          <p>Win theb, nowselek !</p>
+          <p>Win theb, nwasslek !</p>
           <p>Taxi moto à Mahdia, sur réservation.</p>
         </div>
 
@@ -1630,7 +2023,7 @@
         <div>
           <h4>Contact</h4>
           <div class="footer-links">
-            <a data-wa href="https://wa.me/21600000000" target="_blank" rel="noopener">WhatsApp : <span id="waDisplay">+216 XX XXX XXX</span></a>
+            <a data-wa href="https://wa.me/21646563868" target="_blank" rel="noopener">WhatsApp : <span id="waDisplay">+216 46 563 868</span></a>
             <a href="https://instagram.com/wasslni.mahdia" target="_blank" rel="noopener">Instagram : @wasslni.mahdia</a>
             <a href="https://facebook.com/wasslni.mahdia" target="_blank" rel="noopener">Facebook : @wasslni.mahdia</a>
           </div>
@@ -1644,10 +2037,19 @@
     </div>
   </footer>
 
+  <!-- ROUTE DE PROGRESSION -->
+  <div class="trip" aria-hidden="true">
+    <div class="trip-road"></div>
+    <i class="trip-fill"></i>
+    <span class="trip-pin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.2"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="M8.7 17.5h5.1l2.6-7h2.1"/><path d="M5.5 17.5 9.3 8h3.5"/></svg>
+    </span>
+  </div>
+
   <div class="sticky-cta" aria-label="Actions rapides">
     <a href="#reserver" class="btn btn-orange">Réserver</a>
-    <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21600000000" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
-    <a data-tel href="tel:+21600000000" class="btn btn-outline">Appeler</a>
+    <a data-wa data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia." href="https://wa.me/21646563868" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+    <a data-tel href="tel:+21646563868" class="btn btn-outline">Appeler</a>
   </div>
 
   <!-- COMPTE LOCAL : inscription + reconnaissance automatique au retour -->
@@ -1855,7 +2257,7 @@
         return;
       }
       estimateLabel.textContent = "Tarif estimé" + (zoneSelect.value === "3" ? " (sur demande)" : "");
-      estimateValue.textContent = fmt(smartPrice(base));
+      rollTo(estimateValue, smartPrice(base), " DT");
       priceWhy.textContent = "Base " + fmt(base) + " · " + priceLabel(rule);
     }
     zoneSelect.addEventListener("change", updateEstimate);
@@ -1960,6 +2362,7 @@
       const ride = {
         ref: newRef(),
         at: new Date().toISOString(),
+        status: "prepared",
         depart: String(data.get("depart") || "").slice(0, 80),
         dest: String(data.get("destination") || "").slice(0, 80),
         zone: zoneText,
@@ -1991,13 +2394,15 @@
 
       const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
 
-      // Enregistrement local : historique, re-réservation en 1 clic, tampons de fidélité
+      // Enregistrement local : demande préparée uniquement, jamais réputée envoyée ou terminée.
       saveRides([ride].concat(loadRides()));
       lastRide = ride;
       rideRefEl.textContent = ride.ref;
       icsBtn.hidden = !ride.when;
-      renderLoyalty();
       renderRides();
+      renderLoyalty();
+      const successStatus = document.getElementById("successStatus");
+      if (successStatus) successStatus.textContent = "Statut : demande prête à envoyer. Le formulaire ne peut pas vérifier l’envoi du message WhatsApp. Attendez la confirmation WASSLNI.";
 
       // Reconnaissance : la personne qui réserve devient un client connu de cet appareil
       const wasKnown = !!profile;
@@ -2168,6 +2573,17 @@
     // ===== Fidélité, parrainage, historique (100 % local, aucun compte) =====
     const STORE = { rides: "wasslni.rides", ref: "wasslni.ref" };
     const LOYALTY_GOAL = 10; // 10 courses = 1 course offerte (zone 1)
+    const localStatusDemo = new URLSearchParams(window.location.search).get("demoAdmin") === "1";
+    if (localStatusDemo) document.getElementById("demoStatusNotice").hidden = false;
+    const RIDE_STATUSES = {
+      prepared: "Demande prête à envoyer",
+      sent: "Demande envoyée — à confirmer",
+      pending: "En attente de confirmation",
+      confirmed: "Confirmée par WASSLNI",
+      completed: "Terminée",
+      cancelled: "Annulée",
+      rejected: "Refusée"
+    };
     const rideRefEl = document.getElementById("rideRef");
     const icsBtn = document.getElementById("icsBtn");
     const copyBtn = document.getElementById("copyBtn");
@@ -2215,13 +2631,13 @@
 
     function renderLoyalty() {
       if (!stampsEl) return;
-      const total = loadRides().length;
+      const total = loadRides().filter((ride) => ride.status === "completed").length;
       const done = total % LOYALTY_GOAL;
       const unlocked = total > 0 && done === 0;
       const filled = unlocked ? LOYALTY_GOAL : done;
       const rest = LOYALTY_GOAL - done;
       Array.prototype.forEach.call(stampsEl.children, (el, i) => el.classList.toggle("on", i < filled));
-      document.getElementById("stampCount").textContent = String(filled);
+      rollTo(document.getElementById("stampCount"), filled, "");
       document.getElementById("loyaltyNote").textContent = unlocked
         ? "🎉 Course offerte débloquée ! Dites « FIDÉLITÉ » dans votre prochaine réservation."
         : "Encore " + rest + (rest > 1 ? " courses" : " course") + " avant votre course offerte en zone 1.";
@@ -2240,13 +2656,16 @@
         const when = new Date(ride.at);
         const dateText = isNaN(when.getTime()) ? "" : when.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
         const meta = [dateText, ride.zone, ride.price, ride.ref].filter(Boolean).join(" · ");
+        const status = RIDE_STATUSES[ride.status] || RIDE_STATUSES.prepared;
         const cancel = "Bonjour WASSLNI, je souhaite annuler ma course " + ride.ref + ".";
         li.innerHTML =
           '<div class="ride-main">' +
             '<p class="ride-route">' + esc(ride.depart) + '<span>→</span>' + esc(ride.dest) + '</p>' +
             '<p class="ride-meta">' + esc(meta) + '</p>' +
+            '<p class="ride-status"><strong>Statut :</strong> ' + esc(status) + '</p>' +
           '</div>' +
           '<div class="ride-actions">' +
+            (localStatusDemo ? '<label class="sr-only" for="status-' + esc(ride.ref) + '">Statut de démonstration</label><select class="chip" id="status-' + esc(ride.ref) + '" data-status-ref="' + esc(ride.ref) + '">' + Object.keys(RIDE_STATUSES).map((key) => '<option value="' + key + '"' + ((ride.status || "prepared") === key ? ' selected' : '') + '>' + esc(RIDE_STATUSES[key]) + '</option>').join("") + '</select>' : '') +
             '<button type="button" class="chip" data-ride-ref="' + esc(ride.ref) + '">↻ Refaire</button>' +
             '<a class="chip" target="_blank" rel="noopener" href="https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(cancel) + '">Annuler</a>' +
           '</div>';
@@ -2271,6 +2690,18 @@
         document.getElementById("reserver").scrollIntoView({ behavior: "smooth" });
         setTimeout(() => form.elements.nom.focus({ preventScroll: true }), 500);
       });
+      ridesListEl.addEventListener("change", (event) => {
+        const select = event.target.closest("select[data-status-ref]");
+        if (!select || !localStatusDemo) return;
+        const rides = loadRides();
+        const ride = rides.find((item) => item.ref === select.dataset.statusRef);
+        if (!ride || !RIDE_STATUSES[select.value]) return;
+        ride.status = select.value;
+        ride.statusUpdatedAt = new Date().toISOString();
+        saveRides(rides);
+        renderRides();
+        renderLoyalty();
+      });
     }
 
     // Parrainage
@@ -2279,7 +2710,7 @@
     document.getElementById("refCode").textContent = myCode;
     if (shareRefEl) {
       const invite = "Je te recommande WASSLNI, taxi moto à Mahdia (dès 3 DT, casque fourni). " +
-        "Avec mon code " + myCode + " tu as -20 % sur ta 1re course → https://wasslni.tn/";
+        "Avec mon code " + myCode + " tu as -20 % sur ta 1re course → https://achref005.github.io/wasslni/";
       shareRefEl.href = "https://wa.me/?text=" + encodeURIComponent(invite);
     }
 
@@ -2578,7 +3009,7 @@
     const ZONE_META = [
       { id: "1", name: "Zone 1", area: "Centre-ville, port, gare, universités" },
       { id: "2", name: "Zone 2", area: "Hiboun et quartiers périphériques" },
-      { id: "3", name: "Zone 3", area: "Rejiche, Ksour Essaf (sur demande)" }
+      { id: "3", name: "Zone 3", area: "Rejiche, Ksour Essef (sur demande)" }
     ];
     const ZONE_WEIGHT = { 1: 74, 2: 46, 3: 24 };
 
@@ -3209,6 +3640,106 @@
       }, { threshold: 0.15 }).observe(zone);
     })();
 
+    // ===== Animations : route de progression, arrivées, compteurs =====
+    (function () {
+      var header = document.querySelector(".site-header");
+      if (header) {
+        var onHeaderScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 12); };
+        window.addEventListener("scroll", onHeaderScroll, { passive: true });
+        onHeaderScroll();
+      }
+
+      // La route de progression suit le trajet de lecture
+      var trip = document.querySelector(".trip");
+      if (trip) {
+        var fill = trip.querySelector(".trip-fill");
+        var pin = trip.querySelector(".trip-pin");
+        var updateTrip = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          if (fill) fill.style.height = (progress * 100) + "%";
+          if (pin) pin.style.top = (progress * 100) + "%";
+        };
+        window.addEventListener("scroll", updateTrip, { passive: true });
+        window.addEventListener("resize", updateTrip);
+        updateTrip();
+      }
+
+      if (!("IntersectionObserver" in window)) return;
+
+      var targets = document.querySelectorAll(
+        ".section-head, .espace-card, .demand-card, .review-card, .contact-card, .shot, .kpi, .benefit, .benefits li, .safety li, .steps .step"
+      );
+      Array.prototype.forEach.call(targets, function (el) { el.classList.add("reveal"); });
+      Array.prototype.forEach.call(targets, function (el) {
+        var siblings = Array.prototype.filter.call(el.parentElement.children, function (child) {
+          return child.classList && child.classList.contains("reveal");
+        });
+        var index = siblings.indexOf(el);
+        if (index > 0) el.style.setProperty("--d", Math.min(index, 6) * 60 + "ms");
+      });
+
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      Array.prototype.forEach.call(targets, function (el) { revealObserver.observe(el); });
+
+      // Carte des zones : les anneaux se posent quand on la découvre
+      var zoneMap = document.querySelector(".zone-map");
+      if (zoneMap) {
+        var mapObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            zoneMap.classList.add("live");
+            mapObserver.disconnect();
+          });
+        }, { threshold: 0.3 });
+        mapObserver.observe(zoneMap);
+      }
+
+      // Graphique de demande : les barres poussent à la première apparition
+      var chart = document.getElementById("demandChart");
+      if (chart) {
+        var chartObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            chart.classList.add("chart-intro");
+            setTimeout(function () { chart.classList.remove("chart-intro"); }, 1600);
+            chartObserver.disconnect();
+          });
+        }, { threshold: 0.35 });
+        chartObserver.observe(chart);
+      }
+    })();
+
+    // Compteur qui roule (prix, tampons de fidélité)
+    function rollTo(el, target, suffix) {
+      if (!el) return;
+      suffix = suffix || "";
+      var previous = parseFloat(String(el.dataset.value || "0"));
+      if (isNaN(previous)) previous = 0;
+      el.dataset.value = String(target);
+      if (previous === target || !window.requestAnimationFrame) {
+        el.textContent = String(target).replace(".", ",") + suffix;
+        return;
+      }
+      var start = performance.now();
+      var duration = 600;
+      var wholeNumbers = target % 1 === 0 && previous % 1 === 0;
+      var tick = function (now) {
+        var k = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - k, 3);
+        var value = previous + (target - previous) * eased;
+        var rounded = wholeNumbers ? Math.round(value) : Math.round(value * 10) / 10;
+        el.textContent = String(rounded).replace(".", ",") + suffix;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
     // ===== Lien de navigation actif pendant le défilement =====
     (function () {
       const links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"))
@@ -3237,6 +3768,45 @@
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       targets.forEach((el) => io.observe(el));
     }
+  </script>
+  <script>
+    /* Suivi des actions clés de la landing page (taux de conversion par canal).
+       Les événements sont poussés dans window.dataLayer ; ils partent vers GA4 dès que le script ci-dessus est activé. */
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      var utm = {};
+      try {
+        var q = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+          var v = q.get(k);
+          if (v) { utm[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} }
+          else { try { var st = sessionStorage.getItem(k); if (st) utm[k] = st; } catch (e) {} }
+        });
+      } catch (e) {}
+      function track(name, extra) {
+        var ev = { event: name };
+        for (var k in utm) ev[k] = utm[k];
+        for (var k2 in (extra || {})) ev[k2] = extra[k2];
+        window.dataLayer.push(ev);
+        if (typeof window.gtag === "function") { try { window.gtag("event", name, ev); } catch (e) {} }
+      }
+      window.wasslniTrack = track;
+      track("landing_view");
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a, button") : null;
+        if (!a) return;
+        if (a.hasAttribute("data-wa")) track("whatsapp_click", { zone: (a.closest("section") || {}).id || "page" });
+        else if (a.hasAttribute("data-tel")) track("call_click");
+        else if (a.getAttribute("href") === "#reserver") track("cta_reserver_click", { zone: (a.closest("section, header, nav") || {}).id || "page" });
+      });
+      var qb = document.getElementById("quickBook");
+      if (qb) qb.addEventListener("submit", function () { track("quick_book_submit"); });
+      var ok = document.getElementById("successPanel");
+      if (ok && window.MutationObserver) {
+        new MutationObserver(function () { if (ok.classList.contains("show")) track("reservation_submit"); })
+          .observe(ok, { attributes: true, attributeFilter: ["class"] });
+      }
+    })();
   </script>
 </body>
 </html>
