@@ -460,6 +460,33 @@
 
     .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.93rem; font-weight: 600; }
     .nav-links a:not(.btn):hover { color: var(--orange); }
+    .nav-services { position: relative; }
+    .nav-services > summary { cursor: pointer; list-style: none; white-space: nowrap; }
+    .nav-services > summary::-webkit-details-marker { display: none; }
+    .nav-services > summary::after { content: "⌄"; margin-inline-start: 6px; color: var(--orange); }
+    .nav-service-menu { display: none; position: absolute; top: calc(100% + 14px); inset-inline-start: -16px; z-index: 70; width: 245px; padding: 8px; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 16px 40px rgba(13,37,64,.18); }
+    .nav-service-menu a { display: block; padding: 11px 12px; border-radius: 10px; font-size: .9rem; line-height: 1.3; }
+    .nav-service-menu a:hover, .nav-service-menu a:focus-visible { background: #fff5dc; color: var(--teal-dark); }
+    .site-header .nav-links > a[aria-current="true"] { color: var(--orange); }
+    .nav-service-menu a[aria-current="true"] { color: var(--teal-dark); background: #fff5dc; }
+    .nav-services[open] .nav-service-menu, .nav-services:hover .nav-service-menu, .nav-services:focus-within .nav-service-menu { display: grid; gap: 2px; }
+    @media (min-width: 901px) {
+      .nav { gap: 14px; }
+      .nav-links { flex: 1; justify-content: flex-end; gap: clamp(10px, 1.1vw, 16px); font-size: clamp(.78rem, .79vw, .9rem); }
+      .nav-links > a:not(.btn) { white-space: nowrap; }
+      .nav-service-menu { top: calc(100% + 20px); }
+      .language-picker { padding: 5px 7px; }
+      .language-picker select { font-size: .82rem; }
+    }
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .menu-toggle { display: block; }
+      .nav { position: relative; }
+      .nav-links { display: none; position: absolute; top: 70px; inset-inline: -20px; z-index: 60; background: var(--teal-dark); padding: 16px 20px 20px; flex-direction: column; align-items: stretch; gap: 4px; border-top: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 32px rgba(13,37,64,.2); }
+      .nav-links.open { display: flex; }
+      .nav-links > a, .nav-services > summary { padding: 10px 8px; }
+      .nav-service-menu { position: static; width: 100%; margin: 4px 0 8px; box-shadow: none; }
+      .nav-services { width: 100%; }
+    }
 
     .menu-toggle {
       display: none; background: transparent; border: 0; color: #fff;
@@ -514,8 +541,8 @@
       display: grid; grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid rgba(255,255,255,0.14);
     }
-    .facts li { padding: 20px 18px 24px 0; font-size: 0.92rem; color: #b9d7d3; }
-    .facts li + li { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.14); }
+    .facts li { padding-block: 20px 24px; padding-inline: 0 18px; font-size: 0.92rem; color: #b9d7d3; }
+    .facts li + li { padding-inline-start: 18px; border-inline-start: 1px solid rgba(255,255,255,0.14); }
     .facts strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
 
     /* ---------- SECTIONS ---------- */
@@ -585,12 +612,12 @@
     .faq details { border-top: 1px solid var(--border); }
     .faq details:last-child { border-bottom: 1px solid var(--border); }
     .faq summary {
-      list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative;
+      list-style: none; cursor: pointer; padding-block: 20px; padding-inline: 0 40px; position: relative;
       font: 700 1.08rem var(--font-display);
     }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after {
-      content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      content: "+"; position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%);
       font-size: 1.6rem; font-weight: 600; color: var(--accent-text); transition: transform 0.2s ease;
     }
     .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
@@ -655,12 +682,12 @@
       .split { gap: 28px; }
       .split-head { position: static; }
       .facts { grid-template-columns: repeat(2, 1fr); margin-top: 36px; }
-      .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .facts li:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
       .facts li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.14); }
       .steps { grid-template-columns: 1fr; gap: 30px; }
-      .step { padding-right: 0; padding-left: 62px; }
-      .step::before { position: absolute; left: 0; top: 0; margin: 0; }
-      .step::after { top: 44px; bottom: -30px; left: 21px; right: auto; width: 2px; height: auto;
+      .step { padding-inline: 62px 0; }
+      .step::before { position: absolute; inset-inline-start: 0; top: 0; margin: 0; }
+      .step::after { top: 44px; bottom: -30px; inset-inline-start: 21px; inset-inline-end: auto; width: 2px; height: auto;
         background: repeating-linear-gradient(180deg, var(--border) 0 8px, transparent 8px 16px); }
       .safety { grid-template-columns: 1fr; }
       .fab { display: inline-flex; }
@@ -668,12 +695,16 @@
       .menu-toggle { display: block; }
       .nav { position: relative; }
       .nav-links {
-        display: none; position: absolute; top: 70px; left: -20px; right: -20px;
+        display: none; position: absolute; top: 70px; inset-inline: -20px;
         background: var(--teal-dark); padding: 18px 20px 22px;
         flex-direction: column; align-items: flex-start;
         border-top: 1px solid rgba(255,255,255,0.12);
       }
       .nav-links.open { display: flex; }
+      .nav-services { width: 100%; }
+      .nav-services > summary { padding: 8px 0; }
+      .nav-service-menu { display: none; position: static; width: 100%; margin: 2px 0 8px; box-shadow: none; border-radius: 12px; }
+      .nav-services[open] .nav-service-menu { display: grid; }
     }
 
     @media (max-width: 640px) {
@@ -957,6 +988,20 @@
     .ref-row .chip { background: var(--surface); }
     .reference-card .btn { align-self: flex-start; }
     .rides-block { margin-top: 26px; }
+    .language-picker { display:inline-flex; align-items:center; gap:5px; padding:6px 9px; border:1px solid rgba(13,37,64,.16); border-radius:999px; background:#fff; }
+    .language-picker select { border:0; background:transparent; color:var(--ink,#0d2540); font:inherit; font-weight:700; cursor:pointer; }
+    .pass-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .pass-card,.pass-active,.preferences-card { border:1px solid rgba(13,37,64,.12); border-radius:20px; background:#fff; padding:22px; box-shadow:0 10px 28px rgba(13,37,64,.06); }
+    .pass-card h3 { margin:0 0 8px; } .pass-price { font-size:1.7rem; font-weight:800; color:#0b63ce; margin:12px 0; }
+    .pass-card ul { padding-inline-start:20px; min-height:74px; } .pass-active { margin-top:18px; }
+    .pass-progress { height:10px; border-radius:20px; background:#edf1f5; overflow:hidden; margin:12px 0; }
+    .pass-progress span { display:block; height:100%; background:#0b63ce; border-radius:inherit; }
+    .pass-history { margin-top:22px; } .pass-history ul { padding-inline-start:20px; }
+    .preferences-card { margin:20px 0; } .preferences-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .frequent-destinations { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .demo-complete { margin-inline-start:8px; }
+    [dir="rtl"] .nav-links { direction:rtl; } [dir="rtl"] .pass-card ul,[dir="rtl"] .pass-history ul { padding-inline-start:0; padding-inline-end:20px; }
+    @media(max-width:760px) { .pass-grid { grid-template-columns:1fr; } .preferences-form { grid-template-columns:1fr; } .language-picker { margin:8px 0; } }
     .rides-block h3 { margin: 0 0 12px; font-size: 1.05rem; }
     .rides-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .ride { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; }
@@ -1001,9 +1046,9 @@
     .modal-backdrop { position: absolute; inset: 0; background: rgba(13, 37, 64, 0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
     .modal-card { position: relative; width: min(470px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: var(--surface); border-radius: 24px; padding: 26px 24px; box-shadow: 0 30px 70px rgba(13, 37, 64, 0.35); animation: modal-pop 0.18s ease-out; }
     @keyframes modal-pop { from { transform: translateY(10px) scale(0.98); opacity: 0; } }
-    .modal-card h2 { margin: 0 0 6px; font-size: 1.4rem; padding-right: 36px; }
+    .modal-card h2 { margin: 0 0 6px; font-size: 1.4rem; padding-inline-end: 36px; }
     .modal-card > p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
-    .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; }
+    .modal-close { position: absolute; inset-block-start: 14px; inset-inline-end: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; }
     .modal-close:hover { color: var(--text); border-color: var(--teal); }
     .modal .form-grid { gap: 12px; }
     .modal .opt { font-weight: 500; color: var(--muted); }
@@ -1014,7 +1059,7 @@
     .signout-btn { width: 100%; margin-top: 10px; padding: 8px; background: none; border: 0; color: var(--muted); font: 600 0.84rem var(--font-body); text-decoration: underline; cursor: pointer; }
     .signout-btn:hover { color: #b42318; }
 
-    .toast { position: fixed; left: 16px; bottom: 16px; z-index: 110; display: flex; align-items: flex-start; gap: 12px; max-width: 340px; padding: 14px 12px 14px 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 14px; box-shadow: 0 20px 44px rgba(13, 37, 64, 0.18); animation: toast-in 0.2s ease-out; }
+    .toast { position: fixed; inset-inline-start: 16px; bottom: 16px; z-index: 110; display: flex; align-items: flex-start; gap: 12px; max-width: 340px; padding-block: 14px; padding-inline: 16px 12px; background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--teal); border-radius: 14px; box-shadow: 0 20px 44px rgba(13, 37, 64, 0.18); animation: toast-in 0.2s ease-out; }
     @keyframes toast-in { from { transform: translateY(10px); opacity: 0; } }
     .toast strong { display: block; font-family: var(--font-display); font-size: 0.98rem; }
     .toast p { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
@@ -1025,7 +1070,7 @@
     .saved-note { margin: 0 0 12px; font-size: 0.86rem; color: #0a6b2d; font-weight: 600; }
 
     @media (max-width: 900px) {
-      .toast { left: 12px; right: 12px; bottom: 86px; max-width: none; }
+      .toast { inset-inline: 12px; bottom: 86px; max-width: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .modal-card, .toast { animation: none; }
@@ -1091,7 +1136,7 @@
     .plan-week { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
     .plan-week button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem; line-height: 1; }
     .plan-week button:hover { border-color: var(--teal); color: var(--teal); }
-    .plan-margin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+    .plan-margin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; font-size: 0.85rem; color: var(--muted); }
     .margin-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; font: 700 0.8rem var(--font-body); cursor: pointer; }
     .margin-btn:hover { border-color: var(--teal); }
     .margin-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
@@ -1153,7 +1198,7 @@
       .plan-add .btn { grid-column: 1 / -1; }
       .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .plan-foot { grid-template-columns: 1fr; }
-      .plan-margin { margin-left: 0; }
+      .plan-margin { margin-inline-start: 0; }
     }
     @media (max-width: 560px) {
       .plan-grid { grid-template-columns: 1fr; }
@@ -1380,6 +1425,26 @@
     .offer-chip b { letter-spacing: 0.04em; }
     .trust-row { list-style: none; margin: 14px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
     @media (max-width: 900px) { .benefits { grid-template-columns: 1fr; } .section-cta .btn { flex: 1 1 100%; } }
+
+    /* العربية: استخدم مسافات وأسطر مناسبة لارتفاع الحروف، واقلب عناصر الهاتف حسب RTL. */
+    [dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; letter-spacing: normal; }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+      letter-spacing: normal; line-height: 1.4;
+    }
+    [dir="rtl"] .hero h1 { line-height: 1.35; }
+    [dir="rtl"] .hero h1 .slogan, [dir="rtl"] .hero h1 .promise { letter-spacing: normal; line-height: 1.45; }
+    [dir="rtl"] .eyebrow, [dir="rtl"] .collage-caption, [dir="rtl"] .zone-level, [dir="rtl"] .day-name {
+      letter-spacing: normal; text-transform: none;
+    }
+    [dir="rtl"] .btn, [dir="rtl"] .chip, [dir="rtl"] .margin-btn, [dir="rtl"] .when-btn { letter-spacing: normal; }
+    [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+    [dir="rtl"] input[type="tel"], [dir="rtl"] input[type="email"], [dir="rtl"] input[type="date"], [dir="rtl"] input[type="time"] {
+      direction: ltr; text-align: start;
+    }
+    @media (max-width: 640px) {
+      [dir="rtl"] .hero h1 { font-size: clamp(2.25rem, 9vw, 3.4rem); }
+      [dir="rtl"] .step { text-align: start; }
+    }
   </style>
   <!-- Mesure d'audience (KPI du TD4 : taux de conversion, taux de rebond) :
        décommentez et remplacez G-XXXXXXXXXX par l'identifiant Google Analytics 4 du projet.
@@ -1401,12 +1466,22 @@
       <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#comment-ca-marche">Comment ça marche</a>
-        <a href="#zones">Tarifs</a>
+        <a href="#accueil" data-i18n="Accueil">Accueil</a>
+        <details class="nav-services">
+          <summary data-i18n="Services">Services</summary>
+          <div class="nav-service-menu">
+            <a href="#avantages" data-i18n="Pourquoi choisir WASSLNI ?">Pourquoi choisir WASSLNI ?</a>
+            <a href="#comment-ca-marche" data-i18n="Comment ça marche">Comment ça marche</a>
+            <a href="#zones" data-i18n="Zones et tarifs">Zones et tarifs</a>
+            <a href="#wasslni-pass" data-i18n="WASSLNI Pass">WASSLNI Pass</a>
+            <a href="#planning" data-i18n="Planifier toute ma semaine">Planifier toute ma semaine</a>
+          </div>
+        </details>
         <a href="#avis">Avis</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
+        <a href="#espace" data-i18n="Mon espace">Mon espace</a>
+        <label class="language-picker" for="languageSelect" aria-label="Langue du site"><span aria-hidden="true">🌐</span><select id="languageSelect"><option value="fr">FR</option><option value="en">EN</option><option value="ar">العربية</option></select></label>
         <button type="button" class="nav-account" id="accountBtn" aria-haspopup="dialog">
           <span class="avatar" id="accountAvatar" aria-hidden="true">👤</span>
           <span class="account-name" id="accountName">S’inscrire</span>
@@ -1720,6 +1795,7 @@
               Destination
               <input type="text" name="destination" placeholder="Ex. Centre-ville" list="places" required />
             </label>
+            <label class="full">Instructions de prise en charge (facultatif)<input type="text" name="instructions" maxlength="200" placeholder="Ex. m’attendre devant l’entrée" /></label>
 
             <div class="when full" role="group" aria-label="Quand ?">
               <button type="button" class="when-btn active" data-when="now">⚡ Dès que possible</button>
@@ -1835,12 +1911,36 @@
           </article>
         </div>
 
+        <article class="preferences-card" id="personalSpace">
+          <h3 id="personalGreeting">Mon espace personnalisé</h3>
+          <p>Vos trajets fréquents et préférences restent enregistrés dans ce navigateur.</p>
+          <div id="frequentDestinations" class="frequent-destinations"></div>
+          <form class="preferences-form" id="preferencesForm">
+            <label>Départ habituel<input type="text" name="usualFrom" maxlength="120" placeholder="Ex. FSEG Mahdia"></label>
+            <label>Destination favorite<input type="text" name="favoriteTo" maxlength="120" placeholder="Ex. Centre-ville"></label>
+            <label>Contact préféré<select name="contact"><option value="whatsapp">WhatsApp</option><option value="call">Appel</option></select></label>
+            <label>Instructions habituelles<input type="text" name="instructions" maxlength="200" placeholder="Ex. m’attendre devant l’entrée"></label>
+            <button class="btn btn-orange" type="submit">Enregistrer mes préférences</button>
+          </form>
+          <p id="preferencesNotice" role="status"></p>
+        </article>
+
         <div class="rides-block">
           <h3>Mes dernières courses</h3>
           <p class="espace-note" id="demoStatusNotice" hidden>Mode de démonstration locale : les changements de statut ne sont ni vérifiés ni partagés avec WASSLNI.</p>
           <ul class="rides-list" id="ridesList"></ul>
           <p class="rides-empty" id="ridesEmpty">Aucune course enregistrée pour l’instant. Après votre première réservation, elle s’affichera ici pour être refaite en un clic.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- WASSLNI PASS : forfaits locaux de démonstration, sans paiement en ligne -->
+    <section class="section" id="wasslni-pass">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">WASSLNI PASS</p><h2>Vos trajets, en forfait</h2><p>Choisissez un forfait adapté à votre rythme. L’achat est enregistré sur cet appareil uniquement ; aucun paiement n’est effectué sur ce site.</p></div>
+        <div class="pass-grid" id="passOffers"></div>
+        <div class="pass-active espace-card" id="activePass" aria-live="polite"></div>
+        <div class="pass-history"><h3>Historique de mes Pass</h3><ul id="passHistory"></ul></div>
       </div>
     </section>
 
@@ -2097,6 +2197,7 @@
       whatsapp: "21646563868",
       affichage: "+216 46 563 868"
     };
+    function uiLocale() { return window.wasslniLang === "en" ? "en-GB" : window.wasslniLang === "ar" ? "ar-TN" : "fr-TN"; }
     if (CONFIG.whatsapp === "21646563868") {
       console.warn("[WASSLNI] Numéro WhatsApp encore en placeholder : modifiez CONFIG.whatsapp (format 216XXXXXXXX).");
     }
@@ -2357,6 +2458,13 @@
       try { localStorage.setItem("wasslni", JSON.stringify({ nom: data.get("nom"), tel: data.get("telephone") })); } catch (e) {}
       const zoneText = zone === "0" ? "à confirmer" : "Zone " + zone;
       const price = currentEstimate();
+      const msgLang = window.wasslniLang || "fr";
+      const msgCopy = {
+        fr:{hello:"Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia.",ref:"Référence",name:"Nom",phone:"Téléphone",from:"Départ",to:"Destination",zone:"Zone",when:"Quand",now:"dès que possible",student:"Tarif étudiant",first:"Première course (-20 %)",estimate:"Tarif estimé",position:"Ma position",passenger:"Passager",instructions:"Instructions",contact:"Contact préféré",confirm:"Merci de me confirmer la course.",yes:"oui",no:"non"},
+        en:{hello:"Hello WASSLNI, I would like to book a motorbike taxi in Mahdia.",ref:"Reference",name:"Name",phone:"Phone",from:"Pickup",to:"Destination",zone:"Zone",when:"When",now:"as soon as possible",student:"Student rate",first:"First ride (-20%)",estimate:"Estimated fare",position:"My location",passenger:"Passenger",instructions:"Instructions",contact:"Preferred contact",confirm:"Please confirm my ride.",yes:"yes",no:"no"},
+        ar:{hello:"مرحباً WASSLNI، أريد حجز تاكسي دراجة نارية في المهدية.",ref:"المرجع",name:"الاسم",phone:"الهاتف",from:"الانطلاق",to:"الوجهة",zone:"المنطقة",when:"الموعد",now:"في أقرب وقت",student:"تعريفة الطلبة",first:"الرحلة الأولى (-20%)",estimate:"السعر التقديري",position:"موقعي",passenger:"الراكب",instructions:"تعليمات",contact:"طريقة التواصل المفضلة",confirm:"يرجى تأكيد الرحلة.",yes:"نعم",no:"لا"},
+      }[msgLang] || null;
+      const mc = msgCopy || {hello:"",ref:"",name:"",phone:"",from:"",to:"",zone:"",when:"",now:"",student:"",first:"",estimate:"",position:"",passenger:"",instructions:"",contact:"",confirm:"",yes:"",no:""};
 
       // Référence de course : sert au suivi WhatsApp, à l’annulation et à la fidélité
       const ride = {
@@ -2371,26 +2479,28 @@
       };
 
       const lines = [
-        "Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia.",
+        mc.hello,
         "",
-        "Référence : " + ride.ref,
-        "Nom : " + data.get("nom"),
-        "Téléphone : " + data.get("telephone"),
-        "Départ : " + data.get("depart"),
-        "Destination : " + data.get("destination"),
-        "Zone : " + zoneText,
-        whenMode === "now" ? "Quand : dès que possible" : "Quand : " + data.get("date") + " à " + data.get("heure"),
-        "Tarif étudiant : " + (data.get("etudiant") ? "oui" : "non"),
-        "Première course (-20 %) : " + (data.get("premiere") ? "oui" : "non")
+        mc.ref + " : " + ride.ref,
+        mc.name + " : " + data.get("nom"),
+        mc.phone + " : " + data.get("telephone"),
+        mc.from + " : " + data.get("depart"),
+        mc.to + " : " + data.get("destination"),
+        data.get("instructions") ? mc.instructions + " : " + data.get("instructions") : "",
+        mc.zone + " : " + zoneText,
+        whenMode === "now" ? mc.when + " : " + mc.now : mc.when + " : " + data.get("date") + " à " + data.get("heure"),
+        mc.student + " : " + (data.get("etudiant") ? mc.yes : mc.no),
+        mc.first + " : " + (data.get("premiere") ? mc.yes : mc.no)
       ];
       if (price !== null) {
         const rule = priceFactor();
         const pct = Math.round((cappedFactor(rule) - 1) * 100);
-        lines.push("Tarif estimé : " + fmt(price) + (pct ? " (" + (pct > 0 ? "+" : "−") + Math.abs(pct) + " % · " + rule.label + ")" : ""));
+        lines.push(mc.estimate + " : " + fmt(price) + (pct ? " (" + (pct > 0 ? "+" : "−") + Math.abs(pct) + " % · " + rule.label + ")" : ""));
       }
-      if (position) lines.push("Ma position : https://www.google.com/maps?q=" + position.lat + "," + position.lng);
-      if (data.get("pourProche")) lines.push("Passager : " + data.get("passager") + (data.get("telPassager") ? " (" + data.get("telPassager") + ")" : ""));
-      lines.push("", "Merci de me confirmer la course.");
+      if (position) lines.push(mc.position + " : https://www.google.com/maps?q=" + position.lat + "," + position.lng);
+      if (data.get("pourProche")) lines.push(mc.passenger + " : " + data.get("passager") + (data.get("telPassager") ? " (" + data.get("telPassager") + ")" : ""));
+      try { const contactPreference = JSON.parse(localStorage.getItem("wasslni.preferences.v1") || "{}").contact; if (contactPreference) lines.push(mc.contact + " : " + (contactPreference === "call" ? "appel" : "WhatsApp")); } catch (e) {}
+      lines.push("", mc.confirm);
 
       const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
 
@@ -2654,7 +2764,7 @@
         const li = document.createElement("li");
         li.className = "ride";
         const when = new Date(ride.at);
-        const dateText = isNaN(when.getTime()) ? "" : when.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+        const dateText = isNaN(when.getTime()) ? "" : when.toLocaleDateString(uiLocale(), { day: "2-digit", month: "short" });
         const meta = [dateText, ride.zone, ride.price, ride.ref].filter(Boolean).join(" · ");
         const status = RIDE_STATUSES[ride.status] || RIDE_STATUSES.prepared;
         const cancel = "Bonjour WASSLNI, je souhaite annuler ma course " + ride.ref + ".";
@@ -3014,7 +3124,7 @@
     const ZONE_WEIGHT = { 1: 74, 2: 46, 3: 24 };
 
     function tunisClock() {
-      return new Intl.DateTimeFormat("fr-FR", {
+      return new Intl.DateTimeFormat(uiLocale(), {
         timeZone: "Africa/Tunis", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
       }).format(new Date());
     }
@@ -3254,7 +3364,7 @@
     }
 
     function planWeekLabel() {
-      const shortDate = (d) => d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+      const shortDate = (d) => d.toLocaleDateString(uiLocale(), { day: "2-digit", month: "short" });
       const monday = planDateFor(1);
       const sunday = planDateFor(0);
       return (planWeekOffset === 0 ? "Cette semaine · " : "Semaine du ") + shortDate(monday) + " au " + shortDate(sunday);
@@ -3322,7 +3432,7 @@
         col.innerHTML =
           '<div class="day-head">' +
             '<span class="day-name">' + PLAN_DAY_NAMES[day].slice(0, 3) +
-              '<span class="day-date">' + date.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + '</span>' +
+              '<span class="day-date">' + date.toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit" }) + '</span>' +
             '</span>' +
             '<button type="button" class="day-add" data-add-day="' + day + '" aria-label="Ajouter un trajet le ' + PLAN_DAY_NAMES[day] + '">+</button>' +
           '</div>';
@@ -3395,8 +3505,8 @@
         try { confirmed = JSON.parse(localStorage.getItem(PLAN_CONFIRMED_KEY) || "null"); } catch (e) {}
         if (confirmed && confirmed.at) {
           const when = new Date(confirmed.at);
-          planNoteEl.textContent = "✅ Planning confirmé le " + when.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) +
-            " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) +
+          planNoteEl.textContent = "✅ Planning confirmé le " + when.toLocaleDateString(uiLocale(), { day: "2-digit", month: "short" }) +
+            " à " + when.toLocaleTimeString(uiLocale(), { hour: "2-digit", minute: "2-digit" }) +
             " · " + confirmed.count + " trajets · " + fmt(confirmed.total);
           planNoteEl.classList.add("ok");
         } else {
@@ -3610,7 +3720,7 @@
         PLAN_DAY_ORDER.forEach((day) => {
           const dayTrips = analysis.details.filter((t) => t.day === day).sort((a, b) => a.depart - b.depart);
           if (!dayTrips.length) return;
-          lines.push(PLAN_DAY_NAMES[day] + " " + planDateFor(day).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }));
+          lines.push(PLAN_DAY_NAMES[day] + " " + planDateFor(day).toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit" }));
           dayTrips.forEach((trip) => {
             lines.push("• " + toClock(trip.depart) + " → arrivée " + toClock(trip.arrive) + " : " + trip.from + " → " + trip.to + " · Zone " + trip.zone + " · " + fmt(trip.price));
           });
@@ -3768,6 +3878,183 @@
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       targets.forEach((el) => io.observe(el));
     }
+  </script>
+  <script>
+    // WASSLNI Pass + espace personnalisé + langue. Données de démonstration locales uniquement.
+    (function () {
+      "use strict";
+      var PASS_KEY = "wasslni.passes.v1", PREF_KEY = "wasslni.preferences.v1", LANG_KEY = "wasslni.language.v1";
+      var offers = [
+        { id: "pass5", name: "Pass 5 trajets", rides: 5, price: 13, detail: "Zone 1 · valable 30 jours", benefits: "Économisez 2 DT sur les trajets Zone 1." },
+        { id: "pass10", name: "Pass 10 trajets", rides: 10, price: 25, detail: "Zone 1 · valable 60 jours", benefits: "Économisez 5 DT sur les trajets Zone 1." },
+        { id: "student", name: "Pass Étudiant", rides: 5, price: 11, detail: "Zone 1 · valable 30 jours", benefits: "Tarif étudiant indicatif · carte étudiante à présenter." }
+      ];
+      var offerCopy = {
+        en:[ ["5-ride Pass","Zone 1 · valid for 30 days","Save 2 DT on Zone 1 rides."], ["10-ride Pass","Zone 1 · valid for 60 days","Save 5 DT on Zone 1 rides."], ["Student Pass","Zone 1 · valid for 30 days","Indicative student rate · student card required."] ],
+        ar:[ ["باقة 5 رحلات","المنطقة 1 · صالحة لمدة 30 يوماً","وفّر 2 د.ت في رحلات المنطقة 1."], ["باقة 10 رحلات","المنطقة 1 · صالحة لمدة 60 يوماً","وفّر 5 د.ت في رحلات المنطقة 1."], ["باقة الطلبة","المنطقة 1 · صالحة لمدة 30 يوماً","سعر طلبة تقديري · يجب تقديم بطاقة الطالب." ] ],
+      };
+      var langSelect = document.getElementById("languageSelect");
+      // Phrase catalogue for the entire existing page, including forms and account dialogs.
+      var phrases = {
+        "Aller au contenu":["Skip to content","انتقل إلى المحتوى"],"Accueil":["Home","الرئيسية"],"Services":["Services","الخدمات"],"Pourquoi choisir WASSLNI ?":["Why choose WASSLNI?","لماذا تختار واصلني؟"],"Comment ça marche":["How it works","كيف تعمل الخدمة"],"Zones et tarifs":["Zones & fares","المناطق والأسعار"],"WASSLNI Pass":["WASSLNI Pass","باقة واصلني"],"Planifier toute ma semaine":["Plan my week","خطط لأسبوعي"],"Mon espace":["My space","مساحتي"],"Avis":["Reviews","آراء العملاء"],"FAQ":["FAQ","الأسئلة الشائعة"],"Contact":["Contact","اتصل بنا"],"S’inscrire":["Sign up","إنشاء حساب"],"Réserver":["Book","احجز"],
+        "Bonjour":["Hello","مرحباً"],"Vos infos sont déjà remplies.":["Your details are already filled in.","بياناتك مُدخلة مسبقاً."],"Ce n’est pas moi ?":["Not you?","لست أنت؟"],"Lun-Sam 7h-21h, Dim 9h-18h":["Mon–Sat 7am–9pm, Sun 9am–6pm","الإثنين–السبت 7 ص–9 م، الأحد 9 ص–6 م"],"Votre taxi moto à Mahdia, réservé en quelques clics":["Your motorbike taxi in Mahdia, booked in a few taps","تاكسي الدراجات النارية في المهدية، احجزه بخطوات بسيطة"],"Dès 3 DT, casque fourni, tarif étudiant.":["From 3 DT, helmet included, student fares.","ابتداءً من 3 د.ت، خوذة متوفرة، وأسعار خاصة للطلبة."],"−20 % sur votre 1ère course · code":["20% off your first ride · code","خصم 20٪ على رحلتك الأولى · الرمز"],"A · Départ":["A · Pickup","أ · الانطلاق"],"B · Destination":["B · Destination","ب · الوجهة"],"Voir le tarif":["Check the fare","اعرف السعر"],"Centre-ville":["City centre","وسط المدينة"],"Gare":["Train station","محطة القطار"],"Hôpital":["Hospital","المستشفى"],"Port":["Port","الميناء"],"Vous préférez WhatsApp ?":["Prefer WhatsApp?","هل تفضل واتساب؟"],"Écrivez-nous":["Message us","راسلنا"],"· 47 avis étudiants":["· 47 student reviews","· 47 تقييماً من الطلبة"],"47 avis étudiants":["47 student reviews","47 تقييماً من الطلبة"],"par trajet":["per ride","لكل رحلة"],"fourni":["included","متوفرة"],"tarif réduit":["reduced fare","سعر مخفّض"],"dim. 9h – 18h":["Sun 9am–6pm","الأحد 9 ص–6 م"],
+        "Pourquoi WASSLNI":["Why WASSLNI","لماذا واصلني"],"Pourquoi choisir WASSLNI ?":["Why choose WASSLNI?","لماذا تختار واصلني؟"],"Pensé pour les étudiants, les jeunes actifs et les habitants de Mahdia.":["Made for students, young professionals and Mahdia residents.","خدمة للطلبة والشباب العاملين وسكان المهدية."],"Gain de temps":["Save time","وفّر وقتك"],"Fini l’attente incertaine : réservez en quelques clics, par formulaire ou WhatsApp, et votre motard vient vous chercher.":["No more uncertain waiting. Book in a few taps by form or WhatsApp, and your rider will pick you up.","وداعاً للانتظار غير المؤكد. احجز عبر النموذج أو واتساب، وسيأتي السائق لاصطحابك."],"Tarifs clairs":["Clear fares","أسعار واضحة"],"Dès 3 DT par trajet, tarif étudiant dès 2,5 DT. Les zones et le prix s’affichent avant de réserver.":["From 3 DT per ride, with student fares from 2.5 DT. Your zone and fare appear before booking.","ابتداءً من 3 د.ت للرحلة و2.5 د.ت للطلبة. تظهر المنطقة والسعر قبل الحجز."],"Sécurité":["Safety","السلامة"],"Casque fourni, motards identifiables, un seul passager par moto. Paiement en espèces à l’arrivée.":["Helmet provided, identifiable riders and one passenger per bike. Pay in cash on arrival.","خوذة متوفرة، سائقون معروفون وراكب واحد لكل دراجة. الدفع نقداً عند الوصول."],"Réserver maintenant":["Book now","احجز الآن"],"Écrire sur WhatsApp":["Message on WhatsApp","راسلنا عبر واتساب"],
+        "01 · Le principe":["01 · How it works","01 · طريقة العمل"],"3 étapes, c’est tout":["Just 3 steps","ثلاث خطوات فقط"],"Choisissez":["Choose","اختر"],"Départ, destination, heure.":["Pickup, destination and time.","مكان الانطلاق والوجهة والوقت."],"Réservez":["Book","احجز"],"Formulaire ou WhatsApp.":["Form or WhatsApp.","عبر النموذج أو واتساب."],"Roulez":["Ride","انطلق"],"Confirmation sur WhatsApp.":["Confirmation on WhatsApp.","التأكيد عبر واتساب."],"Réserver ma course":["Book my ride","احجز رحلتي"],
+        "02 · Tarifs":["02 · Fares","02 · الأسعار"],"Zones et tarifs":["Zones & fares","المناطق والأسعار"],"Tarifs de base, par trajet et pour 1 passager. Le prix final s’ajuste selon l’heure.":["Base fares per ride for one passenger. The final fare may vary by time.","الأسعار الأساسية للرحلة الواحدة وراكب واحد. قد يتغير السعر النهائي حسب الوقت."],"Zone":["Zone","المنطقة"],"Lieux desservis":["Areas served","المناطق المشمولة"],"Tarif normal":["Standard fare","السعر العادي"],"Tarif étudiant":["Student fare","سعر الطلبة"],"Zone 1":["Zone 1","المنطقة 1"],"Zone 2":["Zone 2","المنطقة 2"],"Zone 3":["Zone 3","المنطقة 3"],"Centre-ville, port, corniche, pôles universitaires, gare, hôpital":["City centre, port, seafront, universities, station and hospital","وسط المدينة والميناء والكورنيش والجامعات والمحطة والمستشفى"],"Hiboun et quartiers périphériques":["Hiboun and surrounding areas","هيبون والأحياء المحيطة"],"Rejiche et Ksour Essef, sur demande, selon disponibilité":["Rejiche and Ksour Essef on request, subject to availability","رجيش وقصور الساف عند الطلب وحسب التوفر"],"sur la 1ère course. Paiement en espèces à l’arrivée. Le tarif final est ajusté selon la demande du moment :":["off your first ride. Pay in cash on arrival. The final fare reflects current demand:","على رحلتك الأولى. الدفع نقداً عند الوصول. يُحدّد السعر النهائي حسب الطلب الحالي:"],"voir la demande en direct":["view live demand","اعرض الطلب المباشر"],
+        "03 · En direct":["03 · Live","03 · مباشر"],"Zones de forte demande":["High-demand areas","مناطق الطلب المرتفع"],"WASSLNI suit les heures de pointe à Mahdia pour placer les motards au bon endroit et proposer le juste prix : +15 % maximum en pointe, −10 % en heure creuse. Jamais de mauvaise surprise.":["WASSLNI tracks Mahdia rush hours to position riders where they are needed and keep fares fair: up to +15% at peak times and −10% off-peak. No surprises.","تتابع واصلني ساعات الذروة في المهدية لتوزيع السائقين وتقديم سعر مناسب: زيادة بحد أقصى 15٪ وقت الذروة وتخفيض 10٪ خارجها. بلا مفاجآت."],"En direct ·":["Live ·","مباشر ·"],"Calcul…":["Calculating…","جارٍ الحساب…"],"Estimation calculée à partir de l’heure, du jour, de la zone et de vos courses enregistrées sur cet appareil. Aucune donnée n’est envoyée à un serveur.":["Estimate based on time, day, zone and rides saved on this device. No data is sent to a server.","تقدير حسب الوقت واليوم والمنطقة والرحلات المحفوظة على هذا الجهاز. لا تُرسل أي بيانات إلى خادم."],"Demande prévue aujourd’hui":["Expected demand today","الطلب المتوقع اليوم"],"heure de pointe":["peak time","وقت الذروة"],"heure creuse":["off-peak","خارج الذروة"],
+        "04 · Avis":["04 · Reviews","04 · الآراء"],"Ils ont testé WASSLNI":["They tried WASSLNI","جرّبوا واصلني"],"Basé sur 47 avis étudiants":["Based on 47 student reviews","بناءً على 47 تقييماً من الطلبة"],"Étudiant, FSEG Mahdia":["Student, FSEG Mahdia","طالب، كلية العلوم الاقتصادية بالمهدية"],"Jeune active, Mahdia":["Young professional, Mahdia","موظفة شابة، المهدية"],"Habitant de Mahdia":["Mahdia resident","من سكان المهدية"],"Partagez votre trajet avec":["Share your ride with","شارك رحلتك مع"],"sur Instagram.":["on Instagram.","على إنستغرام."],
+        "05 · Sécurité":["05 · Safety","05 · السلامة"],"Roulez en sécurité":["Ride safely","تنقّل بأمان"],"Motards identifiables":["Identifiable riders","سائقون معروفون"],"1 passager par moto":["1 passenger per bike","راكب واحد لكل دراجة"],"Code de la route respecté":["Road rules respected","احترام قانون المرور"],"Paiement à l’arrivée":["Pay on arrival","الدفع عند الوصول"],"Confirmation WhatsApp":["WhatsApp confirmation","التأكيد عبر واتساب"],
+        "06 · FAQ":["06 · FAQ","06 · الأسئلة الشائعة"],"Questions fréquentes":["Frequently asked questions","الأسئلة المتكررة"],"Comment réserver un taxi moto à Mahdia ?":["How do I book a motorbike taxi in Mahdia?","كيف أحجز تاكسي دراجة نارية في المهدية؟"],"Formulaire ou WhatsApp. Réservez 15 min à l’avance.":["Use the form or WhatsApp. Book at least 15 minutes ahead.","استخدم النموذج أو واتساب. احجز قبل 15 دقيقة على الأقل."],"Combien coûte une course ?":["How much does a ride cost?","كم تبلغ تكلفة الرحلة؟"],"3 DT (zone 1), 5 DT (zone 2), 8 DT (zone 3). Étudiants : 2,5 / 4,5 / 7 DT.":["3 DT (Zone 1), 5 DT (Zone 2), 8 DT (Zone 3). Students: 2.5 / 4.5 / 7 DT.","3 د.ت (المنطقة 1)، 5 د.ت (2)، 8 د.ت (3). الطلبة: 2.5 / 4.5 / 7 د.ت."],"Comment obtenir le tarif étudiant ?":["How do I get the student fare?","كيف أحصل على سعر الطلبة؟"],"Montrez votre carte d’étudiant au motard.":["Show your student card to the rider.","أبرز بطاقتك الطلابية للسائق."],"Le casque est-il fourni ?":["Is a helmet provided?","هل الخوذة متوفرة؟"],"Oui, à chaque course. Si vous avez votre propre casque, vous pouvez le porter.":["Yes, on every ride. You may also wear your own helmet.","نعم، في كل رحلة. ويمكنك ارتداء خوذتك الخاصة."],"Comment payer ma course ?":["How do I pay?","كيف أدفع؟"],"En espèces, à l’arrivée.":["In cash on arrival.","نقداً عند الوصول."],"Puis-je réserver pour un proche ?":["Can I book for someone else?","هل يمكنني الحجز لشخص آخر؟"],"Oui : cochez « Je réserve pour un proche » dans le formulaire et indiquez le nom et le téléphone du passager.":["Yes. Select “Booking for someone else” and enter the passenger’s name and phone number.","نعم. اختر «أحجز لشخص آخر» وأدخل اسم الراكب ورقم هاتفه."],"Et si je dois annuler ?":["What if I need to cancel?","ماذا أفعل إذا أردت الإلغاء؟"],"Écrivez-nous sur WhatsApp avec votre référence de course (WSL-…). L’annulation est gratuite jusqu’à 5 min avant l’heure prévue.":["Message us on WhatsApp with your ride reference (WSL-…). Cancellation is free up to 5 minutes before pickup.","راسلنا عبر واتساب برقم الرحلة (WSL-…). الإلغاء مجاني حتى 5 دقائق قبل الموعد."],"Allez-vous jusqu’à Rejiche et Ksour Essef ?":["Do you travel to Rejiche and Ksour Essef?","هل تصلون إلى رجيش وقصور الساف؟"],"Oui, en zone 3, sur demande.":["Yes, Zone 3, on request.","نعم، المنطقة 3 عند الطلب."],"Quels sont vos horaires ?":["What are your hours?","ما مواعيد العمل؟"],
+        "07 · Réservation":["07 · Booking","07 · الحجز"],"✅ Dès 3 DT, casque fourni":["✅ From 3 DT, helmet included","✅ ابتداءً من 3 د.ت، خوذة متوفرة"],"🎁 -20 % sur la 1ère course":["🎁 20% off your first ride","🎁 خصم 20٪ على الرحلة الأولى"],"📍 Partagez votre position":["📍 Share your location","📍 شارك موقعك"],"Nom":["Name","الاسم"],"Téléphone":["Phone","الهاتف"],"Départ":["Pickup","الانطلاق"],"Destination":["Destination","الوجهة"],"Instructions de prise en charge (facultatif)":["Pickup instructions (optional)","تعليمات الالتقاء (اختياري)"],"⚡ Dès que possible":["⚡ As soon as possible","⚡ في أقرب وقت"],"🗓️ Plus tard":["🗓️ Schedule for later","🗓️ لاحقاً"],"Date":["Date","التاريخ"],"Heure":["Time","الوقت"],"Zone de destination":["Destination zone","منطقة الوجهة"],"Choisir une zone":["Choose a zone","اختر المنطقة"],"Je ne sais pas, WASSLNI me confirmera":["Not sure; WASSLNI will confirm","لست متأكداً، ستؤكد واصلني"],"Je réserve pour un proche":["I'm booking for someone else","أحجز لشخص آخر"],"Nom du passager":["Passenger name","اسم الراكب"],"Téléphone du passager":["Passenger phone","هاتف الراكب"],"📍 Partager ma position":["📍 Share my location","📍 شارك موقعي"],"Optionnel : le motard vous retrouve plus vite.":["Optional: help your rider find you faster.","اختياري: ساعد السائق في العثور عليك بسرعة."],"Étudiant(e) avec carte":["Student with card","طالب/ة مع بطاقة"],"1ère course (-20 %)":["First ride (20% off)","الرحلة الأولى (خصم 20٪)"],"Tarif estimé":["Estimated fare","السعر التقديري"],"à partir de 3 DT":["from 3 DT","ابتداءً من 3 د.ت"],"✓ Confirmation par WhatsApp":["✓ WhatsApp confirmation","✓ التأكيد عبر واتساب"],"✓ Paiement en espèces à l’arrivée":["✓ Pay in cash on arrival","✓ الدفع نقداً عند الوصول"],"✓ Annulation gratuite jusqu’à 5 min avant":["✓ Free cancellation up to 5 minutes before pickup","✓ إلغاء مجاني حتى 5 دقائق قبل الموعد"],"Vous serez redirigé vers WhatsApp.":["You will be redirected to WhatsApp.","سيتم توجيهك إلى واتساب."],"Réserver maintenant sur WhatsApp":["Book now on WhatsApp","احجز الآن عبر واتساب"],
+        "Merci":["Thank you","شكراً"],"! Votre demande est prête 🏍️":["! Your request is ready 🏍️","! طلبك جاهز 🏍️"],"Statut : demande prête à envoyer. Envoyez le message dans WhatsApp, puis attendez la confirmation WASSLNI.":["Status: request ready to send. Send it on WhatsApp, then wait for WASSLNI to confirm.","الحالة: طلبك جاهز للإرسال. أرسله عبر واتساب وانتظر تأكيد واصلني."],"Statut : demande prête à envoyer. Le formulaire ne peut pas vérifier l’envoi du message WhatsApp. Attendez la confirmation WASSLNI.":["Status: request ready to send. This form cannot verify that WhatsApp sent it. Wait for WASSLNI confirmation.","الحالة: طلبك جاهز. لا يمكن للنموذج التحقق من إرساله عبر واتساب. انتظر تأكيد واصلني."],"✅ Vos infos sont enregistrées sur cet appareil : on vous reconnaîtra la prochaine fois.":["✅ Your details are saved on this device; we’ll recognize you next time.","✅ حُفظت بياناتك على هذا الجهاز وسنتعرف عليك في المرة القادمة."],"Envoyer la demande sur WhatsApp":["Send request on WhatsApp","أرسل الطلب عبر واتساب"],"👥 Partager mon trajet avec un proche":["👥 Share my ride with someone","👥 شارك رحلتي مع شخص"],"🗓️ Ajouter à mon agenda":["🗓️ Add to my calendar","🗓️ أضف إلى التقويم"],"📋 Copier le récap":["📋 Copy summary","📋 انسخ الملخص"],"⭐ Ma fidélité":["⭐ My rewards","⭐ نقاط الولاء"],"Nouvelle course":["New ride","رحلة جديدة"],
+        "08 · Fidélité":["08 · Rewards","08 · الولاء"],"Votre espace fidélité":["Your rewards space","مساحة الولاء الخاصة بك"],"Statuts possibles : demande prête à envoyer, demande envoyée, en attente de confirmation, confirmée, terminée, annulée ou refusée. Cet historique reste sur cet appareil : seul le statut « Terminée » ajoute un tampon.":["Possible statuses: ready to send, sent, awaiting confirmation, confirmed, completed, cancelled or declined. This history stays on this device; only “Completed” earns a stamp.","الحالات الممكنة: جاهز للإرسال، مُرسل، بانتظار التأكيد، مؤكد، مكتمل، ملغى أو مرفوض. يبقى السجل على هذا الجهاز؛ حالة «مكتملة» فقط تضيف ختماً."],"10 courses = 1 offerte":["10 rides = 1 free","10 رحلات = رحلة مجانية"],"Une course zone 1 offerte, utilisable quand vous voulez.":["One free Zone 1 ride, redeemable whenever you like.","رحلة مجانية في المنطقة 1، استخدمها متى شئت."],"Les demandes et réservations ne donnent aucun tampon. Un tampon est ajouté uniquement après le statut « Terminée ».":["Requests and bookings do not earn stamps. A stamp is added only after a ride is marked “Completed”.","الطلبات والحجوزات لا تمنح أختاماً. يُضاف الختم فقط بعد تسجيل الرحلة «مكتملة»."],"Créer mon compte gratuit":["Create my free account","أنشئ حسابي المجاني"],"Parrainez un ami":["Invite a friend","ادعُ صديقاً"],"sur sa 1re course. Vous gagnez":["off their first ride. You earn","على رحلته الأولى. وتكسب"],"dès qu’il roule avec nous.":["when they complete a ride with us.","عندما ينجز رحلته معنا."],"Copier":["Copy","نسخ"],"Partager mon code":["Share my code","شارك رمزي"],
+        "Mon espace personnalisé":["My personal space","مساحتي الشخصية"],"Vos trajets fréquents et préférences restent enregistrés dans ce navigateur.":["Your frequent routes and preferences are saved in this browser.","تُحفظ مساراتك المتكررة وتفضيلاتك في هذا المتصفح."],"Départ habituel":["Usual pickup","الانطلاق المعتاد"],"Destination favorite":["Favorite destination","الوجهة المفضلة"],"Contact préféré":["Preferred contact","طريقة التواصل المفضلة"],"WhatsApp":["WhatsApp","واتساب"],"Appel":["Call","اتصال"],"Instructions habituelles":["Usual instructions","التعليمات المعتادة"],"Enregistrer mes préférences":["Save my preferences","احفظ تفضيلاتي"],"Mes dernières courses":["My recent rides","رحلاتي الأخيرة"],"Mode de démonstration locale : les changements de statut ne sont ni vérifiés ni partagés avec WASSLNI.":["Local demo mode: status changes are not verified or shared with WASSLNI.","وضع تجريبي محلي: لا يتم التحقق من تغييرات الحالة أو مشاركتها مع واصلني."],"Aucune course enregistrée pour l’instant. Après votre première réservation, elle s’affichera ici pour être refaite en un clic.":["No rides saved yet. After your first booking, it will appear here so you can book it again in one tap.","لا توجد رحلات محفوظة بعد. ستظهر رحلتك الأولى هنا لتتمكن من حجزها مجدداً بنقرة واحدة."],
+        "WASSLNI PASS":["WASSLNI PASS","باقة واصلني"],"Vos trajets, en forfait":["Ride bundles for your routine","باقات رحلات تناسبك"],"Choisissez un forfait adapté à votre rythme. L’achat est enregistré sur cet appareil uniquement ; aucun paiement n’est effectué sur ce site.":["Choose a bundle that fits your routine. It is saved on this device only; no payment is made on this site.","اختر الباقة المناسبة لك. تُحفظ على هذا الجهاز فقط ولا يتم الدفع عبر الموقع."],"Historique de mes Pass":["My Pass history","سجل باقاتي"],"09 · Planning":["09 · Schedule","09 · الجدول"],"Planifiez toute votre semaine":["Plan your whole week","خطط لأسبوعك بالكامل"],"Ajoutez vos trajets une seule fois : WASSLNI calcule l’heure de départ idéale (durée du trajet + marge de sécurité), repère les conflits, puis transforme tout le planning en réservations en un clic.":["Add your rides once: WASSLNI calculates the ideal departure time (ride duration plus a safety buffer), spots conflicts and turns the schedule into bookings with one tap.","أضف رحلاتك مرة واحدة: تحسب واصلني وقت الانطلاق المناسب (مدة الرحلة مع هامش أمان)، وتكشف التعارضات وتحول الجدول إلى حجوزات بنقرة."],"Cette semaine":["This week","هذا الأسبوع"],"Marge de sécurité":["Safety buffer","هامش الأمان"],"Jour":["Day","اليوم"],"Lundi":["Monday","الإثنين"],"Mardi":["Tuesday","الثلاثاء"],"Mercredi":["Wednesday","الأربعاء"],"Jeudi":["Thursday","الخميس"],"Vendredi":["Friday","الجمعة"],"Samedi":["Saturday","السبت"],"Dimanche":["Sunday","الأحد"],"Arrivée souhaitée":["Desired arrival","وقت الوصول المطلوب"],"Ajouter":["Add","أضف"],"Annuler la modification":["Cancel edit","إلغاء التعديل"],"Confirmer tout le planning":["Confirm entire schedule","أكد الجدول بالكامل"],"Tout effacer":["Clear all","امسح الكل"],"Aucune réservation n’est envoyée avant votre confirmation.":["No booking is sent before you confirm.","لن يُرسل أي حجز قبل تأكيدك."],
+        "Fin de journée":["After dark","بعد حلول الظلام"],"Quand la ville s’éteint,":["When the city winds down,","عندما تهدأ المدينة،"],"on roule encore.":["we keep riding.","نواصل التنقل."],"Dernier départ à 21h du lundi au samedi, 18h le dimanche. Réservez à l’avance : votre motard est prévenu avant que vous sortiez.":["Last departure is 9pm Mon–Sat and 6pm Sun. Book ahead so your rider is ready before you leave.","آخر انطلاق الساعة 9 مساءً من الإثنين إلى السبت و6 مساءً الأحد. احجز مسبقاً ليكون السائق جاهزاً قبل خروجك."],"Réserver une course":["Book a ride","احجز رحلة"],"Planifier ma semaine":["Plan my week","خطط لأسبوعي"],"Vous avez une moto ?":["Own a motorbike?","هل تملك دراجة نارية؟"],"Rejoignez les motards WASSLNI via WhatsApp.":["Join WASSLNI riders on WhatsApp.","انضم إلى سائقي واصلني عبر واتساب."],"Devenir motard":["Become a rider","انضم كسائق"],"-20 % sur votre première course":["20% off your first ride","خصم 20٪ على رحلتك الأولى"],"Recevez l’offre de bienvenue par WhatsApp.":["Get the welcome offer on WhatsApp.","احصل على عرض الترحيب عبر واتساب."],"Votre e-mail":["Your email","بريدك الإلكتروني"],"Recevoir l’offre":["Get the offer","احصل على العرض"],"10 · Contact":["10 · Contact","10 · التواصل"],"Contactez WASSLNI":["Contact WASSLNI","تواصل مع واصلني"],"Réservation rapide.":["Quick booking.","حجز سريع."],"Modifier / annuler une course":["Change / cancel a ride","تعديل / إلغاء رحلة"],"Objet oublié dans la moto":["Item left on the bike","غرض نسيته على الدراجة"],"Demander un tarif":["Request a fare","اطلب سعراً"],"📸 Réseaux sociaux":["📸 Social media","📸 التواصل الاجتماعي"],"Suivez nos offres.":["Follow our offers.","تابع عروضنا."],"Instagram · @wasslni.mahdia":["Instagram · @wasslni.mahdia","إنستغرام · @wasslni.mahdia"],"Facebook · @wasslni.mahdia":["Facebook · @wasslni.mahdia","فيسبوك · @wasslni.mahdia"],"🕒 Horaires et zone":["🕒 Hours and area","🕒 ساعات العمل والمنطقة"],"Lundi – Samedi":["Monday – Saturday","الإثنين – السبت"],"9h – 18h":["9am – 6pm","9 ص – 6 م"],"Mahdia, Tunisie":["Mahdia, Tunisia","المهدية، تونس"],"📍 Ouvrir dans Google Maps":["📍 Open in Google Maps","📍 افتح خرائط Google"],"🧭 Itinéraire":["🧭 Directions","🧭 الاتجاهات"],"La carte ne s’affiche pas ? Utilisez les boutons ci-dessus. Nous roulons dans tout Mahdia et sa périphérie.":["Map not loading? Use the buttons above. We serve Mahdia and nearby areas.","الخريطة لا تظهر؟ استخدم الأزرار أعلاه. نخدم كامل المهدية وضواحيها."],"Taxi moto à Mahdia, sur réservation.":["Motorbike taxi in Mahdia, by booking.","تاكسي دراجة نارية في المهدية بالحجز."],"Navigation":["Navigation","التنقل"],"Demande en direct":["Live demand","الطلب المباشر"],"Planning de la semaine":["Weekly schedule","جدول الأسبوع"],"Fidélité":["Rewards","الولاء"],"© WASSLNI, Taxi Moto à Mahdia":["© WASSLNI, Motorbike Taxi in Mahdia","© واصلني، تاكسي دراجة نارية في المهدية"],"Site vitrine, projet Marketing digital, FSEG Mahdia":["Showcase website, Digital Marketing project, FSEG Mahdia","موقع تعريفي، مشروع التسويق الرقمي، كلية العلوم الاقتصادية بالمهدية"],"Appeler":["Call","اتصل"],"Créer mon compte":["Create my account","أنشئ حسابي"],"Pas de mot de passe : vos infos restent sur cet appareil et remplissent vos réservations automatiquement.":["No password needed: your details stay on this device and automatically fill in your bookings.","لا تحتاج إلى كلمة مرور: تبقى بياناتك على هذا الجهاز وتُملأ تلقائياً عند الحجز."],"Nom et prénom":["Full name","الاسم الكامل"],"Téléphone WhatsApp":["WhatsApp phone","رقم واتساب"],"E-mail":["Email","البريد الإلكتروني"],"(optionnel)":["(optional)","(اختياري)"],"Se déconnecter de cet appareil":["Sign out on this device","تسجيل الخروج من هذا الجهاز"],"Aucune donnée n’est envoyée à un serveur.":["No data is sent to a server.","لا تُرسل أي بيانات إلى خادم."]
+      };
+      Object.assign(phrases, {
+        "Lun-Sam 7h-21h, dim. 9h-18h.":["Mon–Sat 7am–9pm, Sun 9am–6pm.","الإثنين–السبت 7 ص–9 م، الأحد 9 ص–6 م."],"Après l’envoi réel du message : En attente de confirmation → Confirmée par WASSLNI → Terminée. Une demande peut aussi être refusée ou annulée. L’ouverture de WhatsApp ne prouve pas que le message a été envoyé.":["After the WhatsApp message is actually sent: Awaiting confirmation → Confirmed by WASSLNI → Completed. A request may also be declined or cancelled. Opening WhatsApp does not mean the message was sent.","بعد إرسال رسالة واتساب فعلياً: بانتظار التأكيد ← أكدت واصلني الحجز ← مكتملة. ويمكن رفض الطلب أو إلغاؤه. فتح واتساب لا يعني أن الرسالة أُرسلت."],"Référence :":["Reference:","المرجع:"],"Votre ami a":["Your friend gets","يحصل صديقك على"],"1 course offerte":["1 free ride","رحلة مجانية واحدة"],"🎁 −20 % sur votre 1ère course · code":["🎁 20% off your first ride · code","🎁 خصم 20٪ على رحلتك الأولى · الرمز"],"🗓️ Planifier toute ma semaine →":["🗓️ Plan my whole week →","🗓️ خطط لأسبوعي بالكامل →"],"Casque fourni":["Helmet included","خوذة متوفرة"],"Aucune donnée n’est envoyée à un serveur.":["No data is sent to a server.","لا تُرسل أي بيانات إلى خادم."],
+        "Navigation principale":["Main navigation","التنقل الرئيسي"],"Langue du site":["Site language","لغة الموقع"],"Actions rapides":["Quick actions","إجراءات سريعة"],"WASSLNI Mahdia, accueil":["WASSLNI Mahdia, home","واصلني المهدية، الرئيسية"],"Note moyenne 4,9 sur 5, basée sur 47 avis":["Average rating 4.9 out of 5, based on 47 reviews","التقييم 4.9 من 5، استناداً إلى 47 تقييماً"],"L’ambiance WASSLNI à Mahdia":["The WASSLNI experience in Mahdia","أجواء واصلني في المهدية"],"Quand ?":["When?","متى؟"],"Marge de sécurité":["Safety buffer","هامش الأمان"],"Semaine précédente":["Previous week","الأسبوع السابق"],"Semaine suivante":["Next week","الأسبوع التالي"],"Réserver pour un proche":["Book for someone else","احجز لشخص آخر"],"Statut de démonstration":["Demo status","حالة تجريبية"],"Fermer":["Close","إغلاق"],"Ouvrir le menu":["Open menu","افتح القائمة"],"Motards WASSLNI en veste noire et verte sur la corniche de Mahdia, face à la mer et aux remparts":["WASSLNI riders in black and green jackets on Mahdia seafront, facing the sea and ramparts","سائقو واصلني بسترات سوداء وخضراء على كورنيش المهدية أمام البحر والأسوار"],"Motard WASSLNI sur la corniche de Mahdia":["WASSLNI rider on Mahdia seafront","سائق واصلني على كورنيش المهدية"],"Médina de Mahdia":["Mahdia medina","مدينة المهدية العتيقة"],"Casque fourni à chaque course":["Helmet provided on every ride","خوذة متوفرة في كل رحلة"],"Les motards WASSLNI":["WASSLNI riders","سائقو واصلني"],"Schéma des trois zones autour du centre-ville de Mahdia : zone 1 à 3 DT, zone 2 à 5 DT, zone 3 à 8 DT":["Map of the three zones around Mahdia city centre: Zone 1 at 3 DT, Zone 2 at 5 DT, Zone 3 at 8 DT","خريطة المناطق الثلاث حول وسط المهدية: المنطقة 1 بسعر 3 د.ت، المنطقة 2 بسعر 5 د.ت، والمنطقة 3 بسعر 8 د.ت"],"Demande prévue heure par heure, de 7h à 21h":["Hourly demand forecast, from 7am to 9pm","توقع الطلب لكل ساعة من 7 صباحاً حتى 9 مساءً"],"Motard WASSLNI avec un client sur la corniche":["WASSLNI rider with a customer on the seafront","سائق واصلني مع أحد العملاء على الكورنيش"],"Moto WASSLNI à Mahdia":["WASSLNI motorbike in Mahdia","دراجة واصلني في المهدية"],"Étudiants devant la faculté":["Students outside the faculty","طلبة أمام الكلية"],"Groupe de motards WASSLNI casqués sur la route de Mahdia":["Group of helmeted WASSLNI riders on a Mahdia road","مجموعة من سائقي واصلني يرتدون الخوذ على طريق المهدية"],"Corniche de Mahdia et porte bleue de la médina":["Mahdia seafront and the medina's blue gate","كورنيش المهدية والبوابة الزرقاء للمدينة العتيقة"],"Votre nom":["Your name","اسمك"],"Votre e-mail":["Your email","بريدك الإلكتروني"],"Ex. m’attendre devant l’entrée":["e.g. wait for me at the entrance","مثال: انتظرني أمام المدخل"],"Nos garanties":["Our safety commitments","ضماناتنا"],"Carte de Mahdia, Tunisie":["Map of Mahdia, Tunisia","خريطة المهدية، تونس"],"Fermer le message":["Close message","أغلق الرسالة"],"🎁 -20 % sur votre 1ère course :":["🎁 20% off your first ride:","🎁 خصم 20٪ على رحلتك الأولى:"],"Dès 3 DT":["From 3 DT","ابتداءً من 3 د.ت"],"Casque":["Helmet","خوذة"],"Étudiants":["Students","الطلبة"],"fourni":["included","متوفرة"],"tarif réduit":["reduced fare","سعر مخفّض"],"7h – 21h":["7am – 9pm","7 ص – 9 م"],"3 DT":["3 DT","3 د.ت"],"2,5 DT":["2.5 DT","2.5 د.ت"],"5 DT":["5 DT","5 د.ت"],"4,5 DT":["4.5 DT","4.5 د.ت"],"8 DT":["8 DT","8 د.ت"],"7 DT":["7 DT","7 د.ت"],"-20 %":["20% off","خصم 20٪"],"4,9":["4.9","4.9"],"/ 10":["/ 10","/ 10"],"5 min":["5 min","5 دقائق"],"10 min":["10 min","10 دقائق"],"15 min":["15 min","15 دقيقة"],"📱 WhatsApp":["📱 WhatsApp","📱 واتساب"],"WhatsApp :":["WhatsApp:","واتساب:"],"Instagram : @wasslni.mahdia":["Instagram: @wasslni.mahdia","إنستغرام: @wasslni.mahdia"],"Facebook : @wasslni.mahdia":["Facebook: @wasslni.mahdia","فيسبوك: @wasslni.mahdia"]
+      });
+      Object.assign(phrases, {
+        "Le dimanche, WASSLNI roule de 9h à 18h.":["On Sundays, WASSLNI operates from 9am to 6pm.","تعمل واصلني أيام الأحد من 9 صباحاً إلى 6 مساءً."],
+        "Du lundi au samedi, WASSLNI roule de 7h à 21h.":["Monday to Saturday, WASSLNI operates from 7am to 9pm.","تعمل واصلني من الإثنين إلى السبت من 7 صباحاً إلى 9 مساءً."],
+        "Indiquez votre départ et votre destination.":["Enter your pickup and destination.","أدخل مكان الانطلاق والوجهة."],
+        "Indiquez votre point de départ.":["Enter your pickup location.","أدخل مكان الانطلاق."],
+        "✓ Copié":["✓ Copied","✓ تم النسخ"],
+        "Tout est bon":["All good","كل شيء على ما يرام"],
+        "Aucun conflit d’horaire détecté.":["No schedule conflicts found.","لم يتم العثور على تعارض في المواعيد."],
+        "Déconnecté":["Signed out","تم تسجيل الخروج"],
+        "D’accord":["Okay","حسناً"],
+        "Planning corrigé":["Schedule adjusted","تم تعديل الجدول"],
+        "Planning vide":["Empty schedule","الجدول فارغ"],
+        "À corriger d’abord":["Needs attention","يحتاج إلى تصحيح"],
+        "Planning envoyé 🏍️":["Schedule prepared 🏍️","تم تجهيز الجدول 🏍️"],
+        "Aucun trajet":["No rides","لا توجد رحلات"],
+        "Indiquez le lieu de départ.":["Enter a pickup location.","أدخل مكان الانطلاق."],
+        "Choisissez l’heure d’arrivée souhaitée.":["Choose your desired arrival time.","اختر وقت الوصول المطلوب."],
+        "Trop tard : WASSLNI ferme à cette heure ce jour-là.":["Too late: WASSLNI closes at that time on this day.","متأخر جداً: تغلق واصلني في ذلك الوقت من هذا اليوم."],
+        "WASSLNI est fermé pour le moment. Choisissez « Plus tard ».":["WASSLNI is currently closed. Choose “Later”.","واصلني مغلقة حالياً. اختر «لاحقاً»."],
+        "Lieu non reconnu : choisissez la zone dans le formulaire (ou on la confirme sur WhatsApp).":["Location not recognized. Choose a zone in the form, or confirm it on WhatsApp.","لم يتم التعرف على الموقع. اختر المنطقة في النموذج أو أكدها عبر واتساب."],
+        "Localisation indisponible sur cet appareil. Écrivez votre adresse dans Départ.":["Location is unavailable on this device. Enter your pickup address.","الموقع غير متاح على هذا الجهاز. أدخل عنوان الانطلاق."],
+        "Recherche de votre position…":["Finding your location…","جارٍ تحديد موقعك…"],
+        "Position introuvable. Écrivez votre adresse dans Départ.":["Location not found. Enter your pickup address.","تعذر تحديد الموقع. أدخل عنوان الانطلاق."],
+        "Merci d’entrer une adresse e-mail valide.":["Please enter a valid email address.","يرجى إدخال عنوان بريد إلكتروني صحيح."],
+        "Merci ! Votre offre de bienvenue vous attend sur WhatsApp.":["Thanks! Your welcome offer is waiting on WhatsApp.","شكراً! عرض الترحيب بانتظارك على واتساب."],
+        "Numéro invalide. Exemple : 22 333 444.":["Invalid number. Example: 22 333 444.","رقم غير صحيح. مثال: 22 333 444."],
+        "Adresse e-mail invalide.":["Invalid email address.","عنوان البريد الإلكتروني غير صحيح."],
+        "Trop tôt : départ conseillé à":["Too early: suggested departure at","مبكر جداً: موعد الانطلاق المقترح"],
+        "Choisissez une arrivée plus tardive.":["Choose a later arrival time.","اختر وقت وصول لاحقاً."],
+        "Trop tard : WASSLNI ferme à":["Too late: WASSLNI closes at","متأخر جداً: تغلق واصلني عند"],
+        "Aucune réservation n’est envoyée avant votre confirmation.":["No booking is sent before you confirm.","لن يُرسل أي حجز قبل تأكيدك."],
+        "Copié":["Copied","تم النسخ"]
+      });
+      Object.assign(phrases, {
+        "Mahdia, au guidon — du centre-ville à Rejiche,Ksour Essef":["Mahdia by motorbike — from the city centre to Rejiche and Ksour Essef","المهدية على الدراجة — من وسط المدينة إلى رجيش وقصور الساف"],"Zone 3 · Rejiche, Ksour Essef":["Zone 3 · Rejiche, Ksour Essef","المنطقة 3 · رجيش، قصور الساف"],"Zone 2 · Hiboun":["Zone 2 · Hiboun","المنطقة 2 · هيبون"],"Centre-ville, port, gare":["City centre, port, station","وسط المدينة، الميناء، المحطة"],"Rejiche":["Rejiche","رجيش"],"Hiboun":["Hiboun","هيبون"],"Ksour Essef":["Ksour Essef","قصور الساف"],"Win theb, nwasslek !":["Go where you want, we'll get you there!","وين تحب، نوصلّك!"],"Ex. FSEG Mahdia":["e.g. FSEG Mahdia","مثال: كلية العلوم الاقتصادية بالمهدية"],"Ex. Centre-ville":["e.g. City centre","مثال: وسط المدينة"],"Personne qui voyage":["Passenger name","اسم الراكب"],"Ex. 22 333 444":["e.g. 22 333 444","مثال: 22 333 444"],"vous@exemple.tn":["you@example.com","you@example.com"],
+        "« Réservation en 2 minutes sur WhatsApp, motard ponctuel, casque nickel. Je gagne 10 min sur mon trajet quotidien. »":["“Booked in 2 minutes on WhatsApp, rider was on time, helmet was spotless. I save 10 minutes on my daily commute.”","« حجزت في دقيقتين عبر واتساب، السائق في الموعد والخوذة نظيفة. أوفّر 10 دقائق يومياً. »"],"« Le tarif étudiant est respecté, la confirmation arrive vite. Je recommande pour les trajets du quotidien. »":["“The student fare is honored and confirmation comes quickly. Great for everyday trips.”","« يتم احترام سعر الطلبة ويصل التأكيد بسرعة. أنصح بها للتنقل اليومي. »"],"« Enfin un service fiable pour les petits trajets. Slogan confirmé : win theb, nwasslek ! »":["“Finally, a reliable service for short trips. The slogan says it all: go where you want, we'll get you there!”","« أخيراً خدمة موثوقة للمشاوير القصيرة. الشعار صحيح: وين تحب، نوصلّك! »"],
+        "Zone 1 : centre-ville, port, corniche, pôles universitaires, gare, hôpital":["Zone 1: city centre, port, seafront, universities, station, hospital","المنطقة 1: وسط المدينة، الميناء، الكورنيش، الجامعات، المحطة، المستشفى"],"Zone 2 : Hiboun et quartiers périphériques":["Zone 2: Hiboun and surrounding areas","المنطقة 2: هيبون والأحياء المحيطة"],"Zone 3 : Rejiche, Ksour Essef (sur demande)":["Zone 3: Rejiche, Ksour Essef (on request)","المنطقة 3: رجيش وقصور الساف (عند الطلب)"],"Je ne sais pas, WASSLNI me confirmera":["I'm not sure; WASSLNI will confirm","لست متأكداً، ستؤكد واصلني"],"Zone 1 : centre-ville, port, corniche, pôles universitaires, gare, hôpital":["Zone 1: city centre, port, seafront, universities, station, hospital","المنطقة 1: وسط المدينة، الميناء، الكورنيش، الجامعات، المحطة، المستشفى"],
+        "Indiquez le nom de la personne qui voyage.":["Enter the passenger's name.","أدخل اسم الراكب."],"Numéro de téléphone invalide. Exemple : 22 333 444.":["Invalid phone number. Example: 22 333 444.","رقم الهاتف غير صحيح. مثال: 22 333 444."],"Numéro du passager invalide. Exemple : 22 333 444.":["Passenger phone number is invalid. Example: 22 333 444.","رقم هاتف الراكب غير صحيح. مثال: 22 333 444."],"WASSLNI est fermé pour le moment. Choisissez « Plus tard ».":["WASSLNI is currently closed. Choose “Later”.","واصلني مغلقة حالياً. اختر «لاحقاً»."],"Choisissez la date et l’heure de votre course.":["Choose your ride date and time.","اختر تاريخ ووقت الرحلة."],"La date choisie est déjà passée.":["The selected date has already passed.","التاريخ المختار قد مضى."],"Réservez au moins 15 minutes à l’avance.":["Please book at least 15 minutes ahead.","يرجى الحجز قبل 15 دقيقة على الأقل."],"Indiquez votre nom et prénom.":["Enter your full name.","أدخل اسمك الكامل."],"Numéro invalide. Exemple : 22 333 444.":["Invalid number. Example: 22 333 444.","رقم غير صحيح. مثال: 22 333 444."],"Adresse e-mail invalide.":["Invalid email address.","عنوان البريد الإلكتروني غير صحيح."],"Merci d’entrer une adresse e-mail valide.":["Please enter a valid email address.","يرجى إدخال عنوان بريد إلكتروني صحيح."],"Merci ! Votre offre de bienvenue vous attend sur WhatsApp.":["Thanks! Your welcome offer is waiting on WhatsApp.","شكراً! عرض الترحيب بانتظارك على واتساب."],"Lieu non reconnu : choisissez la zone dans le formulaire (ou on la confirme sur WhatsApp).":["Location not recognized. Choose a zone in the form, or confirm it on WhatsApp.","لم يتم التعرف على الموقع. اختر المنطقة في النموذج أو أكدها عبر واتساب."],"Localisation indisponible sur cet appareil. Écrivez votre adresse dans Départ.":["Location is unavailable on this device. Enter your pickup address.","الموقع غير متاح على هذا الجهاز. أدخل عنوان الانطلاق."],"Recherche de votre position…":["Finding your location…","جارٍ تحديد موقعك…"],"Position partagée ✓":["Location shared ✓","تمت مشاركة الموقع ✓"],"Optionnel : le motard vous retrouve plus vite.":["Optional: help your rider find you faster.","اختياري: ساعد السائق في العثور عليك بسرعة."],"Aucun trajet":["No rides","لا توجد رحلات"],"Choisissez le lieu de départ.":["Choose a pickup location.","اختر مكان الانطلاق."],"Indiquez le lieu de départ.":["Enter a pickup location.","أدخل مكان الانطلاق."],"Indiquez la destination.":["Enter a destination.","أدخل الوجهة."],"Choisissez l’heure d’arrivée souhaitée.":["Choose your desired arrival time.","اختر وقت الوصول المطلوب."],"Heure invalide.":["Invalid time.","الوقت غير صحيح."],"Trop tard : WASSLNI ferme à cette heure ce jour-là.":["Too late: WASSLNI closes at that time on this day.","متأخر جداً: تغلق واصلني في ذلك الوقت من هذا اليوم."],"Mettre à jour":["Update","تحديث"],"Ajouter":["Add","إضافة"],"Demande prête à envoyer":["Request ready to send","الطلب جاهز للإرسال"],"Demande envoyée — à confirmer":["Request sent — awaiting confirmation","تم إرسال الطلب — بانتظار التأكيد"],"En attente de confirmation":["Awaiting confirmation","بانتظار التأكيد"],"Confirmée par WASSLNI":["Confirmed by WASSLNI","أكدت واصلني الحجز"],"Terminée":["Completed","مكتملة"],"Annulée":["Cancelled","ملغاة"],"Refusée":["Declined","مرفوضة"],"Pass ajouté à la démonstration locale. Aucun paiement n’a été effectué.":["Pass added to the local demo. No payment was made.","أُضيفت الباقة إلى العرض المحلي. لم يتم أي دفع."],"Un Pass est déjà actif. Terminez-le avant d’en choisir un autre.":["A Pass is already active. Use it before choosing another.","لديك باقة نشطة بالفعل. استخدمها قبل اختيار باقة أخرى."],"Prix indicatif · paiement non disponible en ligne.":["Indicative price · online payment unavailable.","السعر استرشادي · الدفع الإلكتروني غير متاح."],"Nom invalide":["Invalid name","اسم غير صحيح"],"Dès que possible":["As soon as possible","في أقرب وقت"],"Cette semaine":["This week","هذا الأسبوع"],"Statut : demande prête à envoyer.":["Status: request ready to send.","الحالة: الطلب جاهز للإرسال."],
+        "Indiquez votre départ et votre destination.":["Enter your pickup and destination.","أدخل مكان الانطلاق والوجهة."],"Indiquez votre point de départ.":["Enter your pickup location.","أدخل مكان الانطلاق."],"Lieu non reconnu : choisissez la zone dans le formulaire (ou on la confirme sur WhatsApp).":["Location not recognized. Choose a zone in the form, or confirm it on WhatsApp.","لم يتم التعرف على الموقع. اختر المنطقة في النموذج أو أكدها عبر واتساب."],"Autorisation refusée. Activez la localisation du navigateur ou écrivez votre adresse dans Départ.":["Permission denied. Enable browser location or enter your pickup address.","رُفض الإذن. فعّل الموقع في المتصفح أو أدخل عنوان الانطلاق."],"Délai dépassé. Réessayez en extérieur ou écrivez votre adresse dans Départ.":["Timed out. Try again outside or enter your pickup address.","انتهت المهلة. حاول مجدداً في الخارج أو أدخل عنوان الانطلاق."],"Position introuvable. Écrivez votre adresse dans Départ.":["Location not found. Enter your pickup address.","تعذر تحديد الموقع. أدخل عنوان الانطلاق."],"Zone 3 (sur demande)":["Zone 3 (on request)","المنطقة 3 (عند الطلب)"],"Base":["Base","الأساس"],"Tarif normal":["Standard fare","السعر العادي"],"Tarif normal en ce moment.":["Standard fare right now.","السعر العادي حالياً."],"Ouvert":["Open","مفتوح"],"Fermé":["Closed","مغلق"],"Copié":["Copied","تم النسخ"],"Planning confirmé le":["Schedule confirmed on","تم تأكيد الجدول في"],"Trop tôt : départ conseillé à":["Too early: suggested departure at","مبكر جداً: موعد الانطلاق المقترح"],"Choisissez une arrivée plus tardive.":["Choose a later arrival time.","اختر وقت وصول لاحقاً."],"Trop tard : WASSLNI ferme à":["Too late: WASSLNI closes at","متأخر جداً: تغلق واصلني عند"],"Il baisse dès":["It drops from","ينخفض ابتداءً من"],"Heure de pointe : tarif":["Peak time: fare","وقت الذروة: السعر"],"Heure creuse : tarif":["Off-peak: fare","خارج الذروة: السعر"],"C’est le bon moment pour réserver.":["It's a good time to book.","هذا وقت مناسب للحجز."]," (plafonné).":[" (capped)."," (بحد أقصى)."],"tarif normal":["standard fare","السعر العادي"],"10 courses = 1 offerte":["10 rides = 1 free","10 رحلات = رحلة مجانية"],"Créer mon compte gratuit":["Create my free account","أنشئ حسابي المجاني"],"Enregistrer mes préférences":["Save my preferences","احفظ تفضيلاتي"]
+      });
+      var textOriginals = new WeakMap(), attrOriginals = new WeakMap();
+      function lookupOriginal(value, lang) { var clean=value.trim(); for(var k in phrases) if(phrases[k][langIndex(lang)]===clean) return k; return clean; }
+      function langIndex(lang) { return lang==="en"?0:lang==="ar"?1:-1; }
+      function dynamicTranslation(value, lang) {
+        var m, h;
+        function hour(n){var x=Number(n),period=x<12?"am":"pm";if(lang==="ar")return (x>12?x-12:x)+" "+(x<12?"صباحاً":"مساءً");return lang==="en"?(x>12?x-12:x)+period:x+"h";}
+        if((m=/^(?:Bonjour|Hello|مرحباً) (.+?)(?: 👋)?$/.exec(value))) return (lang==="en"?"Hello ":lang==="ar"?"مرحباً ":"Bonjour ")+m[1]+(value.endsWith("👋")?" 👋":"");
+        if((m=/^Ouvert maintenant, jusqu’à (\d+)h$/.exec(value))) return lang==="en"?"Open now until "+hour(m[1]):lang==="ar"?"مفتوح الآن حتى "+hour(m[1]):value;
+        if((m=/^Fermé, ouverture à (\d+)h$/.exec(value))) return lang==="en"?"Closed, opens at "+hour(m[1]):lang==="ar"?"مغلق، يفتح الساعة "+hour(m[1]):value;
+        if((m=/^Fermé, réouverture demain à (\d+)h$/.exec(value))) return lang==="en"?"Closed, reopens tomorrow at "+hour(m[1]):lang==="ar"?"مغلق، يعاود الفتح غداً عند "+hour(m[1]):value;
+        if((m=/^WASSLNI est fermé pour le moment\. Réouverture à (\d+)h, au tarif de base\.$/.exec(value))) return lang==="en"?"WASSLNI is currently closed. Reopens at "+hour(m[1])+" at the base fare.":lang==="ar"?"واصلني مغلقة حالياً. تفتح عند "+hour(m[1])+" بالسعر الأساسي.":value;
+        if((m=/^Position enregistrée \(précision ±(\d+) m\)\. Elle sera envoyée avec votre message\.$/.exec(value))) return lang==="en"?"Location saved (±"+m[1]+" m accuracy). It will be included in your message.":lang==="ar"?"تم حفظ الموقع (بدقة ±"+m[1]+" م). سيُرسل مع رسالتك.":value;
+        if((m=/^à partir de (.+)$/.exec(value))) return lang==="en"?"from "+m[1]:lang==="ar"?"ابتداءً من "+m[1]:value;
+        if((m=/^Zone (\d) · (.+) \(étudiant (.+)\)$/.exec(value))) return lang==="en"?"Zone "+m[1]+" · "+m[2]+" (student "+m[3]+")":lang==="ar"?"المنطقة "+m[1]+" · "+m[2]+" (للطلبة "+m[3]+")":value;
+        if((m=/^Heure de pointe : tarif \+(\d+) % \(plafonné\)\.(?: Il baisse dès (\d+)h\.)?$/.exec(value))) return lang==="en"?"Peak time: fare +"+m[1]+"% (capped)."+(m[2]?" It drops from "+hour(m[2])+".":""):lang==="ar"?"وقت الذروة: زيادة "+m[1]+"٪ (بحد أقصى)."+(m[2]?" تنخفض ابتداءً من "+hour(m[2])+".":""):value;
+        if((m=/^Heure creuse : tarif −(\d+) %. C’est le bon moment pour réserver\.$/.exec(value))) return lang==="en"?"Off-peak: fare −"+m[1]+"%. It's a good time to book.":lang==="ar"?"خارج الذروة: تخفيض "+m[1]+"٪. هذا وقت مناسب للحجز.":value;
+        if((m=/^Trop tôt : départ conseillé à (.+), alors que WASSLNI ouvre à (\d+)h\. Choisissez une arrivée plus tardive\.$/.exec(value))) return lang==="en"?"Too early: suggested departure is "+m[1]+", but WASSLNI opens at "+hour(m[2])+". Choose a later arrival.":lang==="ar"?"مبكر جداً: الانطلاق المقترح "+m[1]+"، لكن واصلني تفتح عند "+hour(m[2])+". اختر وقت وصول لاحقاً.":value;
+        if((m=/^Trop tard : WASSLNI ferme à (\d+)h ce jour-là\.$/.exec(value))) return lang==="en"?"Too late: WASSLNI closes at "+hour(m[1])+" on that day.":lang==="ar"?"متأخر جداً: تغلق واصلني عند "+hour(m[1])+" في ذلك اليوم.":value;
+        if((m=/^Départ conseillé (.+) · (.+) estimés\.$/.exec(value))) return lang==="en"?"Suggested departure "+m[1]+" · estimated fare "+m[2]+".":lang==="ar"?"الانطلاق المقترح "+m[1]+" · السعر التقديري "+m[2]+".":value;
+        if((m=/^(\d+) trajet\(s\) décalé\(s\) pour éviter les conflits\.$/.exec(value))) return lang==="en"?m[1]+" ride(s) moved to avoid conflicts.":lang==="ar"?"تم تغيير موعد "+m[1]+" رحلة لتجنب التعارض.":value;
+        if((m=/^(\d+) trajets · (.+) estimés\. Confirmez sur WhatsApp\.$/.exec(value))) return lang==="en"?m[1]+" rides · estimated total "+m[2]+". Confirm on WhatsApp.":lang==="ar"?m[1]+" رحلات · المجموع التقديري "+m[2]+". أكد عبر واتساب.":value;
+        if((m=/^Encore (\d+) courses? avant votre course offerte en zone 1\.$/.exec(value))) return lang==="en"?m[1]+" more rides until your free Zone 1 ride.":lang==="ar"?"تبقّى "+m[1]+" رحلة للحصول على رحلة مجانية في المنطقة 1.":value;
+        if((m=/^(\d+) courses? sur cet appareil · formulaire déjà rempli$/.exec(value))) return lang==="en"?m[1]+" rides on this device · booking form already filled":lang==="ar"?m[1]+" رحلة على هذا الجهاز · نموذج الحجز مُعبأ مسبقاً":value;
+        return null;
+      }
+      function translatePage(lang) {
+        var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;
+        while((node=walker.nextNode())) {
+          if(!node.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName)||node.parentElement.closest("[data-no-translate]")) continue;
+          var raw=node.nodeValue, trim=raw.trim(); if(!trim) continue;
+          var base=textOriginals.get(node); if(!base) { base=lookupOriginal(trim,lang); textOriginals.set(node,base); }
+          // Always translate dynamic messages from their saved source text. Using the
+          // currently displayed translation here makes the observer flip EN/AR back to FR.
+          var dynamic=dynamicTranslation(base,lang);
+          var translated=dynamic|| (lang==="fr"?base:(phrases[base]&&phrases[base][langIndex(lang)]||base));
+          if(translated!==trim) node.nodeValue=raw.replace(trim,translated);
+        }
+        var attrNames=["placeholder","title","aria-label","alt"];
+        document.querySelectorAll("*").forEach(function(el){attrNames.forEach(function(name){if(!el.hasAttribute(name))return;var value=el.getAttribute(name),store=attrOriginals.get(el)||{};var base=store[name]||lookupOriginal(value,lang);store[name]=base;attrOriginals.set(el,store);var target=lang==="fr"?base:(phrases[base]&&phrases[base][langIndex(lang)]||base);if(target!==value)el.setAttribute(name,target);});});
+        var title=lang==="en"?"Motorbike taxi in Mahdia | WASSLNI":lang==="ar"?"تاكسي دراجة نارية في المهدية | واصلني":"Taxi moto à Mahdia : réservez avec WASSLNI en quelques clics";document.title=title;
+        var description=lang==="en"?"WASSLNI motorbike taxi in Mahdia. From 3 DT, helmet included, student fares. Book on WhatsApp.":lang==="ar"?"واصلني، تاكسي دراجة نارية في المهدية. ابتداءً من 3 د.ت، خوذة متوفرة وأسعار خاصة للطلبة. احجز عبر واتساب.":"WASSLNI, taxi moto à Mahdia. Dès 3 DT, casque fourni, tarif étudiant. Réservez via WhatsApp.";
+        var meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
+        var og=document.querySelector('meta[property="og:description"]');if(og)og.content=description;
+        var twitter=document.querySelector('meta[name="twitter:description"]');if(twitter)twitter.content=description;
+        var locale=document.querySelector('meta[property="og:locale"]');if(locale)locale.content=lang==="en"?"en_US":lang==="ar"?"ar_TN":"fr_TN";
+      }
+      var copy = {
+        fr: { home:"Accueil",how:"Comment ça marche",prices:"Tarifs",reviews:"Avis",faq:"FAQ",contact:"Contact",book:"Réserver",passNav:"WASSLNI Pass",spaceNav:"Mon espace",passTitle:"Vos trajets, en forfait",passIntro:"Choisissez un forfait adapté à votre rythme. L’achat est enregistré sur cet appareil uniquement ; aucun paiement n’est effectué sur ce site.",choose:"Choisir ce Pass",trips:"trajets",active:"Mon Pass actif",used:"utilisés",left:"restants",bought:"Acheté le",expires:"Expire le",noPass:"Aucun Pass actif pour le moment.",history:"Historique de mes Pass",profile:"Mon espace personnalisé",save:"Enregistrer mes préférences",saved:"Préférences enregistrées sur cet appareil.",repeat:"Refaire ce trajet",greeting:"Bonjour",receipt:"Prix indicatif · paiement non disponible en ligne.",language:"Langue",completed:"Terminé",passAlready:"Un Pass est déjà actif. Terminez-le avant d’en choisir un autre.",passAdded:"Pass ajouté à la démonstration locale. Aucun paiement n’a été effectué." },
+        en: { home:"Home",how:"How it works",prices:"Prices",reviews:"Reviews",faq:"FAQ",contact:"Contact",book:"Book a ride",passNav:"WASSLNI Pass",spaceNav:"My space",passTitle:"Your rides, in a bundle",passIntro:"Choose a bundle that suits your routine. Purchases are stored on this device only; no payment is processed here.",choose:"Choose this Pass",trips:"rides",active:"My active Pass",used:"used",left:"remaining",bought:"Purchased",expires:"Expires",noPass:"No active Pass yet.",history:"My Pass history",profile:"My personal space",save:"Save my preferences",saved:"Preferences saved on this device.",repeat:"Book this ride again",greeting:"Hello",receipt:"Indicative price · online payment unavailable.",language:"Language",completed:"Completed",passAlready:"A Pass is already active. Use it before choosing another.",passAdded:"Pass added to the local demo. No payment was made." },
+        ar: { home:"الرئيسية",how:"كيف تعمل الخدمة",prices:"الأسعار",reviews:"آراء العملاء",faq:"الأسئلة الشائعة",contact:"اتصل بنا",book:"احجز رحلة",passNav:"باقة واصلني",spaceNav:"مساحتي",passTitle:"رحلاتك في باقة",passIntro:"اختر الباقة المناسبة لك. يُحفظ الاختيار على هذا الجهاز فقط ولا تتم أي عملية دفع عبر الموقع.",choose:"اختر هذه الباقة",trips:"رحلات",active:"باقتي الحالية",used:"مستعملة",left:"متبقية",bought:"تاريخ الشراء",expires:"تنتهي في",noPass:"لا توجد باقة نشطة حالياً.",history:"سجل باقاتي",profile:"مساحتي الشخصية",save:"حفظ تفضيلاتي",saved:"تم حفظ التفضيلات على هذا الجهاز.",repeat:"أعد هذا المشوار",greeting:"مرحباً",receipt:"السعر تقديري · الدفع الإلكتروني غير متاح.",language:"اللغة",completed:"مكتملة",passAlready:"لديك باقة نشطة بالفعل. استخدمها قبل اختيار باقة أخرى.",passAdded:"أُضيفت الباقة إلى العرض المحلي. لم يتم أي دفع." },
+      };
+      function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch (_) { return fallback; } }
+      function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
+      function currentLang() { return (langSelect && langSelect.value) || "fr"; }
+      function tr(key) { return (copy[currentLang()] || copy.fr)[key] || copy.fr[key] || key; }
+      function applyLanguage(code) {
+        code = copy[code] ? code : "fr";
+        window.wasslniLang = code;
+        document.documentElement.lang = code;
+        document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+        if (langSelect) langSelect.value = code;
+        document.querySelectorAll("[data-wa-text]").forEach(function (el) {
+          var key = el.dataset.waKey; if (key && waCopy[code][key]) { el.dataset.waText = waCopy[code][key]; el.href = "https://wa.me/21646563868?text=" + encodeURIComponent(el.dataset.waText); }
+        });
+        if (typeof renderRides === "function") renderRides();
+        if (typeof renderPlan === "function") renderPlan();
+        if (typeof renderDemand === "function") renderDemand();
+        renderPass(); renderPreferences();
+        document.dispatchEvent(new CustomEvent("wasslni:language", { detail: { language: code } }));
+        translatePage(code);
+      }
+      var waCopy = {
+        fr:{booking:"Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia."},
+        en:{booking:"Hello WASSLNI, I would like to book a motorbike taxi in Mahdia."},
+        ar:{booking:"مرحباً WASSLNI، أريد حجز تاكسي دراجة نارية في المهدية."},
+      };
+      document.querySelectorAll('[data-wa-text="Bonjour WASSLNI, je souhaite réserver un taxi moto à Mahdia."]').forEach(function(el){ el.dataset.waKey="booking"; });
+      function getPasses() { return read(PASS_KEY, []); }
+      function formatDate(s) { try { return new Date(s).toLocaleDateString(currentLang()==="en"?"en-GB":currentLang()==="ar"?"ar-TN":"fr-TN"); } catch (_) { return s; } }
+      function renderPass() {
+        var offersEl=document.getElementById("passOffers"), activeEl=document.getElementById("activePass"), historyEl=document.getElementById("passHistory"); if(!offersEl)return;
+        function offerName(pass){var i=offers.findIndex(function(o){return o.id===pass.offerId;});return i>=0&&(offerCopy[currentLang()]||[])[i]?(offerCopy[currentLang()]||[])[i][0]:(i>=0?offers[i].name:pass.name);}
+        offersEl.innerHTML=offers.map(function(o,i){var localized=(offerCopy[currentLang()]||[])[i]||[o.name,o.detail,o.benefits];return '<article class="pass-card"><p class="eyebrow">WASSLNI PASS</p><h3>'+localized[0]+'</h3><p class="pass-price">'+o.price+' DT</p><p><strong>'+o.rides+' '+tr("trips")+'</strong> · '+localized[1]+'</p><ul><li>'+localized[2]+'</li></ul><p class="pass-note">'+tr("receipt")+'</p><button type="button" class="btn btn-orange" data-buy-pass="'+o.id+'">'+tr("choose")+'</button></article>';}).join("");
+        var all=getPasses(), active=all.find(function(p){return p.status==="active" && p.remaining>0 && new Date(p.expiresAt)>=new Date();});
+        activeEl.innerHTML=active?'<h3>'+tr("active")+' · '+offerName(active)+'</h3><p>'+active.used+' '+tr("used")+' / '+active.total+' · '+active.remaining+' '+tr("left")+'</p><div class="pass-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(active.used/active.total*100)+'"><span style="width:'+Math.round(active.used/active.total*100)+'%"></span></div><p>'+tr("bought")+' '+formatDate(active.boughtAt)+' · '+tr("expires")+' '+formatDate(active.expiresAt)+'</p><p>'+tr("receipt")+'</p>':'<h3>'+tr("active")+'</h3><p>'+tr("noPass")+'</p>';
+        historyEl.innerHTML=all.length?all.map(function(p){return '<li>'+offerName(p)+' · '+formatDate(p.boughtAt)+' · '+(p.status==="active"?p.remaining+" "+tr("left"):tr("completed"))+'</li>';}).join(""):'<li>—</li>';
+      }
+      document.getElementById("passOffers").addEventListener("click",function(e){var b=e.target.closest("[data-buy-pass]");if(!b)return;var o=offers.find(function(x){return x.id===b.dataset.buyPass;});if(!o)return;var all=getPasses();if(all.some(function(p){return p.status==="active"&&p.remaining>0&&new Date(p.expiresAt)>=new Date();})){alert(tr("passAlready"));return;}var now=new Date(),end=new Date(now);end.setDate(end.getDate()+(o.id==="pass10"?60:30));all.unshift({id:o.id+"-"+Date.now(),offerId:o.id,name:o.name,total:o.rides,used:0,remaining:o.rides,price:o.price,status:"active",boughtAt:now.toISOString(),expiresAt:end.toISOString(),consumedRefs:[]});write(PASS_KEY,all);renderPass();alert(tr("passAdded"));});
+      // Un trajet ne consomme un crédit qu'avec le statut « Terminée » établi côté opérateur.
+      document.addEventListener("change",function(e){var s=e.target.closest("select[data-status-ref]");if(!s)return;setTimeout(function(){var rides=read("wasslni.rides",[]),ride=rides.find(function(r){return r.ref===s.dataset.statusRef;});if(!ride||ride.status!=="completed")return;var all=getPasses(),p=all.find(function(x){return x.status==="active"&&x.remaining>0&&new Date(x.expiresAt)>=new Date();});if(!p||p.consumedRefs.indexOf(ride.ref)>=0)return;p.remaining--;p.used++;p.consumedRefs.push(ride.ref);if(!p.remaining)p.status="completed";write(PASS_KEY,all);renderPass();},0);});
+      var prefForm=document.getElementById("preferencesForm"), prefNotice=document.getElementById("preferencesNotice");
+      function renderPreferences(){if(!prefForm)return;var p=read(PREF_KEY,{});Object.keys(p).forEach(function(k){if(prefForm.elements[k])prefForm.elements[k].value=p[k];});var greet=document.getElementById("personalGreeting"),profile=read("wasslni.profile",null);if(greet)greet.textContent=profile&&profile.nom?tr("greeting")+" "+profile.nom.split(/\s+/)[0]+" — "+tr("profile"):tr("profile");var rides=read("wasslni.rides",[]),counts={};rides.forEach(function(r){if(r.dest)counts[r.dest]=(counts[r.dest]||0)+1;});var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,4),box=document.getElementById("frequentDestinations");if(box)box.innerHTML=top.map(function(dest){var safe=dest.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");return '<button type="button" class="chip" data-frequent-dest="'+safe+'">'+safe+' · '+counts[dest]+'</button>';}).join("");}
+      prefForm.addEventListener("submit",function(e){e.preventDefault();var data={};["usualFrom","favoriteTo","contact","instructions"].forEach(function(k){data[k]=prefForm.elements[k].value.trim();});write(PREF_KEY,data);prefNotice.textContent=tr("saved");});
+      document.getElementById("frequentDestinations").addEventListener("click",function(e){var b=e.target.closest("[data-frequent-dest]");if(!b)return;var f=document.getElementById("reservationForm");if(f&&f.elements.destination){f.elements.destination.value=b.dataset.frequentDest;f.elements.destination.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("reserver").scrollIntoView({behavior:"smooth"});}});
+      var originalBooking=document.getElementById("reservationForm");if(originalBooking){var initialPrefs=read(PREF_KEY,{});if(initialPrefs.usualFrom&&!originalBooking.elements.depart.value)originalBooking.elements.depart.value=initialPrefs.usualFrom;if(initialPrefs.favoriteTo&&!originalBooking.elements.destination.value)originalBooking.elements.destination.value=initialPrefs.favoriteTo;if(initialPrefs.instructions&&originalBooking.elements.instructions&&!originalBooking.elements.instructions.value)originalBooking.elements.instructions.value=initialPrefs.instructions;}
+      var savedLang="fr";try{savedLang=localStorage.getItem(LANG_KEY)||"fr";}catch(_){}if(!copy[savedLang]){savedLang="fr";try{localStorage.setItem(LANG_KEY,savedLang);}catch(_){}}if(langSelect){langSelect.addEventListener("change",function(){try{localStorage.setItem(LANG_KEY,langSelect.value);}catch(_){}applyLanguage(langSelect.value);});applyLanguage(savedLang);}
+      renderPreferences();renderPass();
+      new MutationObserver(function(records){if(records.some(function(record){return record.type==="childList"||record.type==="characterData";}))translatePage(currentLang());}).observe(document.body,{subtree:true,childList:true,characterData:true});
+    })();
   </script>
   <script>
     /* Suivi des actions clés de la landing page (taux de conversion par canal).
