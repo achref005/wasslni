@@ -1441,9 +1441,30 @@
     [dir="rtl"] input[type="tel"], [dir="rtl"] input[type="email"], [dir="rtl"] input[type="date"], [dir="rtl"] input[type="time"] {
       direction: ltr; text-align: start;
     }
+    [dir="rtl"] .hero-grid > *, [dir="rtl"] .split > *, [dir="rtl"] .reservation-grid > *,
+    [dir="rtl"] .form-grid > *, [dir="rtl"] .quick-book > * { min-width: 0; }
+    [dir="rtl"] .hero h1 .slogan { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    [dir="rtl"] .section-head, [dir="rtl"] .hero h1, [dir="rtl"] .hero .lead,
+    [dir="rtl"] .hero-actions { overflow-wrap: anywhere; }
     @media (max-width: 640px) {
+      [dir="rtl"] .container { width: calc(100% - 32px); }
+      [dir="rtl"] .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      [dir="rtl"] .hero h1 .slogan { font-size: clamp(1.8rem, 8vw, 2.6rem); }
       [dir="rtl"] .hero h1 { font-size: clamp(2.25rem, 9vw, 3.4rem); }
       [dir="rtl"] .step { text-align: start; }
+    }
+    /* Keep RTL content visible even when scroll effects or viewport widths change. */
+    html[dir="rtl"], html[dir="rtl"] body { overflow-x: clip; }
+    [dir="rtl"] .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+    [dir="rtl"] .slogan-wrap { clip-path: none; animation: none; }
+    [dir="rtl"] .reveal, [dir="rtl"] .hero .status, [dir="rtl"] .hero .welcome,
+    [dir="rtl"] .hero .promise, [dir="rtl"] .hero .lead, [dir="rtl"] .hero .quick-book,
+    [dir="rtl"] .hero .chips, [dir="rtl"] .hero .qb-alt, [dir="rtl"] .hero .qb-plan,
+    [dir="rtl"] .hero .social-proof, [dir="rtl"] .hero-visual-wrap {
+      opacity: 1; transform: none; filter: none; animation: none; transition: none;
+    }
+    @media (max-width: 900px) {
+      [dir="rtl"] .hero-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
   <!-- Mesure d'audience (KPI du TD4 : taux de conversion, taux de rebond) :
