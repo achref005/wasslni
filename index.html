@@ -714,7 +714,7 @@
       .form-card { padding: 20px; }
 
       /* Tableau empilé */
-      thead { position: absolute; left: -9999px; }
+      thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
       table, tbody, tr, td { display: block; width: 100%; }
       tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
       tr:last-child { border-bottom: 0; }
@@ -801,7 +801,7 @@
     }
 
     /* ---------- Avis, newsletter, contact ---------- */
-    .sr-only { position: absolute; left: -9999px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
     .social-proof { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); box-shadow: 0 2px 8px rgba(18,48,74,0.06); }
     .stars { color: var(--orange); letter-spacing: 2px; }
     .social-proof strong { color: var(--text); }
